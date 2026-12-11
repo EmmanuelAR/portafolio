@@ -48,6 +48,8 @@ vi.mock("next/navigation", () => ({
   redirect: (url: string) => {
     throw new Error(`REDIRECT:${url}`);
   },
+  usePathname: () => "/material",
+  useSearchParams: () => new URLSearchParams(),
 }));
 
 vi.mock("next/font/google", () => ({

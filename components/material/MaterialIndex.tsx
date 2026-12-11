@@ -1,27 +1,28 @@
 import Link from "next/link";
+import MaterialChrome from "@/components/material/MaterialChrome";
 import { materials } from "@/lib/material/registry";
 
 export default function MaterialIndex() {
   return (
-    <main className="min-h-dvh bg-white px-[clamp(1.25rem,6vw,6rem)] py-[clamp(2rem,6vw,6rem)] text-[#14151D]">
-      <h1 className="m-0 text-[clamp(3rem,6vw,5.25rem)] leading-[0.98] font-semibold tracking-[-0.045em]">
-        Material
-      </h1>
-      <ul className="mt-12 grid list-none grid-cols-[repeat(auto-fill,minmax(320px,460px))] gap-6 p-0">
-        {materials.map((material) => (
-          <li key={material.slug}>
-            <Link
-              href={`/material/${material.slug}`}
-              className="flex min-h-[220px] flex-col rounded-[28px] bg-[#F9F8F6] p-8 text-inherit no-underline transition-colors hover:bg-[#EFEAFB]"
-            >
-              <h2 className="m-0 text-[2rem] leading-tight font-semibold tracking-[-0.03em]">
-                {material.title}
-              </h2>
-              <p className="mt-3 mb-0 text-lg leading-snug text-[#6E6E73]">{material.description}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </main>
+    <MaterialChrome>
+      <main className="shell flex-1 pb-20 pt-28 sm:pb-28 sm:pt-32">
+        <h1 className="text-display font-medium tracking-brand">Material</h1>
+        <ul className="mt-12 list-none border-t border-ink/10 p-0">
+          {materials.map((material) => (
+            <li key={material.slug} className="border-b border-ink/10">
+              <Link
+                href={`/material/${material.slug}`}
+                className="block py-8 text-inherit no-underline sm:py-10"
+              >
+                <h2 className="m-0 text-title font-medium tracking-tight-brand">
+                  <span className="link-grow">{material.title}</span>
+                </h2>
+                <p className="mt-3 mb-0 max-w-[42ch] text-lg text-ink/60">{material.description}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </main>
+    </MaterialChrome>
   );
 }

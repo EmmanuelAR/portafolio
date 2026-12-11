@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter_Tight } from "next/font/google";
+import MaterialChrome from "@/components/material/MaterialChrome";
 import PasswordGate from "@/components/material/PasswordGate";
 import { materialGate } from "@/lib/material/session";
 
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
 
 function Unavailable() {
   return (
-    <main className="flex min-h-dvh items-center justify-center px-6">
-      <p className="text-2xl font-medium tracking-tight text-[#14151D]">No disponible</p>
+    <main className="shell flex flex-1 flex-col justify-center pt-28 pb-16">
+      <p className="text-title font-medium tracking-tight-brand">No disponible</p>
     </main>
   );
 }
@@ -30,11 +31,25 @@ function Unavailable() {
 export default async function MaterialLayout({ children }: { children: React.ReactNode }) {
   const gate = await materialGate();
 
+  if (gate === "unavailable") {
+    return (
+      <MaterialChrome>
+        <Unavailable />
+      </MaterialChrome>
+    );
+  }
+
+  if (gate === "locked") {
+    return (
+      <MaterialChrome>
+        <PasswordGate />
+      </MaterialChrome>
+    );
+  }
+
   return (
     <div className={`${interTight.className} min-h-dvh bg-white text-[#14151D] antialiased`}>
-      {gate === "unavailable" ? <Unavailable /> : null}
-      {gate === "locked" ? <PasswordGate /> : null}
-      {gate === "open" ? children : null}
+      {children}
     </div>
   );
 }
