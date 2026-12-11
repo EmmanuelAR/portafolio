@@ -177,6 +177,24 @@ test("spanish landing shows the promise, video, and only the WhatsApp CTA", () =
   expect(screen.queryByRole("link", { name: /book|agendar|email|correo/i })).not.toBeInTheDocument();
 });
 
+test("a discreet Material link follows the disclaimer and points at /material", () => {
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+
+  const material = screen.getByRole("link", { name: "Material" });
+  expect(material).toHaveAttribute("href", "/material");
+  expect(material.className).not.toMatch(/\bbtn\b/);
+  expect(material.closest("header")).toBeNull();
+
+  const disclaimer = screen.getByText(
+    "No se procesan datos sensibles ni información financiera confidencial durante la sesión. El criterio contable o legal corresponde a un profesional."
+  );
+  const cta = screen.getAllByRole("link", { name: "Escribime por WhatsApp" }).at(-1)!;
+  follows(cta, disclaimer);
+  follows(disclaimer, material);
+  expect(screen.getAllByRole("link", { name: "Escribime por WhatsApp" })).toHaveLength(2);
+  expect(document.querySelectorAll("a.btn")).toHaveLength(2);
+});
+
 test("english keeps the same WhatsApp link and the translated landing", () => {
   window.history.pushState({}, "", "/asesorias/el-empleado-que-no-se-cansa?lang=en");
   render(<AdvisoryDetail advisory={advisory} lang="en" />);
