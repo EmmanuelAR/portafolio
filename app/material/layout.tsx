@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: "Material",
   description: "Material",
   robots: { index: false, follow: false },
+  // Replaces the home canonical and hreflang inherited from the root layout.
+  // A noindex page should not declare either.
+  alternates: { canonical: null, languages: {} },
   openGraph: { title: "Material", description: "Material" },
   twitter: { card: "summary", title: "Material", description: "Material" },
 };
