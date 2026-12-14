@@ -22,6 +22,7 @@ import {
 import { materialGate } from "@/lib/material/session";
 import { getMaterial } from "@/lib/material/registry";
 import { slides } from "@/lib/material/slides";
+import { SITE_URL } from "@/lib/site";
 
 const { jar } = vi.hoisted(() => ({
   jar: {
@@ -275,7 +276,7 @@ test("clicking the right and left halves moves between slides", () => {
   expect(screen.getByTestId("deck-counter")).toHaveTextContent("1/10");
 });
 
-test("material metadata is noindex and the route stays out of the sitemap and robots allow list", async () => {
+test("material metadata is noindex and the route stays out of the sitemap and nav", async () => {
   expect(materialMetadata.robots).toEqual({ index: false, follow: false });
   const headers = await nextConfig.headers?.();
   expect(headers).toEqual(
@@ -293,12 +294,38 @@ test("material metadata is noindex and the route stays out of the sitemap and ro
 
   const rules = robots().rules;
   const list = Array.isArray(rules) ? rules : [rules];
-  expect(list).toEqual(
-    expect.arrayContaining([expect.objectContaining({ disallow: "/material" })]),
-  );
+  expect(JSON.stringify(list)).not.toContain("/material");
   expect(sitemap().map((item) => item.url).join("\n")).not.toContain("/material");
   expect(readFileSync("components/HeaderLinks.tsx", "utf8")).not.toContain("/material");
   expect(readFileSync("components/Nav.tsx", "utf8")).not.toContain("/material");
+});
+
+test("robots.txt does not disallow /material and keeps the other rules", () => {
+  expect(robots()).toEqual({
+    rules: [{ userAgent: "*", allow: "/" }],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
+  });
+  const rules = robots().rules;
+  const list = Array.isArray(rules) ? rules : [rules];
+  expect(list).not.toEqual(
+    expect.arrayContaining([expect.objectContaining({ disallow: "/material" })]),
+  );
+});
+
+test("/material declares no canonical or hreflang and stays noindex", async () => {
+  expect(materialMetadata.robots).toEqual({ index: false, follow: false });
+  expect(materialMetadata.alternates).toEqual({ canonical: null, languages: {} });
+
+  const locked = await generateMetadata({ params: Promise.resolve({ slug: "presentacion" }) });
+  expect(locked.robots).toEqual({ index: false, follow: false });
+  expect(locked.alternates).toBeUndefined();
+
+  jar.value = await accessToken(password);
+  const open = await generateMetadata({ params: Promise.resolve({ slug: "presentacion" }) });
+  expect(open.robots).toEqual({ index: false, follow: false });
+  expect(open.alternates).toBeUndefined();
+  expect(JSON.stringify(open)).not.toContain("canonical");
 });
 
 test("middleware blocks unauthenticated material pages and marks the whole tree noindex", async () => {
