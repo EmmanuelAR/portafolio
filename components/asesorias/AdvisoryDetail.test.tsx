@@ -182,6 +182,7 @@ test("a discreet Material link follows the disclaimer and points at /material", 
 
   const material = screen.getByRole("link", { name: "Material" });
   expect(material).toHaveAttribute("href", "/material");
+  expect(material).toHaveAttribute("rel", "nofollow");
   expect(material.className).not.toMatch(/\bbtn\b/);
   expect(material.closest("header")).toBeNull();
 

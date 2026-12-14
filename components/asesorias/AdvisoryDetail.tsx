@@ -317,6 +317,7 @@ function DetailInner({
           </ul>
           <Link
             href="/material"
+            rel="nofollow"
             className="mt-6 inline-block text-sm text-ink/45 underline underline-offset-4 transition-colors hover:text-ink"
           >
             Material
