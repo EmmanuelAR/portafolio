@@ -272,18 +272,16 @@ function DetailInner({
         <h1 className="mt-3 max-w-[18ch] text-display font-medium tracking-brand text-balance sm:mt-4">
           {isLanding ? landing.valueProp : copy.title}
         </h1>
-        {isLanding ? (
-          <p className="mt-4 max-w-[42ch] text-lg leading-snug text-ink/80">{landing.grokBot}</p>
-        ) : null}
         <p className="mt-4 max-w-[52ch] text-lead text-ink/80 text-balance">
           {isLanding ? landing.promise : copy.tagline}
         </p>
+        {isLanding ? (
+          <p className="mt-4 max-w-[52ch] text-lead text-ink/80 text-balance">{landing.grokBot}</p>
+        ) : null}
 
         <div className="mt-5 w-full max-w-sm">
           <WhatsAppButton href={wa} label={copy.whatsappCta} />
         </div>
-
-        {isLanding && <InstagramReel lang={lang} />}
 
         {isLanding ? (
           <>
@@ -294,6 +292,8 @@ function DetailInner({
             <Block index="01" label={landing.stepsHeading}>
               <StepList steps={landing.steps} />
             </Block>
+
+            <InstagramReel lang={lang} />
 
             <div className="mt-10 w-full max-w-sm sm:mt-12">
               <WhatsAppButton href={wa} label={copy.whatsappCta} />

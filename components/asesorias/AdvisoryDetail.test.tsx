@@ -140,14 +140,17 @@ test("spanish landing shows the short offer and three identical WhatsApp links",
     "Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa."
   );
 
+  expect(promise).toHaveClass("text-lead", "text-ink/80");
+  expect(grok).toHaveClass("text-lead", "text-ink/80");
+
   follows(name, title);
-  follows(title, grok);
-  follows(grok, promise);
-  follows(promise, ctas[0]);
-  follows(ctas[0], quote!);
-  follows(quote!, industries);
+  follows(title, promise);
+  follows(promise, grok);
+  follows(grok, ctas[0]);
+  follows(ctas[0], industries);
   follows(industries, steps);
-  follows(steps, ctas[1]);
+  follows(steps, quote!);
+  follows(quote!, ctas[1]);
   follows(ctas[1], bio);
   follows(bio, faq);
   follows(faq, ctas[2]);
@@ -337,9 +340,19 @@ test("english keeps the same WhatsApp link and the translated landing", () => {
   expect(decodeURIComponent(screen.getByRole("img", { name: REEL_ALT }).getAttribute("src") ?? "")).toContain(
     REEL_POSTER
   );
+  const englishPromise = screen.getByText(
+    "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp. If you want to continue, monthly follow-up is separate."
+  );
+  const englishGrok = screen.getAllByText(
+    "Grok Bot is an AI assistant that answers messages, sends reminders, and does repetitive tasks for you."
+  )[0];
+  expect(englishPromise).toHaveClass("text-lead", "text-ink/80");
+  expect(englishGrok).toHaveClass("text-lead", "text-ink/80");
+  follows(englishPromise, englishGrok);
   const englishCtas = screen.getAllByRole("link", { name: "Message me on WhatsApp" });
-  follows(englishCtas[0], quote!);
-  follows(quote!, screen.getByRole("heading", { name: "Examples by industry" }));
+  const how = screen.getByRole("heading", { name: "How it works" });
+  follows(how, quote!);
+  follows(quote!, englishCtas[1]);
   expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
 });
 
