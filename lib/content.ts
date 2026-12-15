@@ -10,6 +10,10 @@ import type { Lang } from "./i18n";
 export interface Job {
   role: string;
   org: string;
+  /** Lowercase name used when the visitor marks this role. */
+  topic: string;
+  /** Year the lane starts. */
+  start: number;
   url: string;
   period: string;
   kind: "founder" | "employee";
@@ -19,12 +23,14 @@ export interface Job {
 }
 export interface Project {
   name: string;
+  topic: string;
   stack: string;
   blurb: string;
   url?: string;
 }
 export interface Venture {
   name: string;
+  topic: string;
   url: string;
   tagline: string;
   blurb: string;
@@ -35,12 +41,16 @@ export interface Venture {
 }
 export interface NowItem {
   status: string;
+  topic: string;
   text: string;
   url?: string;
 }
+export interface SkillItem {
+  topic: string;
+}
 export interface SkillGroup {
   label: string;
-  items: string[];
+  items: SkillItem[];
 }
 export interface SiteContent {
   nav: {
@@ -136,12 +146,16 @@ export const SOCIALS: { label: string; href: string }[] = [
   { label: "instagram", href: LINKS.instagram },
 ];
 
+function skills(topics: string[]): SkillItem[] {
+  return topics.map((topic) => ({ topic }));
+}
+
 const SKILL_GROUPS_EN: SkillGroup[] = [
-  { label: "languages", items: ["TypeScript", "JavaScript", "Java", "Python", "C++", "SQL", "Cairo", "Solidity"] },
-  { label: "backend", items: ["Spring Boot", "Node.js", "REST APIs", "PostgreSQL", "MongoDB", "Supabase"] },
-  { label: "web", items: ["Next.js", "React"] },
-  { label: "cloud & delivery", items: ["AWS", "Azure", "CI/CD", "Git"] },
-  { label: "onchain", items: ["Starknet", "Ethereum", "Account abstraction"] },
+  { label: "languages", items: skills(["TypeScript", "JavaScript", "Java", "Python", "C++", "SQL", "Cairo", "Solidity"]) },
+  { label: "backend", items: skills(["Spring Boot", "Node.js", "REST APIs", "PostgreSQL", "MongoDB", "Supabase"]) },
+  { label: "web", items: skills(["Next.js", "React"]) },
+  { label: "cloud & delivery", items: skills(["AWS", "Azure", "CI/CD", "Git"]) },
+  { label: "onchain", items: skills(["Starknet", "Ethereum", "Account abstraction"]) },
 ];
 const SKILL_GROUPS_ES: SkillGroup[] = [
   { label: "lenguajes", items: SKILL_GROUPS_EN[0].items },
@@ -152,7 +166,7 @@ const SKILL_GROUPS_ES: SkillGroup[] = [
 ];
 
 /** Flat list, kept for tests and JSON-LD. */
-export const SKILLS = SKILL_GROUPS_EN.flatMap((g) => g.items);
+export const SKILLS = SKILL_GROUPS_EN.flatMap((g) => g.items.map((item) => item.topic));
 
 // Most-used languages shown under the GitHub grid when the API has no data.
 export const TOP_LANGUAGES = ["TypeScript", "Cairo", "Solidity", "Java", "Python"];
@@ -227,21 +241,25 @@ export const content: Record<Lang, SiteContent> = {
       items: [
         {
           status: "shipping",
-          text: "==cavos== — invisible wallets for crypto apps. live on starknet and ethereum.",
+          topic: "cavos",
+          text: "— invisible wallets for crypto apps. live on starknet and ethereum.",
           url: "https://cavos.xyz/",
         },
         {
           status: "live",
-          text: "==framezz== — selfie-search photos for races. 40k+ photos, 12+ events.",
+          topic: "framezz",
+          text: "— selfie-search photos for races. 40k+ photos, 12+ events.",
           url: "https://studioframezz.com/en",
         },
         {
           status: "ambassador",
-          text: "==build ambassador==, ==spacexsi community==. a community of people building software with ai.",
+          topic: "build ambassador",
+          text: ", ==spacexsi community==. a community of people building software with ai.",
         },
         {
           status: "next",
-          text: "==ear.dev== — a space to talk tech without anyone selling you a course.",
+          topic: "ear.dev",
+          text: "— a space to talk tech without anyone selling you a course.",
         },
       ],
     },
@@ -249,7 +267,7 @@ export const content: Record<Lang, SiteContent> = {
       heading: "about",
       paragraphs: [
         "i'm from costa rica. i make software and gather people who do too.",
-        "intern → sde iii at snap. three promotions, two companies on the side. sometimes you have to hit esc and ==accent:restart==.",
+        "intern → sde iii at snap. three promotions, two companies on the side. sometimes you have to hit esc and ==esc:restart==.",
       ],
     },
     github: {
@@ -268,6 +286,7 @@ export const content: Record<Lang, SiteContent> = {
       ventures: [
         {
           name: "cavos",
+          topic: "cavos",
           url: "https://cavos.xyz/",
           tagline: "==invisible wallets== for crypto apps.",
           blurb: "google or apple login into a self-custodial wallet. no seed phrase. live on starknet and ethereum.",
@@ -278,6 +297,7 @@ export const content: Record<Lang, SiteContent> = {
         },
         {
           name: "framezz",
+          topic: "framezz",
           url: "https://studioframezz.com/en",
           tagline: "==selfie-search== for race photos.",
           blurb: "take a selfie, get your race photos. live at ironman 70.3 and the disney half.",
@@ -289,11 +309,13 @@ export const content: Record<Lang, SiteContent> = {
       projects: [
         {
           name: "lumos",
+          topic: "lumos",
           stack: "next.js · cairo",
           blurb: "clmm liquidity manager — impermanent-loss estimates and position simulations.",
         },
         {
           name: "go stark me",
+          topic: "go stark me",
           stack: "next.js · cairo",
           blurb: "fundraising on starknet for people who don't want a wallet lecture.",
         },
@@ -306,6 +328,8 @@ export const content: Record<Lang, SiteContent> = {
         {
           role: "build ambassador",
           org: "SpaceXSI Community",
+          topic: "spacexsi",
+          start: 2026,
           url: "",
           period: "2026 —",
           kind: "employee",
@@ -314,6 +338,8 @@ export const content: Record<Lang, SiteContent> = {
         {
           role: "sde iii, onboarding",
           org: "Snap Finance",
+          topic: "snap finance",
+          start: 2023,
           url: "",
           period: "2023 —",
           kind: "employee",
@@ -323,6 +349,8 @@ export const content: Record<Lang, SiteContent> = {
         {
           role: "co-founder",
           org: "Cavos",
+          topic: "cavos",
+          start: 2025,
           url: "https://cavos.xyz/",
           logo: "/images/cavos.png",
           period: "2025 —",
@@ -333,6 +361,8 @@ export const content: Record<Lang, SiteContent> = {
         {
           role: "co-founder",
           org: "Studio Framezz",
+          topic: "framezz",
+          start: 2025,
           url: "https://studioframezz.com/en",
           logo: "/images/framezz.png",
           period: "2025 —",
@@ -388,21 +418,25 @@ export const content: Record<Lang, SiteContent> = {
       items: [
         {
           status: "shipping",
-          text: "==cavos== — wallets invisibles para apps cripto. en vivo en starknet y ethereum.",
+          topic: "cavos",
+          text: "— wallets invisibles para apps cripto. en vivo en starknet y ethereum.",
           url: "https://cavos.xyz/",
         },
         {
           status: "en vivo",
-          text: "==framezz== — tus fotos de carrera con una selfie. 40k+ fotos, 12+ eventos.",
+          topic: "framezz",
+          text: "— tus fotos de carrera con una selfie. 40k+ fotos, 12+ eventos.",
           url: "https://studioframezz.com/en",
         },
         {
           status: "ambassador",
-          text: "==build ambassador==, ==spacexsi community==. una comunidad de gente que construye software con ai.",
+          topic: "build ambassador",
+          text: ", ==spacexsi community==. una comunidad de gente que construye software con ai.",
         },
         {
           status: "lo que sigue",
-          text: "==ear.dev== — un espacio para hablar de tech sin que te vendan un curso.",
+          topic: "ear.dev",
+          text: "— un espacio para hablar de tech sin que te vendan un curso.",
         },
       ],
     },
@@ -410,7 +444,7 @@ export const content: Record<Lang, SiteContent> = {
       heading: "sobre mí",
       paragraphs: [
         "soy de costa rica. hago software y junto gente que también.",
-        "intern → sde iii en snap. tres promociones, dos empresas en paralelo. a veces hay que apretar esc y ==accent:reiniciar==.",
+        "intern → sde iii en snap. tres promociones, dos empresas en paralelo. a veces hay que apretar esc y ==esc:reiniciar==.",
       ],
     },
     github: {
@@ -429,6 +463,7 @@ export const content: Record<Lang, SiteContent> = {
       ventures: [
         {
           name: "cavos",
+          topic: "cavos",
           url: "https://cavos.xyz/",
           tagline: "==wallets invisibles== para apps cripto.",
           blurb: "login de google o apple a una wallet auto-custodiada. sin frase semilla. en vivo en starknet y ethereum.",
@@ -439,6 +474,7 @@ export const content: Record<Lang, SiteContent> = {
         },
         {
           name: "framezz",
+          topic: "framezz",
           url: "https://studioframezz.com/en",
           tagline: "==búsqueda por selfie== para fotos de carrera.",
           blurb: "una selfie y salen tus fotos. en vivo en ironman 70.3 y en la disney half.",
@@ -450,11 +486,13 @@ export const content: Record<Lang, SiteContent> = {
       projects: [
         {
           name: "lumos",
+          topic: "lumos",
           stack: "next.js · cairo",
           blurb: "gestor de liquidez clmm — pérdida impermanente y simulaciones de posición.",
         },
         {
           name: "go stark me",
+          topic: "go stark me",
           stack: "next.js · cairo",
           blurb: "recaudación en starknet para quien no quiere una clase de wallets.",
         },
@@ -467,6 +505,8 @@ export const content: Record<Lang, SiteContent> = {
         {
           role: "build ambassador",
           org: "SpaceXSI Community",
+          topic: "spacexsi",
+          start: 2026,
           url: "",
           period: "2026 —",
           kind: "employee",
@@ -475,6 +515,8 @@ export const content: Record<Lang, SiteContent> = {
         {
           role: "sde iii, onboarding",
           org: "Snap Finance",
+          topic: "snap finance",
+          start: 2023,
           url: "",
           period: "2023 —",
           kind: "employee",
@@ -484,6 +526,8 @@ export const content: Record<Lang, SiteContent> = {
         {
           role: "cofundador",
           org: "Cavos",
+          topic: "cavos",
+          start: 2025,
           url: "https://cavos.xyz/",
           logo: "/images/cavos.png",
           period: "2025 —",
@@ -494,6 +538,8 @@ export const content: Record<Lang, SiteContent> = {
         {
           role: "cofundador",
           org: "Studio Framezz",
+          topic: "framezz",
+          start: 2025,
           url: "https://studioframezz.com/en",
           logo: "/images/framezz.png",
           period: "2025 —",

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { LanguageProvider, useLang, useLinkWithLang, type Lang } from "@/lib/i18n";
 import { asesoriasUi, advisoryCopy, whatsappUrl, type Advisory } from "@/lib/asesorias";
 import { trackMeta } from "@/lib/metaPixel";
+import { MarksProvider } from "../marker/MarksProvider";
+import MotionRoot from "../MotionRoot";
 import SiteChrome from "../SiteChrome";
 import CommercialLanding from "./landing/CommercialLanding";
 
@@ -88,6 +90,7 @@ function DetailInner({
     return (
       <div className="asesorias min-h-dvh bg-paper text-ink">
         <SiteChrome />
+        <MotionRoot>
         {showBackLink ? (
           <div className="shell pt-28 sm:pt-32">
             <Link
@@ -99,6 +102,7 @@ function DetailInner({
           </div>
         ) : null}
         <CommercialLanding disclaimers={copy.disclaimers} />
+        </MotionRoot>
       </div>
     );
   }
@@ -188,7 +192,9 @@ export default function AdvisoryDetail({
 }) {
   return (
     <LanguageProvider initialLang={lang}>
-      <DetailInner advisory={advisory} showBackLink={showBackLink} />
+      <MarksProvider scope="asesorias" face="calm">
+        <DetailInner advisory={advisory} showBackLink={showBackLink} />
+      </MarksProvider>
     </LanguageProvider>
   );
 }

@@ -14,6 +14,7 @@ import {
 import { personJsonLd } from "@/lib/meta";
 import { getAdvisory } from "@/lib/asesorias";
 import { publicPriceHit } from "@/lib/publicPrice";
+import { visitorWhatsapp } from "@/lib/marks";
 
 const advisory = getAdvisory("el-empleado-que-no-se-cansa")!;
 const INSTAGRAM_POST = HERO_VIDEO_URL;
@@ -132,9 +133,10 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   expect(discover).toHaveAttribute("href", href("hero"));
   expect(discover.closest("section")?.id).toBe("demos");
   expect(discover.className).toMatch(/\bbtn-cta\b/);
-  const clinic = screen.getByRole("link", { name: "Clínica dental" });
-  expect(clinic).toHaveAttribute("href", "/asesorias/clinicas");
+  const clinic = screen.getByRole("button", { name: /Clínica dental/ });
+  expect(clinic).toHaveAttribute("aria-current", "true");
   expect(clinic.className).toContain("min-h-11");
+  expect(screen.queryByRole("link", { name: "Clínica dental" })).not.toBeInTheDocument();
   const included = screen.getByRole("link", { name: "Ver qué incluye la asesoría" });
   expect(included).toHaveAttribute("href", "#sesion");
   expect(included.className).toMatch(/\bbtn\b/);
@@ -397,6 +399,60 @@ test("back link is hidden for one service and points at the list when another ex
     />
   );
   expect(screen.getByRole("link", { name: /all consulting/i })).toHaveAttribute("href", "/asesorias?lang=en");
+});
+
+test("marking a problem fills the hero message and shows the sticky bar", () => {
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  expect(screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" })).toHaveLength(4);
+
+  fireEvent.click(screen.getByRole("button", { name: "Respondés lo mismo por WhatsApp todos los días." }));
+
+  const filled = whatsappUrl(
+    visitorWhatsapp({
+      lang: "es",
+      key: "hero",
+      marks: [
+        {
+          id: "problem-0",
+          label: "respondo lo mismo por WhatsApp todos los días",
+          group: "problem",
+        },
+      ],
+    })
+  );
+  const links = screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" });
+  expect(links).toHaveLength(5);
+  expect(links[0]).toHaveAttribute("href", filled);
+  expect(links[1]).toHaveAttribute("href", href("sessionPackage"));
+  expect(links[4]).toHaveAttribute("href", filled);
+  expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+});
+
+test("faq answers open and close from the question button", () => {
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  const button = screen.getByRole("button", { name: "¿Cuánto cuesta?" });
+  expect(button).toHaveAttribute("aria-expanded", "false");
+  expect(button.parentElement?.nextElementSibling).not.toHaveClass("is-open");
+  fireEvent.click(button);
+  expect(button).toHaveAttribute("aria-expanded", "true");
+  expect(button.parentElement?.nextElementSibling).toHaveClass("is-open");
+  expect(button.parentElement?.nextElementSibling).toHaveTextContent(
+    "Escribinos por WhatsApp y te pasamos el detalle según tu negocio."
+  );
+  fireEvent.click(button);
+  expect(button).toHaveAttribute("aria-expanded", "false");
+});
+
+test("the chat example keeps the full transcript and can switch niche", () => {
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  expect(screen.getByText("Hola, ¿hay espacio para una cita hoy?")).toBeInTheDocument();
+  expect(screen.getByText("Listo. Quedó la cita a las 3:00 p. m. y te mando el recordatorio.")).toBeInTheDocument();
+  const replay = screen.getByRole("button", { name: "Ver de nuevo" });
+  fireEvent.click(replay);
+  expect(screen.getByText("Hola, ¿hay espacio para una cita hoy?")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /Tienda o boutique/ }));
+  expect(screen.getByText("Hola, ¿la talla M en negro está disponible?")).toBeInTheDocument();
+  expect(screen.queryByText("Hola, ¿hay espacio para una cita hoy?")).not.toBeInTheDocument();
 });
 
 test("person json-ld sameAs points instagram at ear.dev", () => {

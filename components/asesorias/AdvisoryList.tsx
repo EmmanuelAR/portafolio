@@ -9,6 +9,7 @@ import {
   whatsappUrl,
   type Advisory,
 } from "@/lib/asesorias";
+import { MarksProvider } from "../marker/MarksProvider";
 import SiteChrome from "../SiteChrome";
 
 function ListInner({ advisories }: { advisories: Advisory[] }) {
@@ -113,7 +114,9 @@ export default function AdvisoryList({
 }) {
   return (
     <LanguageProvider initialLang={lang}>
-      <ListInner advisories={advisories} />
+      <MarksProvider scope="asesorias" face="calm">
+        <ListInner advisories={advisories} />
+      </MarksProvider>
     </LanguageProvider>
   );
 }

@@ -14,3 +14,12 @@ test("renders blue, red and accent marks from markup", () => {
   expect(marks[2]).not.toHaveAttribute("data-draw");
   expect(container.textContent).toBe("a blue b red c orange d");
 });
+
+test("renders an esc word as a restart button", () => {
+  const { container } = render(<Marked text="hit esc and ==esc:restart==." />);
+  const button = container.querySelector("button");
+  expect(button).toHaveAttribute("data-restart");
+  expect(button).toHaveClass("hl-accent");
+  expect(button).not.toHaveAttribute("data-draw");
+  expect(container.textContent).toBe("hit esc and restart.");
+});

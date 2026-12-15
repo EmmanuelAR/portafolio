@@ -9,9 +9,11 @@ import { useMagnetic } from "@/lib/useMagnetic";
 export default function BookCall({
   className = "btn btn-primary",
   label,
+  notes = "",
 }: {
   className?: string;
   label?: string;
+  notes?: string;
 }) {
   const { lang } = useLang();
   const c = content[lang];
@@ -36,7 +38,7 @@ export default function BookCall({
       ref={ref}
       className={className}
       data-cal-link={CAL_LINK}
-      data-cal-config='{"layout":"month_view"}'
+      data-cal-config={notes ? JSON.stringify({ layout: "month_view", notes }) : '{"layout":"month_view"}'}
     >
       {label ?? c.cta.book}
       <span aria-hidden>→</span>
