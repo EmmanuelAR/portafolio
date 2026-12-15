@@ -182,7 +182,7 @@ export const pageImageAlt: Record<"home" | "portafolio" | "asesorias", Record<La
  * the spaces in this value.
  */
 export const asesoriasPageKeywords =
-  "asesoría automatización, Grok Bot, emprendedores Costa Rica";
+  "automatización de negocios Costa Rica, inteligencia artificial para empresas Costa Rica, consultoría de inteligencia artificial, automatización de WhatsApp para negocios, implementación de IA para pymes";
 
 export const asesoriasCatalogMeta: Record<
   Lang,

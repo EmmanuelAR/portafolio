@@ -6,6 +6,7 @@ import { NAME, X_HANDLE } from "@/lib/content";
 import { hubMeta, pageAlternates, personJsonLd } from "@/lib/meta";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import type { Lang } from "@/lib/i18n";
+import { Analytics } from "@vercel/analytics/next";
 import MetaPixel from "./meta-pixel";
 import MetaPixelPageViews from "@/components/MetaPixelPageViews";
 
@@ -111,6 +112,7 @@ export default async function RootLayout({
         {children}
         <MetaPixel />
         <MetaPixelPageViews />
+        <Analytics />
       </body>
     </html>
   );

@@ -71,14 +71,14 @@ export function landingOgLines(lang: Lang): {
 } {
   if (lang === "en") {
     return {
-      titleLines: ["The employee", "who never gets tired"],
-      tagline: "Automation advisory for founders",
-      footer: "90 minutes · ai automation",
+      titleLines: ["Your business can", "do more, without", "you having to", "work more."],
+      tagline: "AI for your business",
+      footer: "ai consulting · costa rica",
     };
   }
   return {
-    titleLines: ["El empleado", "que no se cansa"],
-    tagline: "Asesoría de automatización para emprendedores",
-    footer: "90 minutos · automatización con ia",
+    titleLines: ["Tu negocio puede", "hacer más, sin que", "vos tengás que", "trabajar más."],
+    tagline: "IA para tu negocio",
+    footer: "consultoría de ia · costa rica",
   };
 }

@@ -16,13 +16,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const lang = langFromSearchParams(await searchParams);
   const meta = asesoriasIndexMeta(getAdvisories(), lang);
+  const imageAlt =
+    lang === "en"
+      ? "Business automation with AI in Costa Rica — Emmanuel Agüero Rojas"
+      : "Automatización de negocios con IA en Costa Rica — Emmanuel Agüero Rojas";
   return {
     ...localizedPageMeta({
       path: "/asesorias",
       lang,
       title: meta.title,
       description: meta.description,
-      imageAlt: meta.imageAlt,
+      imageAlt,
     }),
     // absolute ignores a parent title.template. The layout has none today;
     // this keeps the landing title from gaining a second suffix later.
