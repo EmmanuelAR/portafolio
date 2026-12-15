@@ -102,6 +102,7 @@ const copy = {
     discoverCta: "Descubrí qué podés automatizar",
     support: "Asesoría personalizada · Implementación guiada · 7 días de acompañamiento",
     heroVideoLabel: "Ver el reel en Instagram",
+    heroVideoTitle: "Video de Emmanuel Agüero sobre automatización para negocios",
     problemsTitle: "¿Cuánto tiempo se te va en tareas que podrían hacerse solas?",
     problems: [
       "Respondés lo mismo por WhatsApp todos los días.",
@@ -219,12 +220,11 @@ const copy = {
     exploratoryCta: "Agendar llamada exploratoria · 15 min",
     exploratoryNote: "Sin costo. Se agenda por WhatsApp.",
     grokTitle: "Una de nuestras herramientas: Grok Bot",
-    grokBody:
-      "Grok Bot es un asistente con inteligencia artificial que contesta mensajes, manda recordatorios y hace tareas repetidas por vos.",
+    grokBody: "Lo dejamos listo para que trabaje por vos.",
     grokPoints: [
-      "Una tarea clara.",
-      "Las apps que vos le conectás (Gmail, calendario, Drive…).",
-      "Una computadora propia en la nube.",
+      "Responde mensajes por vos a cualquier hora.",
+      "Manda recordatorios.",
+      "Hace las tareas repetidas.",
     ],
     grokDisclaimer: "Contenido independiente, sin afiliación ni respaldo de Grok Bot.",
     faqTitle: "Preguntas frecuentes",
@@ -240,6 +240,7 @@ const copy = {
     discoverCta: "See what you can automate",
     support: "Personal advisory · Guided implementation · 7 days of accompaniment",
     heroVideoLabel: "Watch the reel on Instagram",
+    heroVideoTitle: "Video of Emmanuel Agüero about business automation",
     problemsTitle: "How much of your time goes to tasks that could run on their own?",
     problems: [
       "You answer the same things on WhatsApp every day.",
@@ -357,9 +358,12 @@ const copy = {
     exploratoryCta: "Book an exploratory call · 15 min",
     exploratoryNote: "At no cost. It is booked on WhatsApp.",
     grokTitle: "One of our tools: Grok Bot",
-    grokBody:
-      "Grok Bot is an AI assistant that answers messages, sends reminders, and does repetitive tasks for you.",
-    grokPoints: ["One clear task.", "The apps you connect (Gmail, calendar, Drive…).", "Its own computer in the cloud."],
+    grokBody: "We set it up so it works for you.",
+    grokPoints: [
+      "Answers messages for you at any hour.",
+      "Sends reminders.",
+      "Does the repetitive tasks.",
+    ],
     grokDisclaimer: "Independent content, with no affiliation or endorsement from Grok Bot.",
     faqTitle: "Common questions",
     finalKicker: "Shall we start?",

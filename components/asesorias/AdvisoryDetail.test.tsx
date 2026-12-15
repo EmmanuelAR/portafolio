@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import AdvisoryDetail from "./AdvisoryDetail";
 import { routeAdvisories } from "@/lib/advisoryRouting";
@@ -11,7 +11,7 @@ import { publicPriceHit } from "@/lib/publicPrice";
 const advisory = getAdvisory("el-empleado-que-no-se-cansa")!;
 const INSTAGRAM_POST = HERO_VIDEO_URL;
 const EMBED_SRC = "https://www.instagram.com/embed.js";
-const REEL_POSTER = "/asesorias/reel-df3oZighBw8.jpg";
+const REEL_TITLE = "Video de Emmanuel Agüero sobre automatización para negocios";
 const PIXEL_ID = "123456789012345";
 const HERO = "Hola Emmanuel, quiero automatizar mi negocio. Tengo un negocio de ___ y mi principal problema es ___.";
 const EXPLORATORY =
@@ -21,39 +21,6 @@ function href(key: Parameters<typeof whatsappMessage>[1], lang: "es" | "en" = "e
   return whatsappUrl(whatsappMessage(lang, key));
 }
 
-type EmbedObserver = { callback: IntersectionObserverCallback };
-
-function installIntersectionObserver() {
-  const observers: EmbedObserver[] = [];
-  class IO implements IntersectionObserver {
-    readonly root = null;
-    readonly rootMargin = "";
-    readonly thresholds = [];
-    constructor(readonly callback: IntersectionObserverCallback) {
-      observers.push(this);
-    }
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-    takeRecords() {
-      return [];
-    }
-  }
-  vi.stubGlobal("IntersectionObserver", IO);
-  return observers;
-}
-
-function intersectAll(observers: EmbedObserver[], visible = true) {
-  act(() => {
-    for (const observer of observers) {
-      observer.callback(
-        [{ isIntersecting: visible } as IntersectionObserverEntry],
-        observer as unknown as IntersectionObserver
-      );
-    }
-  });
-}
-
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
@@ -61,7 +28,6 @@ beforeEach(() => {
   delete process.env.NEXT_PUBLIC_ASESORIA_AB;
   delete process.env.NEXT_PUBLIC_GA4_ID;
   delete window.fbq;
-  delete window.instgrm;
   document.querySelectorAll(`script[src="${EMBED_SRC}"]`).forEach((node) => node.remove());
   window.history.pushState({}, "", "/asesorias");
 });
@@ -93,6 +59,27 @@ test("the landing follows the numbered order and hides cases", () => {
     "faq",
     "cta-final",
   ]);
+  expect(
+    [...document.querySelectorAll("main section")].map((node) => {
+      const tone = node.className.includes("band-ink")
+        ? "ink"
+        : node.className.includes("band-mist")
+          ? "mist"
+          : "paper";
+      return `${node.id}:${tone}`;
+    })
+  ).toEqual([
+    "hero:paper",
+    "problemas:mist",
+    "demos:paper",
+    "sobre-emmanuel:mist",
+    "paquetes:paper",
+    "sesion:mist",
+    "como-empezar:paper",
+    "grok:mist",
+    "faq:paper",
+    "cta-final:ink",
+  ]);
   expect(SHOW_CASES).toBe(false);
   expect(CASE_ENTRIES.map((entry) => entry.key)).toEqual(["wilson-barbershop", "cerebox"]);
   expect(CASE_ENTRIES.every((entry) => entry.quote === "" && entry.metric === "" && entry.body === "")).toBe(true);
@@ -106,29 +93,33 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
 
   const primary = screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" });
-  expect(primary.length).toBeGreaterThanOrEqual(6);
-  const primaryHrefs = primary.map((node) => node.getAttribute("href"));
-  expect(primaryHrefs.filter((value) => value === href("hero")).length).toBeGreaterThanOrEqual(2);
-  expect(primaryHrefs).toContain(href("discovery"));
-  expect(primaryHrefs).toContain(href("session"));
-  expect(primaryHrefs).toContain(href("setup"));
-  expect(primaryHrefs).toContain(href("monthly"));
+  expect(primary).toHaveLength(3);
+  expect(primary.map((node) => node.getAttribute("href"))).toEqual([href("hero"), href("session"), href("hero")]);
+  expect(primary.map((node) => node.closest("section")?.id)).toEqual(["hero", "sesion", "cta-final"]);
+  for (const node of primary) expect(node.className).toMatch(/\bbtn-cta\b/);
+  expect(document.body.innerHTML).not.toContain(encodeURIComponent(whatsappMessage("es", "discovery")));
+  expect(document.body.innerHTML).not.toContain(encodeURIComponent(whatsappMessage("es", "setup")));
+  expect(document.body.innerHTML).not.toContain(encodeURIComponent(whatsappMessage("es", "monthly")));
   expect(whatsappMessage("es", "hero")).toBe(HERO);
   expect(whatsappMessage("es", "session")).toBe("Hola, quiero información sobre la Automation Session.");
 
-  expect(screen.getByRole("link", { name: "Descubrí qué podés automatizar" })).toHaveAttribute("href", href("hero"));
-  expect(screen.getByRole("link", { name: "Clínica dental" })).toHaveAttribute("href", "/asesorias/clinicas");
-  expect(screen.getAllByRole("link", { name: "Ver qué incluye la asesoría" })[0]).toHaveAttribute("href", "#sesion");
-  expect(screen.getAllByRole("link", { name: "Ver qué incluye la asesoría" })[0].className).not.toMatch(/\bbtn\b/);
+  const discover = screen.getByRole("link", { name: "Descubrí qué podés automatizar" });
+  expect(discover).toHaveAttribute("href", href("hero"));
+  expect(discover.closest("section")?.id).toBe("demos");
+  expect(discover.className).toMatch(/\bbtn-cta\b/);
+  const clinic = screen.getByRole("link", { name: "Clínica dental" });
+  expect(clinic).toHaveAttribute("href", "/asesorias/clinicas");
+  expect(clinic.className).toContain("min-h-11");
+  const included = screen.getByRole("link", { name: "Ver qué incluye la asesoría" });
+  expect(included).toHaveAttribute("href", "#sesion");
+  expect(included.className).toMatch(/\bbtn\b/);
+  expect(included.className).not.toMatch(/underline/);
 
-  const calls = screen.getAllByRole("link", { name: "Agendar llamada exploratoria · 15 min" });
-  expect(calls).toHaveLength(2);
-  for (const call of calls) {
-    expect(call).toHaveAttribute("href", href("exploratory"));
-    expect(call.className).toMatch(/\bbtn-secondary\b/);
-    expect(call.className).not.toMatch(/\bbtn-primary\b/);
-  }
-  expect(calls.map((node) => node.closest("section")?.id)).toEqual(["como-empezar", "cta-final"]);
+  const call = screen.getByRole("link", { name: "Agendar llamada exploratoria · 15 min" });
+  expect(call).toHaveAttribute("href", href("exploratory"));
+  expect(call.className).toMatch(/\bbtn-cta\b/);
+  expect(call.className).not.toMatch(/\bbtn-primary\b/);
+  expect(call.closest("section")?.id).toBe("como-empezar");
   expect(whatsappMessage("es", "exploratory")).toBe(EXPLORATORY);
   expect(document.getElementById("como-empezar")).toHaveTextContent(
     "El pago es por SINPE Móvil o transferencia bancaria. Te pasamos los detalles y el diagnóstico por WhatsApp."
@@ -171,14 +162,19 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
     "La sesión es de 90 minutos y salís con una primera automatización guiada, si el alcance lo permite."
   );
   expect(screen.queryByText(/próximamente|placeholder|secuencia por grabar/i)).not.toBeInTheDocument();
-  expect(document.querySelectorAll("blockquote.instagram-media")).toHaveLength(1);
+  expect(document.querySelector("blockquote.instagram-media")).toBeNull();
+  expect(document.querySelector("iframe")).toBeNull();
+  expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
   expect(document.body.innerHTML).not.toContain("docs.google.com");
 
   const about = document.getElementById("sobre-emmanuel");
   const framezz = screen.getByRole("link", { name: "Studio Framezz" });
   expect(about).toContainElement(framezz);
   expect(framezz).toHaveAttribute("href", "https://studioframezz.com");
-  expect(screen.getByRole("link", { name: "Cavos" })).toHaveAttribute("href", "https://cavos.xyz/");
+  expect(framezz.className).toContain("min-h-11");
+  const cavos = screen.getByRole("link", { name: "Cavos" });
+  expect(cavos).toHaveAttribute("href", "https://cavos.xyz/");
+  expect(cavos.className).toContain("min-h-11");
   expect(about?.textContent).toMatch(/Soy Emmanuel Agüero, ingeniero en Sistemas/);
   expect(about?.textContent).toMatch(/Snap Finance/);
   expect(about?.textContent).not.toMatch(/Lumos|Go Stark Me/);
@@ -195,20 +191,31 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
   expect(photos[0].className).toContain("object-[center_35%]");
   expect(decodeURIComponent(photos[0].getAttribute("src") ?? "")).toContain("emmanuel-charla.webp");
   expect(screen.getByRole("heading", { level: 2, name: "Quién está detrás" })).toBeInTheDocument();
-  expect(document.getElementById("hero")?.querySelector("blockquote.instagram-media")).not.toBeNull();
   expect(document.querySelector("video")).toBeNull();
 
-  const quote = document.querySelector("blockquote.instagram-media");
-  expect(quote).toHaveAttribute("data-instgrm-permalink", INSTAGRAM_POST);
   const reel = screen.getByRole("link", { name: "Ver el reel en Instagram" });
-  expect(quote).toContainElement(reel);
-  expect(decodeURIComponent(screen.getByRole("img", { name: /Miniatura del reel/ }).getAttribute("src") ?? "")).toContain(
-    REEL_POSTER
-  );
-
+  expect(document.getElementById("hero")).toContainElement(reel);
+  expect(reel).toHaveAttribute("href", INSTAGRAM_POST);
+  expect(reel.parentElement?.className).toContain("aspect-[9/16]");
+  expect(screen.queryByRole("img", { name: /Miniatura del reel/ })).not.toBeInTheDocument();
+  expect(screen.getByText("Lo dejamos listo para que trabaje por vos.")).toBeInTheDocument();
+  expect(screen.getByText("Responde mensajes por vos a cualquier hora.")).toBeInTheDocument();
+  expect(screen.getByText("Manda recordatorios.")).toBeInTheDocument();
+  expect(screen.getByText("Hace las tareas repetidas.")).toBeInTheDocument();
   expect(
-    screen.getByText("Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa.")
+    screen.getByText("Contenido independiente, sin afiliación ni respaldo de Grok Bot.")
   ).toBeInTheDocument();
+  expect(screen.queryByText(/computadora propia en la nube/)).not.toBeInTheDocument();
+
+  const disclaimer = screen.getByText(
+    "Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa."
+  );
+  expect(disclaimer.closest("ul")?.className).toContain("text-quiet");
+  expect(disclaimer.closest(".band-ink")).not.toBeNull();
+  expect(document.body.innerHTML).not.toMatch(/text-ink\/45/);
+  expect(screen.getByRole("link", { name: "Material" }).className).toContain("min-h-11");
+
+  expect(disclaimer).toBeInTheDocument();
   const withoutDisclaimer = (document.body.textContent ?? "").replace(
     "Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa.",
     ""
@@ -225,15 +232,10 @@ test("english keeps the same structure and the translated messages", () => {
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "Your business can do more, without you having to work more."
   );
-  expect(screen.getAllByRole("link", { name: "I want to automate my business" }).length).toBeGreaterThanOrEqual(6);
-  expect(screen.getAllByRole("link", { name: "Book an exploratory call · 15 min" })).toHaveLength(2);
-  expect(screen.getAllByRole("link", { name: "Book an exploratory call · 15 min" })[0]).toHaveAttribute(
-    "href",
-    href("exploratory", "en")
-  );
-  expect(screen.getAllByRole("link", { name: "Book an exploratory call · 15 min" })[1].closest("section")?.id).toBe(
-    "cta-final"
-  );
+  expect(screen.getAllByRole("link", { name: "I want to automate my business" })).toHaveLength(3);
+  const call = screen.getByRole("link", { name: "Book an exploratory call · 15 min" });
+  expect(call).toHaveAttribute("href", href("exploratory", "en"));
+  expect(call.closest("section")?.id).toBe("como-empezar");
   expect(
     screen.getByText(
       "Payment is by SINPE Móvil or bank transfer. We send you the details and the diagnosis on WhatsApp."
@@ -264,24 +266,20 @@ test("buttons and the disclaimer are in the server HTML", () => {
   expect(html).not.toContain("Escribime por WhatsApp");
   expect(html).toContain("Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa.");
   expect(html).toContain(INSTAGRAM_POST);
+  expect(html).not.toContain(EMBED_SRC);
+  expect(html).not.toContain("<iframe");
   expect(publicPriceHit(html)).toBeNull();
 });
 
-test("instagram embed.js loads when the reel scrolls into view", () => {
-  const observers = installIntersectionObserver();
-  const process = vi.fn();
-  window.instgrm = { Embeds: { process } };
+test("the reel iframe loads on click and never requests embed.js", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
   expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
-  intersectAll(observers, false);
+  expect(document.querySelector("iframe")).toBeNull();
+  fireEvent.click(screen.getByRole("link", { name: "Ver el reel en Instagram" }));
+  const frame = screen.getByTitle(REEL_TITLE);
+  expect(frame.tagName).toBe("IFRAME");
+  expect(frame).toHaveAttribute("src", "https://www.instagram.com/reel/Df3oZighBw8/embed");
   expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
-  intersectAll(observers, true);
-  const script = document.querySelector<HTMLScriptElement>(`script[src="${EMBED_SRC}"]`);
-  expect(script).not.toBeNull();
-  act(() => {
-    script!.dispatchEvent(new Event("load"));
-  });
-  expect(process).toHaveBeenCalled();
 });
 
 test("whatsapp clicks send Contact with a button id and stay no-ops without a pixel", () => {
@@ -294,14 +292,14 @@ test("whatsapp clicks send Contact with a button id and stay no-ops without a pi
   process.env.NEXT_PUBLIC_META_PIXEL_ID = PIXEL_ID;
   const fbq = vi.fn();
   window.fbq = fbq;
-  fireEvent.click(screen.getAllByRole("link", { name: "Agendar llamada exploratoria · 15 min" })[1]);
+  fireEvent.click(screen.getByRole("link", { name: "Agendar llamada exploratoria · 15 min" }));
   const contacts = fbq.mock.calls.filter((call) => call[0] === "track" && call[1] === "Contact");
   expect(contacts.length).toBeGreaterThan(0);
-  expect(contacts.at(-1)?.[2]).toMatchObject({ content_name: "final_secondary" });
+  expect(contacts.at(-1)?.[2]).toMatchObject({ content_name: "start_exploratory" });
   const custom = fbq.mock.calls.filter((call) => call[0] === "trackCustom" && call[1] === "cta_click");
   expect(custom.at(-1)?.[2]).toMatchObject({
-    button_id: "final_secondary",
-    location: "final_secondary",
+    button_id: "start_exploratory",
+    location: "como_empezar",
     type: "llamada_exploratoria",
   });
   expect(document.body.innerHTML).not.toContain(PIXEL_ID);

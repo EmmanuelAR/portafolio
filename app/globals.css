@@ -201,3 +201,70 @@ body {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }
+
+/* Asesorías: alternating bands, one CTA accent, small text at 4.5:1+. */
+.asesorias {
+  --asesoria-muted: #3a3a3a;
+  --asesoria-line: #767676;
+  --asesoria-cta: #25d366;
+  --asesoria-cta-ink: #04210e;
+}
+.asesorias .mono-label {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--asesoria-muted);
+}
+.asesorias .text-quiet {
+  color: var(--asesoria-muted);
+}
+.asesorias .band-paper {
+  background: #fff;
+  color: #000;
+}
+.asesorias .band-mist {
+  background: #f5f5f5;
+  color: #000;
+}
+.asesorias .band-ink {
+  background: #000;
+  color: #fff;
+}
+.asesorias .band-ink .mono-label,
+.asesorias .band-ink .text-quiet {
+  color: #f2f2f2;
+}
+.asesorias .btn-cta {
+  background: var(--asesoria-cta);
+  color: var(--asesoria-cta-ink);
+  border: 1px solid var(--asesoria-cta-ink);
+}
+.asesorias .btn-cta:hover {
+  background: #1ebd5a;
+  color: var(--asesoria-cta-ink);
+}
+.asesorias .band-ink :focus-visible {
+  outline-color: #fff;
+}
+.asesorias section[id] {
+  scroll-margin-top: 5.5rem;
+}
+.asesorias .steps > li {
+  position: relative;
+}
+.asesorias .band-paper .steps > li > span[aria-hidden] {
+  background: #fff;
+}
+.asesorias .band-mist .steps > li > span[aria-hidden] {
+  background: #f5f5f5;
+}
+@media (min-width: 1280px) {
+  .asesorias .steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.35rem;
+    left: 4.75rem;
+    right: -2rem;
+    height: 2px;
+    background: var(--asesoria-line);
+  }
+}
