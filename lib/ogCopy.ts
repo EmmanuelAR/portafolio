@@ -73,12 +73,12 @@ export function landingOgLines(lang: Lang): {
     return {
       titleLines: ["The employee", "who never gets tired"],
       tagline: "Automation advisory for founders",
-      footer: "lifetime support · ai automation",
+      footer: "90 minutes · ai automation",
     };
   }
   return {
     titleLines: ["El empleado", "que no se cansa"],
     tagline: "Asesoría de automatización para emprendedores",
-    footer: "soporte de por vida · automatización con ia",
+    footer: "90 minutos · automatización con ia",
   };
 }

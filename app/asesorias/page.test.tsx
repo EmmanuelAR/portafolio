@@ -28,8 +28,17 @@ test("a single service renders its landing on /asesorias without the hub", async
   expect(document.querySelector('a[href="/asesorias/el-empleado-que-no-se-cansa"]')).toBeNull();
 
   expect(screen.getByText("¿Necesito saber de tecnología?")).toBeInTheDocument();
+  expect(screen.getByText("¿Cuánto cuesta?")).toBeInTheDocument();
+  expect(screen.queryByText("Ejemplos de tareas")).not.toBeInTheDocument();
+  expect(document.body.textContent).not.toMatch(/pain points|por vida/i);
   const ctas = screen.getAllByRole("link", { name: "Escribime por WhatsApp" });
   expect(ctas).toHaveLength(3);
+  expect(new Set(ctas.map((cta) => cta.getAttribute("href"))).size).toBe(1);
+  expect(
+    screen.getByText(
+      "Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa."
+    )
+  ).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "asesorías" })).toHaveAttribute("href", "/asesorias");
 
   const scripts = document.querySelectorAll('script[type="application/ld+json"]');
