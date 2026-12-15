@@ -97,6 +97,19 @@ test("the landing follows the numbered order and hides cases", () => {
   expect(screen.queryByRole("link", { name: /llamada exploratoria de 15/i })).not.toBeInTheDocument();
 });
 
+test("the desktop hero gives the copy about 60% and centers it on the reel", () => {
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  const grid = document.querySelector("#hero .grid");
+  expect(grid?.className).toContain("items-start");
+  expect(grid?.className).toContain("lg:items-center");
+  expect(grid?.className).toContain("lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]");
+  const heading = screen.getByRole("heading", { level: 1 });
+  expect(heading.className).toContain("max-w-[16ch]");
+  expect(heading.className).toContain("lg:max-w-none");
+  expect(heading.parentElement?.className).toContain("contents");
+  expect(heading.parentElement?.className).toContain("lg:flex");
+});
+
 test("whatsapp buttons use the contextual prefilled messages", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
 

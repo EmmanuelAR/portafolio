@@ -118,12 +118,12 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
   return (
     <main className="overflow-x-clip">
       <Band id="hero" tone="paper" shellClassName="pb-20 pt-[4.75rem] sm:pb-32 sm:pt-32 lg:pb-40">
-        <div className="grid items-start lg:grid-cols-[minmax(0,1.1fr)_minmax(240px,380px)] lg:gap-x-16">
+        <div className="grid items-start lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center lg:gap-x-16">
           <div className="contents lg:flex lg:flex-col">
-            <p className="mono-label order-1 max-w-[36ch] lg:order-1">{copy.kicker}</p>
+            <p className="mono-label order-1 max-w-[36ch] lg:order-1 lg:max-w-none">{copy.kicker}</p>
             <h1
               ref={headlineRef}
-              className="order-2 mt-5 max-w-[16ch] text-[2rem] font-semibold leading-[1.12] tracking-brand text-balance sm:text-6xl lg:order-2"
+              className="order-2 mt-5 max-w-[16ch] text-[2rem] font-semibold leading-[1.12] tracking-brand text-balance sm:text-6xl lg:order-2 lg:max-w-none"
             >
               {HEADLINE_A[lang]}
             </h1>
@@ -136,7 +136,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
                 className={CTA}
               />
             </div>
-            <div className="order-5 mt-8 max-w-[42ch] lg:order-3 lg:mt-6">
+            <div className="order-5 mt-8 max-w-[42ch] lg:order-3 lg:mt-6 lg:max-w-none">
               <p className="text-lg leading-relaxed text-secondary">{copy.subtitle}</p>
               <p className="mt-4 text-sm leading-relaxed text-quiet">{copy.support}</p>
             </div>
