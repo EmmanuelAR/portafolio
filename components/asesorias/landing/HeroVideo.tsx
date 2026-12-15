@@ -17,7 +17,7 @@ export default function HeroVideo({
       permalink={url}
       label={label}
       title={title}
-      className="w-full max-w-[380px] lg:max-w-none"
+      className="w-full max-w-[400px]"
     />
   );
 }

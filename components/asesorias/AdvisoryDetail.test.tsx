@@ -5,7 +5,6 @@ import { routeAdvisories } from "@/lib/advisoryRouting";
 import { whatsappUrl } from "@/lib/asesorias";
 import {
   CASE_ENTRIES,
-  HERO_VIDEO_POSTER,
   HERO_VIDEO_URL,
   INSTAGRAM_WHATSAPP,
   SHOW_CASES,
@@ -188,9 +187,11 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
     "La sesión es de 90 minutos y salís con una primera automatización guiada, si el alcance lo permite."
   );
   expect(screen.queryByText(/próximamente|placeholder|secuencia por grabar/i)).not.toBeInTheDocument();
-  expect(document.querySelector("blockquote.instagram-media")).toBeNull();
+  const embed = document.querySelector("#hero blockquote.instagram-media");
+  expect(embed).toHaveAttribute("data-instgrm-permalink", INSTAGRAM_POST);
+  expect(embed).toHaveAttribute("title", REEL_TITLE);
   expect(document.querySelector("iframe")).toBeNull();
-  expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
+  expect(document.querySelector("#hero img")).toBeNull();
   expect(document.body.innerHTML).not.toContain("docs.google.com");
 
   const about = document.getElementById("sobre-emmanuel");
@@ -219,13 +220,10 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
   expect(screen.getByRole("heading", { level: 2, name: "Quién está detrás" })).toBeInTheDocument();
   expect(document.querySelector("video")).toBeNull();
 
-  const reel = screen.getByRole("link", { name: "Ver el reel en Instagram" });
-  expect(document.getElementById("hero")).toContainElement(reel);
+  const reel = embed?.querySelector("a");
   expect(reel).toHaveAttribute("href", INSTAGRAM_POST);
-  expect(reel.parentElement?.className).toContain("aspect-[9/16]");
-  const poster = document.querySelector("#hero img[alt='']");
-  expect(decodeURIComponent(poster?.getAttribute("src") ?? "")).toContain(HERO_VIDEO_POSTER.src);
-  expect(poster).toHaveAttribute("alt", "");
+  expect(reel).toHaveTextContent("Ver el reel en Instagram");
+  expect(reel?.getAttribute("class") ?? "").not.toContain("inset-0");
   expect(screen.queryByRole("img", { name: /Miniatura del reel/ })).not.toBeInTheDocument();
   expect(screen.getByText("Lo dejamos listo para que trabaje por vos.")).toBeInTheDocument();
   expect(screen.getByText("Responde mensajes por vos a cualquier hora.")).toBeInTheDocument();
@@ -295,20 +293,24 @@ test("buttons and the disclaimer are in the server HTML", () => {
   expect(html).not.toContain("Escribime por WhatsApp");
   expect(html).toContain("Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa.");
   expect(html).toContain(INSTAGRAM_POST);
-  expect(html).not.toContain(EMBED_SRC);
+  expect(html).toContain("instagram-media");
+  expect(html).toContain(`data-instgrm-permalink="${INSTAGRAM_POST}"`);
+  expect(html).not.toContain("reel-df3oZighBw8.jpg");
   expect(html).not.toContain("<iframe");
   expect(publicPriceHit(html)).toBeNull();
 });
 
-test("the reel iframe loads on click and never requests embed.js", () => {
+test("the reel embed is in the first render and does not wait for a click", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
-  expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
+  const embed = document.querySelector("#hero blockquote.instagram-media");
+  expect(embed).toHaveAttribute("data-instgrm-permalink", INSTAGRAM_POST);
+  expect(embed).toHaveAttribute("title", REEL_TITLE);
+  expect(embed?.parentElement?.className).toContain("max-w-[400px]");
+  expect(embed?.parentElement?.className).toContain("min-h-[630px]");
+  expect(embed?.parentElement?.className).toContain("sm:min-h-[710px]");
   expect(document.querySelector("iframe")).toBeNull();
-  fireEvent.click(screen.getByRole("link", { name: "Ver el reel en Instagram" }));
-  const frame = screen.getByTitle(REEL_TITLE);
-  expect(frame.tagName).toBe("IFRAME");
-  expect(frame).toHaveAttribute("src", "https://www.instagram.com/reel/Df3oZighBw8/embed");
-  expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
+  expect(document.querySelector("#hero img")).toBeNull();
+  expect(screen.queryByRole("link", { name: "Ver el reel en Instagram" })).toBeInTheDocument();
 });
 
 test("whatsapp clicks send Contact with a button id and stay no-ops without a pixel", () => {
