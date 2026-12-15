@@ -1,23 +1,24 @@
 import { render } from "@testing-library/react";
 import AdvisoryJsonLd from "@/components/asesorias/AdvisoryJsonLd";
-import { faqPageJsonLd, serviceJsonLd } from "./advisorySchema";
-import { landingCopy } from "./asesorias";
+import { faqPageJsonLd, nicheJsonLd, serviceJsonLd } from "./advisorySchema";
+import { landingCopy } from "./asesoriaLanding";
+import { publicPriceHit } from "./publicPrice";
 import { SITE_URL } from "./site";
 
 const SLUG = "el-empleado-que-no-se-cansa";
 
-test("spanish service json-ld stays the detalle summary and has no price", () => {
+test("spanish service json-ld is a professional service and has no price", () => {
   const data = serviceJsonLd(SLUG, "es");
   expect(data).toMatchObject({
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: "El empleado que no se cansa",
-    serviceType: "Asesoría de automatización con inteligencia artificial",
-    description:
-      "Asesoría para emprendedores: diagnóstico previo de lo que te quita tiempo, una sesión de unos 90 minutos donde te enseño a usar Grok Bot y salís con tus primeras tareas funcionando, y 7 días de dudas por WhatsApp.",
+    "@type": "ProfessionalService",
+    name: "Automatización e inteligencia artificial para negocios",
+    serviceType: "Consultoría de inteligencia artificial",
     url: `${SITE_URL}/asesorias`,
   });
-  expect(JSON.stringify(data)).not.toMatch(/offers|price|USD|₡|\$\s?\d/i);
+  const blob = JSON.stringify(data);
+  expect(blob).not.toMatch(/offers|price|priceRange|aggregateRating|review/i);
+  expect(publicPriceHit(blob)).toBeNull();
 });
 
 test("service url follows the public path for one service and for several", () => {
@@ -26,63 +27,41 @@ test("service url follows the public path for one service and for several", () =
   expect(serviceJsonLd(SLUG, "es", [{ slug: SLUG }, { slug: "otra" }])?.url).toBe(
     `${SITE_URL}/asesorias/${SLUG}`
   );
-  expect(serviceJsonLd(SLUG, "en", [{ slug: SLUG }, { slug: "otra" }])?.url).toBe(
-    `${SITE_URL}/asesorias/${SLUG}?lang=en`
-  );
 });
 
-test("english service json-ld is the english session and url", () => {
-  expect(serviceJsonLd(SLUG, "en")).toMatchObject({
-    "@type": "Service",
-    name: "The employee who never gets tired",
-    serviceType: "AI automation advisory",
-    description:
-      "Advisory for entrepreneurs: a prior diagnosis of what takes your time, a session of about 90 minutes where I teach you to use Grok Bot and you leave with your first tasks running, and 7 days of questions on WhatsApp.",
-    url: `${SITE_URL}/asesorias?lang=en`,
-  });
-  expect(JSON.stringify(serviceJsonLd(SLUG, "en"))).not.toMatch(/offers|priceCurrency|\$\s?\d/);
-});
-
-test("faq page json-ld copies the visible questions for each language", () => {
+test("faq page json-ld copies the visible questions and has no price", () => {
   for (const lang of ["es", "en"] as const) {
     const data = faqPageJsonLd(SLUG, lang);
-    expect(data).toMatchObject({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-    });
-    expect(data?.mainEntity).toHaveLength(7);
     expect(data?.mainEntity).toEqual(
-      landingCopy[lang].faq.map((item) => ({
+      landingCopy(lang).faq.map((item) => ({
         "@type": "Question",
         name: item.question,
         acceptedAnswer: { "@type": "Answer", text: item.answer },
       }))
     );
+    expect(publicPriceHit(JSON.stringify(data))).toBeNull();
   }
   expect(faqPageJsonLd("otra", "es")).toBeNull();
 });
 
-test("landing scripts embed parseable json-ld for the active language", () => {
+test("landing scripts embed professional service and faq for the active language", () => {
   const view = render(<AdvisoryJsonLd slug={SLUG} lang="en" />);
   const scripts = view.container.querySelectorAll('script[type="application/ld+json"]');
   expect(scripts).toHaveLength(2);
   const parsed = [...scripts].map((node) => JSON.parse(node.innerHTML));
-  expect(parsed.map((block) => block["@type"])).toEqual(["Service", "FAQPage"]);
-  expect(parsed[0].name).toBe("The employee who never gets tired");
-  expect(parsed[1].mainEntity).toHaveLength(7);
-  expect(parsed[1].mainEntity[2].name).toBe("Is the Grok Bot subscription included?");
-  expect(parsed[1].mainEntity[2].acceptedAnswer.text).toBe(
-    "No, it's paid separately, directly to the tool."
+  expect(parsed.map((block) => block["@type"])).toEqual(["ProfessionalService", "FAQPage"]);
+  expect(parsed[1].mainEntity.some((item: { name: string }) => item.name === "How much does it cost?")).toBe(
+    true
   );
-  view.unmount();
+  expect(publicPriceHit(JSON.stringify(parsed))).toBeNull();
+});
 
-  const es = render(<AdvisoryJsonLd slug={SLUG} lang="es" />);
-  const esBlocks = [...es.container.querySelectorAll('script[type="application/ld+json"]')].map(
-    (node) => JSON.parse(node.innerHTML)
-  );
-  expect(esBlocks[0].name).toBe("El empleado que no se cansa");
-  expect(esBlocks[0].url).toBe(`${SITE_URL}/asesorias`);
-  expect(esBlocks[1].mainEntity[1].acceptedAnswer.text).toBe(
-    "Tu computadora y una cuenta de Grok Bot. Si no la tenés, te ayudo a crearla antes de la sesión."
-  );
+test("niche schema has no price", () => {
+  for (const id of ["clinicas", "tiendas", "servicios"] as const) {
+    const data = nicheJsonLd(id, "es");
+    expect(data["@type"]).toBe("ProfessionalService");
+    expect(data.url).toBe(`${SITE_URL}/asesorias/${id}`);
+    expect(JSON.stringify(data)).not.toMatch(/offers|priceRange|aggregateRating/);
+    expect(publicPriceHit(JSON.stringify(data))).toBeNull();
+  }
 });

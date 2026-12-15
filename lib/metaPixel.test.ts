@@ -30,10 +30,15 @@ test("trackMeta forwards standard events when a numeric id is set", () => {
 
   trackMeta("Contact");
   trackMeta("ViewContent");
+  trackMeta("Contact", { content_name: "hero_primary", device: "desktop" });
 
   expect(metaPixelId()).toBe(PIXEL_ID);
   expect(fbq).toHaveBeenNthCalledWith(1, "track", "Contact");
   expect(fbq).toHaveBeenNthCalledWith(2, "track", "ViewContent");
+  expect(fbq).toHaveBeenNthCalledWith(3, "track", "Contact", {
+    content_name: "hero_primary",
+    device: "desktop",
+  });
 });
 
 test("bootstrap snippet inits the given id and sends PageView", () => {

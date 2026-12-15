@@ -1,0 +1,502 @@
+import type { Lang } from "./i18n";
+
+/** Swap this file when a new talk photo is ready. Width and height match the optimized asset. */
+export const EMMANUEL_PHOTO = {
+  src: "/asesorias/emmanuel-charla.webp",
+  alt: "Emmanuel Agüero dando una charla",
+  width: 1200,
+  height: 1116,
+} as const;
+
+/** Instagram reel shown once, in the hero. No query string. */
+export const HERO_VIDEO_URL = "https://www.instagram.com/reel/Df3oZighBw8/";
+
+export const HERO_VIDEO_POSTER = {
+  src: "/asesorias/reel-df3oZighBw8.jpg",
+  alt: "Miniatura del reel: Emmanuel dice «Vos no tenés un negocio. Tenés un trabajo.»",
+  width: 720,
+  height: 1280,
+} as const;
+
+/** Cases stay in code and off the page until Wilson Barbershop and Cerebox authorize publication. */
+export const SHOW_CASES = false;
+
+export const CASE_ENTRIES = [
+  { key: "wilson-barbershop", quote: "", metric: "", body: "" },
+  { key: "cerebox", quote: "", metric: "", body: "" },
+] as const;
+
+export const SUPPORT_HOURS = {
+  es: "de 8:00 a. m. a 10:00 p. m., hora de Costa Rica",
+  en: "from 8:00 a.m. to 10:00 p.m., Costa Rica time",
+} as const;
+
+export type MessageKey =
+  | "hero"
+  | "discovery"
+  | "session"
+  | "setup"
+  | "monthly"
+  | "exploratory"
+  | "book"
+  | "clinicas"
+  | "tiendas"
+  | "servicios";
+
+const MESSAGES: Record<Lang, Record<MessageKey, string>> = {
+  es: {
+    hero: "Hola Emmanuel, quiero automatizar mi negocio. Tengo un negocio de ___ y mi principal problema es ___.",
+    discovery: "Hola, me interesa el diagnóstico Discovery.",
+    session: "Hola, quiero información sobre la Automation Session.",
+    setup: "Hola, me interesa implementar automatizaciones en mi negocio.",
+    monthly: "Hola, quiero conocer más sobre el acompañamiento mensual.",
+    exploratory:
+      "Hola Emmanuel, quiero agendar una llamada exploratoria de 15 minutos. Mi negocio es: ___ y lo que más me quita tiempo es: ___",
+    book: "Hola Emmanuel, quiero agendar mi sesión. Tengo un negocio de ___ y mi principal problema es ___.",
+    clinicas:
+      "Hola Emmanuel, quiero automatizar mi negocio. Tengo una clínica en Costa Rica y mi principal problema es ___.",
+    tiendas:
+      "Hola Emmanuel, quiero automatizar mi negocio. Tengo una tienda en Costa Rica y mi principal problema es ___.",
+    servicios:
+      "Hola Emmanuel, quiero automatizar mi negocio. Tengo un negocio de servicios en Costa Rica y mi principal problema es ___.",
+  },
+  en: {
+    hero: "Hi Emmanuel, I want to automate my business. I have a ___ business and my main problem is ___.",
+    discovery: "Hi, I'm interested in the Discovery diagnosis.",
+    session: "Hi, I want information about the Automation Session.",
+    setup: "Hi, I'm interested in implementing automations in my business.",
+    monthly: "Hi, I want to know more about the monthly accompaniment.",
+    exploratory:
+      "Hi Emmanuel, I want to book a 15-minute exploratory call. My business is: ___ and what takes most of my time is: ___",
+    book: "Hi Emmanuel, I want to book my session. I have a ___ business and my main problem is ___.",
+    clinicas:
+      "Hi Emmanuel, I want to automate my business. I have a clinic in Costa Rica and my main problem is ___.",
+    tiendas:
+      "Hi Emmanuel, I want to automate my business. I have a shop in Costa Rica and my main problem is ___.",
+    servicios:
+      "Hi Emmanuel, I want to automate my business. I have a service business in Costa Rica and my main problem is ___.",
+  },
+};
+
+export function whatsappMessage(lang: Lang, key: MessageKey): string {
+  return MESSAGES[lang][key];
+}
+
+export const HEADLINE_A = {
+  es: "Tu negocio puede hacer más, sin que vos tengás que trabajar más.",
+  en: "Your business can do more, without you having to work more.",
+} as const;
+
+/** Shown only when NEXT_PUBLIC_ASESORIA_AB=1 assigns variant B. */
+export const HEADLINE_B = {
+  es: "Menos tareas repetitivas. Más tiempo para hacer crecer tu negocio.",
+  en: "Fewer repetitive tasks. More time to grow your business.",
+} as const;
+
+const copy = {
+  es: {
+    kicker: "Automatización e inteligencia artificial para negocios",
+    subtitle: "Automatizamos mensajes, seguimiento y tareas repetitivas con IA. Sin que tengás que programar.",
+    primaryCta: "Quiero automatizar mi negocio",
+    includedLink: "Ver qué incluye la asesoría",
+    discoverCta: "Descubrí qué podés automatizar",
+    support: "Asesoría personalizada · Implementación guiada · 7 días de acompañamiento",
+    heroVideoLabel: "Ver el reel en Instagram",
+    problemsTitle: "¿Cuánto tiempo se te va en tareas que podrían hacerse solas?",
+    problems: [
+      "Respondés lo mismo por WhatsApp todos los días.",
+      "Perdés clientes por no responder a tiempo.",
+      "Llevás citas, pagos y seguimientos a mano.",
+      "Pasás más tiempo administrando que creciendo.",
+    ],
+    problemsClose: "Si te identificás con alguna, esta asesoría es para vos.",
+    demosTitle: "Lo que se puede automatizar",
+    demosIntro: "Ejemplos ilustrativos, no son casos de clientes.",
+    illustrative: "Ejemplo ilustrativo",
+    pageLink: {
+      clinicas: "Ver la página para clínicas",
+      tiendas: "Ver la página para tiendas",
+      servicios: "Ver la página para servicios",
+    },
+    demos: [
+      {
+        id: "clinicas" as const,
+        name: "Clínica dental",
+        problem: "Preguntan por WhatsApp si hay citas, a toda hora.",
+        solution: "El asistente responde horarios y confirma la cita.",
+      },
+      {
+        id: "tiendas" as const,
+        name: "Tienda o boutique",
+        problem: "Las mismas preguntas de tallas, precios y entregas.",
+        solution: "Responde con el catálogo y anota a los interesados.",
+      },
+      {
+        id: "servicios" as const,
+        name: "Negocio de servicios",
+        problem: "Citas que se olvidan y cotizaciones sin seguimiento.",
+        solution: "Manda recordatorios y da seguimiento a cada cotización.",
+      },
+    ],
+    aboutTitle: "Quién está detrás",
+    aboutLead: "Detrás de cada automatización hay alguien que entiende la tecnología y los negocios.",
+    bio: "Soy Emmanuel Agüero, ingeniero en Sistemas (UNA) y desarrollador.",
+    quote: "Mi objetivo es ayudarte a mejorar los procesos de tu negocio con soluciones que realmente aporten valor.",
+    projectsTitle: "Proyectos reales",
+    projects: [
+      {
+        name: "Studio Framezz",
+        href: "https://studioframezz.com",
+        line: "Cofundador. Desarrollé la plataforma para vender fotos de eventos y deportes.",
+      },
+      {
+        name: "Snap Finance",
+        href: "",
+        line: "Software Development Engineer III.",
+      },
+      {
+        name: "Cavos",
+        href: "https://cavos.xyz/",
+        line: "Cofundador.",
+      },
+    ],
+    packagesTitle: "Nuestros paquetes",
+    packagesNote: "El precio depende del alcance. Te pasamos el detalle por WhatsApp.",
+    packageLabel: "Paquete",
+    recommended: "Recomendado",
+    packages: [
+      {
+        id: "discovery" as const,
+        name: "Discovery",
+        line: "Diagnóstico y plan de acción priorizado.",
+        message: "discovery" as const,
+      },
+      {
+        id: "session" as const,
+        name: "Business Automation Session",
+        line: "Sesión de 90 minutos, primera automatización guiada y 7 días de acompañamiento.",
+        message: "session" as const,
+        recommended: true,
+      },
+      {
+        id: "setup" as const,
+        name: "Business Setup",
+        line: "Implementación técnica completa, según complejidad.",
+        message: "setup" as const,
+      },
+      {
+        id: "monthly" as const,
+        name: "Acompañamiento mensual",
+        line: "Optimización, soporte y seguimiento continuo.",
+        message: "monthly" as const,
+      },
+    ],
+    sessionTitle: "La Business Automation Session",
+    sessionIntro: "Nuestro paquete recomendado para empezar.",
+    includesHeading: "Incluye",
+    excludesHeading: "No incluye",
+    includes: [
+      "Diagnóstico previo de tu negocio.",
+      "Sesión de 90 minutos para priorizar.",
+      "Primera automatización guiada, si el alcance lo permite.",
+      `7 días de acompañamiento por WhatsApp, ${SUPPORT_HOURS.es}.`,
+    ],
+    excludes: [
+      "Licencias ni suscripciones externas.",
+      "La implementación completa: eso es el Business Setup.",
+    ],
+    startTitle: "Cómo empezar",
+    start: [
+      { title: "Escribinos", body: "Por WhatsApp, contanos de tu negocio." },
+      { title: "Pago y diagnóstico", body: "Te pasamos los detalles y el diagnóstico por WhatsApp." },
+      { title: "Sesión de 90 minutos", body: "Priorizamos y trabajamos la primera automatización." },
+      { title: "7 días de acompañamiento", body: `Por WhatsApp, ${SUPPORT_HOURS.es}.` },
+    ],
+    startPrompt: "¿Todavía no sabés qué paquete te conviene?",
+    startCall: "Agendemos una llamada exploratoria de 15 minutos, sin costo, por WhatsApp.",
+    exploratoryCta: "Agendar llamada exploratoria · 15 min",
+    exploratoryNote: "Sin costo. Se agenda por WhatsApp.",
+    grokTitle: "Una de nuestras herramientas: Grok Bot",
+    grokBody:
+      "Grok Bot es un asistente con inteligencia artificial que contesta mensajes, manda recordatorios y hace tareas repetidas por vos.",
+    grokPoints: [
+      "Una tarea clara.",
+      "Las apps que vos le conectás (Gmail, calendario, Drive…).",
+      "Una computadora propia en la nube.",
+    ],
+    grokDisclaimer: "Contenido independiente, sin afiliación ni respaldo de Grok Bot.",
+    faqTitle: "Preguntas frecuentes",
+    finalKicker: "¿Arrancamos?",
+    finalTitle: "Tu negocio no necesita más trabajo manual. Necesita mejores procesos.",
+    finalBody: "Contanos cómo funciona y vemos qué podemos automatizar.",
+  },
+  en: {
+    kicker: "Automation and artificial intelligence for businesses",
+    subtitle: "We automate messages, follow-up, and repetitive tasks with AI. Without you having to code.",
+    primaryCta: "I want to automate my business",
+    includedLink: "See what's included",
+    discoverCta: "See what you can automate",
+    support: "Personal advisory · Guided implementation · 7 days of accompaniment",
+    heroVideoLabel: "Watch the reel on Instagram",
+    problemsTitle: "How much of your time goes to tasks that could run on their own?",
+    problems: [
+      "You answer the same things on WhatsApp every day.",
+      "You lose customers by not replying in time.",
+      "You handle appointments, payments, and follow-ups by hand.",
+      "You spend more time administering than growing.",
+    ],
+    problemsClose: "If you recognize any of these, this advisory is for you.",
+    demosTitle: "What can be automated",
+    demosIntro: "Illustrative examples, not client cases.",
+    illustrative: "Illustrative example",
+    pageLink: {
+      clinicas: "See the page for clinics",
+      tiendas: "See the page for shops",
+      servicios: "See the page for services",
+    },
+    demos: [
+      {
+        id: "clinicas" as const,
+        name: "Dental clinic",
+        problem: "People ask on WhatsApp, at any hour, whether there are appointments.",
+        solution: "The assistant answers the hours and confirms the appointment.",
+      },
+      {
+        id: "tiendas" as const,
+        name: "Shop or boutique",
+        problem: "The same questions about sizes, prices, and delivery.",
+        solution: "It answers from the catalog and notes who is interested.",
+      },
+      {
+        id: "servicios" as const,
+        name: "Service business",
+        problem: "Appointments get forgotten and quotes get no follow-up.",
+        solution: "It sends reminders and follows up on each quote.",
+      },
+    ],
+    aboutTitle: "Who's behind this",
+    aboutLead: "Behind every automation is someone who understands the technology and the business.",
+    bio: "I'm Emmanuel Agüero, a systems engineer (UNA) and a developer.",
+    quote: "My goal is to help you improve your business processes with solutions that actually add value.",
+    projectsTitle: "Real projects",
+    projects: [
+      {
+        name: "Studio Framezz",
+        href: "https://studioframezz.com",
+        line: "Co-founder. I built the platform to sell photos from events and sports.",
+      },
+      {
+        name: "Snap Finance",
+        href: "",
+        line: "Software Development Engineer III.",
+      },
+      {
+        name: "Cavos",
+        href: "https://cavos.xyz/",
+        line: "Co-founder.",
+      },
+    ],
+    packagesTitle: "Our packages",
+    packagesNote: "The price depends on the scope. We send you the details on WhatsApp.",
+    packageLabel: "Package",
+    recommended: "Recommended",
+    packages: [
+      {
+        id: "discovery" as const,
+        name: "Discovery",
+        line: "A diagnosis and a prioritized action plan.",
+        message: "discovery" as const,
+      },
+      {
+        id: "session" as const,
+        name: "Business Automation Session",
+        line: "A 90-minute session, a guided first automation, and 7 days of accompaniment.",
+        message: "session" as const,
+        recommended: true,
+      },
+      {
+        id: "setup" as const,
+        name: "Business Setup",
+        line: "Full technical implementation, depending on complexity.",
+        message: "setup" as const,
+      },
+      {
+        id: "monthly" as const,
+        name: "Monthly accompaniment",
+        line: "Optimization, support, and ongoing follow-up.",
+        message: "monthly" as const,
+      },
+    ],
+    sessionTitle: "The Business Automation Session",
+    sessionIntro: "Our recommended package to start.",
+    includesHeading: "Includes",
+    excludesHeading: "Does not include",
+    includes: [
+      "A prior diagnosis of your business.",
+      "A 90-minute session to prioritize.",
+      "A guided first automation, if the scope allows it.",
+      `7 days of WhatsApp accompaniment, ${SUPPORT_HOURS.en}.`,
+    ],
+    excludes: ["External licenses or subscriptions.", "The full implementation: that is Business Setup."],
+    startTitle: "How to start",
+    start: [
+      { title: "Write to us", body: "On WhatsApp, tell us about your business." },
+      { title: "Payment and diagnosis", body: "We send you the details and the diagnosis on WhatsApp." },
+      { title: "90-minute session", body: "We prioritize and work on the first automation." },
+      { title: "7 days of accompaniment", body: `On WhatsApp, ${SUPPORT_HOURS.en}.` },
+    ],
+    startPrompt: "Not sure which package fits yet?",
+    startCall: "Let's book a 15-minute exploratory call, at no cost, on WhatsApp.",
+    exploratoryCta: "Book an exploratory call · 15 min",
+    exploratoryNote: "At no cost. It is booked on WhatsApp.",
+    grokTitle: "One of our tools: Grok Bot",
+    grokBody:
+      "Grok Bot is an AI assistant that answers messages, sends reminders, and does repetitive tasks for you.",
+    grokPoints: ["One clear task.", "The apps you connect (Gmail, calendar, Drive…).", "Its own computer in the cloud."],
+    grokDisclaimer: "Independent content, with no affiliation or endorsement from Grok Bot.",
+    faqTitle: "Common questions",
+    finalKicker: "Shall we start?",
+    finalTitle: "Your business doesn't need more manual work. It needs better processes.",
+    finalBody: "Tell us how it works and we'll see what we can automate.",
+  },
+} as const;
+
+const faq = {
+  es: [
+    {
+      question: "¿Necesito saber programar?",
+      answer: "No. Si algo requiere apoyo técnico, te lo decimos antes.",
+    },
+    {
+      question: "¿Sirve para cualquier negocio?",
+      answer: "Primero revisamos tu proceso y te decimos si tiene sentido.",
+    },
+    {
+      question: "¿Me van a dejar algo funcionando?",
+      answer: "Sí, una primera automatización guiada, si el alcance lo permite.",
+    },
+    {
+      question: "¿Hay costos adicionales?",
+      answer: "Licencias o suscripciones externas van aparte. Te avisamos antes.",
+    },
+    {
+      question: "¿Qué tengo que traer?",
+      answer: "El formulario lleno y tus cuentas abiertas. Nada de contraseñas.",
+    },
+    {
+      question: "¿Cuánto cuesta?",
+      answer: "Escribinos por WhatsApp y te pasamos el detalle según tu negocio.",
+    },
+  ],
+  en: [
+    {
+      question: "Do I need to know how to code?",
+      answer: "No. If something needs technical support, we tell you beforehand.",
+    },
+    {
+      question: "Does it work for any business?",
+      answer: "We review your process first and tell you whether it makes sense.",
+    },
+    {
+      question: "Will you leave something running?",
+      answer: "Yes, a guided first automation, if the scope allows it.",
+    },
+    {
+      question: "Are there extra costs?",
+      answer: "External licenses or subscriptions are separate. We tell you beforehand.",
+    },
+    {
+      question: "What should I bring?",
+      answer: "The form filled in and your accounts open. No passwords.",
+    },
+    {
+      question: "How much does it cost?",
+      answer: "Write to us on WhatsApp and we'll send the details for your business.",
+    },
+  ],
+} as const;
+
+export function landingCopy(lang: Lang) {
+  return { ...copy[lang], faq: [...faq[lang]] };
+}
+
+export type LandingCopy = ReturnType<typeof landingCopy>;
+
+export type NicheId = "clinicas" | "tiendas" | "servicios";
+
+const niches = {
+  es: {
+    clinicas: {
+      kicker: "Clínicas en Costa Rica",
+      title: "Automatización de WhatsApp para clínicas en Costa Rica",
+      description:
+        "Te ayudamos a ordenar las consultas de citas por WhatsApp en clínicas de Costa Rica. Ejemplo ilustrativo.",
+      metaTitle: "Automatización de WhatsApp para clínicas en Costa Rica",
+      metaDescription:
+        "Consultoría de inteligencia artificial para clínicas en Costa Rica. Un ejemplo ilustrativo de citas por WhatsApp.",
+      h1: "Tu clínica puede responder las citas sin que vos estés en el chat.",
+      problem: "Preguntan por WhatsApp si hay citas, a toda hora.",
+      solution: "El asistente responde horarios y confirma la cita.",
+    },
+    tiendas: {
+      kicker: "Tiendas en Costa Rica",
+      title: "Automatización de WhatsApp para tiendas en Costa Rica",
+      description: "Te ayudamos a atender preguntas de productos, tallas y entregas en tiendas de Costa Rica.",
+      metaTitle: "Automatización de WhatsApp para tiendas en Costa Rica",
+      metaDescription:
+        "Implementación de IA para tiendas y pymes en Costa Rica. Un ejemplo ilustrativo de preguntas frecuentes.",
+      h1: "Tu tienda puede contestar lo repetido y anotar a quien pregunta.",
+      problem: "Las mismas preguntas de tallas, precios y entregas.",
+      solution: "Responde con el catálogo y anota a los interesados.",
+    },
+    servicios: {
+      kicker: "Negocios de servicios en Costa Rica",
+      title: "Automatización para negocios de servicios en Costa Rica",
+      description: "Te ayudamos con recordatorios y seguimiento de cotizaciones en negocios de servicios.",
+      metaTitle: "Automatización para negocios de servicios en Costa Rica",
+      metaDescription:
+        "Consultoría de automatización para negocios de servicios en Costa Rica. Un ejemplo ilustrativo de citas y cotizaciones.",
+      h1: "Tu negocio de servicios puede recordar citas y dar seguimiento.",
+      problem: "Citas que se olvidan y cotizaciones sin seguimiento.",
+      solution: "Manda recordatorios y da seguimiento a cada cotización.",
+    },
+  },
+  en: {
+    clinicas: {
+      kicker: "Clinics in Costa Rica",
+      title: "WhatsApp automation for clinics in Costa Rica",
+      description: "We help clinics in Costa Rica handle appointment questions on WhatsApp. An illustrative example.",
+      metaTitle: "WhatsApp automation for clinics in Costa Rica",
+      metaDescription: "AI consulting for clinics in Costa Rica. An illustrative example of appointments on WhatsApp.",
+      h1: "Your clinic can answer appointment questions without you staying in the chat.",
+      problem: "People ask on WhatsApp, at any hour, whether there are appointments.",
+      solution: "The assistant answers the hours and confirms the appointment.",
+    },
+    tiendas: {
+      kicker: "Shops in Costa Rica",
+      title: "WhatsApp automation for shops in Costa Rica",
+      description: "We help shops in Costa Rica handle questions about products, sizes, and delivery.",
+      metaTitle: "WhatsApp automation for shops in Costa Rica",
+      metaDescription: "AI implementation for shops in Costa Rica. An illustrative example of frequent questions.",
+      h1: "Your shop can answer what repeats and note who is asking.",
+      problem: "The same questions about sizes, prices, and delivery.",
+      solution: "It answers from the catalog and notes who is interested.",
+    },
+    servicios: {
+      kicker: "Service businesses in Costa Rica",
+      title: "Automation for service businesses in Costa Rica",
+      description: "We help service businesses with reminders and quote follow-up.",
+      metaTitle: "Automation for service businesses in Costa Rica",
+      metaDescription: "Automation consulting for service businesses in Costa Rica. An illustrative example.",
+      h1: "Your service business can remember appointments and follow up.",
+      problem: "Appointments get forgotten and quotes get no follow-up.",
+      solution: "It sends reminders and follows up on each quote.",
+    },
+  },
+} as const;
+
+export function nicheCopy(lang: Lang, id: NicheId) {
+  return niches[lang][id];
+}
+
+export const NICHE_IDS: NicheId[] = ["clinicas", "tiendas", "servicios"];

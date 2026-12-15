@@ -15,10 +15,19 @@ export function metaPixelId(): string | null {
 }
 
 /** Forward a standard event. No-op when the pixel id is unset or fbq is missing. */
-export function trackMeta(event: MetaEvent): void {
+export function trackMeta(event: MetaEvent, params?: Record<string, string>): void {
   if (!metaPixelId()) return;
   if (typeof window === "undefined") return;
-  window.fbq?.("track", event);
+  if (params && Object.keys(params).length > 0) window.fbq?.("track", event, params);
+  else window.fbq?.("track", event);
+}
+
+/** Custom event. No-op without a pixel id. Names stay alphanumeric so a bad label cannot inject script. */
+export function trackMetaCustom(name: string, params?: Record<string, string>): void {
+  if (!metaPixelId()) return;
+  if (typeof window === "undefined") return;
+  if (!/^[A-Za-z][A-Za-z0-9_]{0,39}$/.test(name)) return;
+  window.fbq?.("trackCustom", name, params ?? {});
 }
 
 /**
