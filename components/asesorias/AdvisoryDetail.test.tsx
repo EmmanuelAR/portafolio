@@ -3,7 +3,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import AdvisoryDetail from "./AdvisoryDetail";
 import { routeAdvisories } from "@/lib/advisoryRouting";
 import { whatsappUrl } from "@/lib/asesorias";
-import { CASE_ENTRIES, HERO_VIDEO_URL, SHOW_CASES, SUPPORT_HOURS, whatsappMessage } from "@/lib/asesoriaLanding";
+import {
+  CASE_ENTRIES,
+  HERO_VIDEO_URL,
+  INSTAGRAM_WHATSAPP,
+  SHOW_CASES,
+  SUPPORT_HOURS,
+  whatsappMessage,
+} from "@/lib/asesoriaLanding";
 import { personJsonLd } from "@/lib/meta";
 import { getAdvisory } from "@/lib/asesorias";
 import { publicPriceHit } from "@/lib/publicPrice";
@@ -93,13 +100,18 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
 
   const primary = screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" });
-  expect(primary).toHaveLength(3);
-  expect(primary.map((node) => node.getAttribute("href"))).toEqual([href("hero"), href("session"), href("hero")]);
-  expect(primary.map((node) => node.closest("section")?.id)).toEqual(["hero", "sesion", "cta-final"]);
+  expect(primary).toHaveLength(4);
+  expect(primary.map((node) => node.getAttribute("href"))).toEqual([
+    href("hero"),
+    href("sessionPackage"),
+    href("session"),
+    href("hero"),
+  ]);
+  expect(primary.map((node) => node.closest("section")?.id)).toEqual(["hero", "paquetes", "sesion", "cta-final"]);
   for (const node of primary) expect(node.className).toMatch(/\bbtn-cta\b/);
-  expect(document.body.innerHTML).not.toContain(encodeURIComponent(whatsappMessage("es", "discovery")));
-  expect(document.body.innerHTML).not.toContain(encodeURIComponent(whatsappMessage("es", "setup")));
-  expect(document.body.innerHTML).not.toContain(encodeURIComponent(whatsappMessage("es", "monthly")));
+  expect(screen.getByRole("link", { name: "Quiero un diagnóstico" })).toHaveAttribute("href", href("discovery"));
+  expect(screen.getByRole("link", { name: "Quiero implementarlo completo" })).toHaveAttribute("href", href("setup"));
+  expect(screen.getByRole("link", { name: "Quiero acompañamiento" })).toHaveAttribute("href", href("monthly"));
   expect(whatsappMessage("es", "hero")).toBe(HERO);
   expect(whatsappMessage("es", "session")).toBe("Hola, quiero información sobre la Automation Session.");
 
@@ -232,7 +244,7 @@ test("english keeps the same structure and the translated messages", () => {
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "Your business can do more, without you having to work more."
   );
-  expect(screen.getAllByRole("link", { name: "I want to automate my business" })).toHaveLength(3);
+  expect(screen.getAllByRole("link", { name: "I want to automate my business" })).toHaveLength(4);
   const call = screen.getByRole("link", { name: "Book an exploratory call · 15 min" });
   expect(call).toHaveAttribute("href", href("exploratory", "en"));
   expect(call.closest("section")?.id).toBe("como-empezar");
@@ -303,6 +315,45 @@ test("whatsapp clicks send Contact with a button id and stay no-ops without a pi
     type: "llamada_exploratoria",
   });
   expect(document.body.innerHTML).not.toContain(PIXEL_ID);
+});
+
+test("an instagram visit rewrites general whatsapp ctas and keeps each package message", () => {
+  window.history.pushState(
+    {},
+    "",
+    "/asesorias?utm_source=instagram&utm_medium=social&utm_campaign=reel&utm_content=bio"
+  );
+  process.env.NEXT_PUBLIC_META_PIXEL_ID = PIXEL_ID;
+  const fbq = vi.fn();
+  window.fbq = fbq;
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+
+  const instagram = whatsappUrl(INSTAGRAM_WHATSAPP.es);
+  const primary = screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" });
+  expect(primary.map((node) => node.getAttribute("href"))).toEqual([
+    instagram,
+    href("sessionPackage"),
+    instagram,
+    instagram,
+  ]);
+  expect(screen.getByRole("link", { name: "Quiero un diagnóstico" })).toHaveAttribute("href", href("discovery"));
+  expect(screen.getByRole("link", { name: "Quiero implementarlo completo" })).toHaveAttribute("href", href("setup"));
+  expect(screen.getByRole("link", { name: "Quiero acompañamiento" })).toHaveAttribute("href", href("monthly"));
+  expect(screen.getByRole("link", { name: "Descubrí qué podés automatizar" })).toHaveAttribute("href", instagram);
+  expect(screen.getByRole("link", { name: "Agendar llamada exploratoria · 15 min" })).toHaveAttribute(
+    "href",
+    instagram
+  );
+
+  fireEvent.click(primary[0]);
+  const custom = fbq.mock.calls.filter((call) => call[0] === "trackCustom" && call[1] === "cta_click");
+  expect(custom.at(-1)?.[2]).toMatchObject({
+    utm_source: "instagram",
+    utm_medium: "social",
+    utm_campaign: "reel",
+    utm_content: "bio",
+    button_id: "hero_primary",
+  });
 });
 
 test("the landing has no calculator and no diagnostic form", () => {

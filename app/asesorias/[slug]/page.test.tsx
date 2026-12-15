@@ -10,7 +10,14 @@ test("the sole service detail url permanently redirects and keeps the query stri
   try {
     await AdvisoryPage({
       params: Promise.resolve({ slug: "el-empleado-que-no-se-cansa" }),
-      searchParams: Promise.resolve({ lang: "en", utm_source: "ig", fbclid: "abc" }),
+      searchParams: Promise.resolve({
+        lang: "en",
+        utm_source: "instagram",
+        utm_medium: "social",
+        utm_campaign: "reel",
+        utm_content: "bio",
+        fbclid: "abc",
+      }),
     });
   } catch (error) {
     caught = error;
@@ -20,5 +27,7 @@ test("the sole service detail url permanently redirects and keeps the query stri
     throw new Error("expected a permanent redirect");
   }
   expect(getRedirectStatusCodeFromError(caught)).toBe(308);
-  expect(getURLFromRedirectError(caught)).toBe("/asesorias?lang=en&utm_source=ig&fbclid=abc");
+  expect(getURLFromRedirectError(caught)).toBe(
+    "/asesorias?lang=en&utm_source=instagram&utm_medium=social&utm_campaign=reel&utm_content=bio&fbclid=abc"
+  );
 });

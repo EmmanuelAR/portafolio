@@ -45,6 +45,8 @@ test("faq page json-ld copies the visible questions and has no price", () => {
       lang === "es" ? item.question === "¿Qué tengo que traer?" : item.question === "What should I bring?"
     );
     expect(data?.mainEntity.some((item) => item.name === duration)).toBe(true);
+    const tools = lang === "es" ? "¿Qué herramientas usan?" : "What tools do you use?";
+    expect(data?.mainEntity.some((item) => item.name === tools)).toBe(true);
     expect(bring?.answer).not.toMatch(/formulario|filled in/i);
     expect(bring?.answer).toMatch(lang === "es" ? /Nada de contraseñas/ : /No passwords/);
     expect(publicPriceHit(JSON.stringify(data))).toBeNull();

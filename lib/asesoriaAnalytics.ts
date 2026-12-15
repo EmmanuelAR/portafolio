@@ -1,7 +1,7 @@
 import { trackMeta, trackMetaCustom } from "./metaPixel";
 
 const UTM_KEY = "asesorias-utm";
-const UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign"] as const;
+const UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
 const AB_COOKIE = "asesoria_headline";
 
 export type AdvisoryEvent = "section_view" | "cta_click";

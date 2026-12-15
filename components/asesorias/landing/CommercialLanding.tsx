@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useLang, useLinkWithLang } from "@/lib/i18n";
 import { whatsappUrl } from "@/lib/asesorias";
-import { captureUtm, headlineVariant, trackAdvisory } from "@/lib/asesoriaAnalytics";
+import { captureUtm, headlineVariant, readUtm, trackAdvisory } from "@/lib/asesoriaAnalytics";
 import {
   HEADLINE_A,
   HEADLINE_B,
   landingCopy,
   whatsappMessage,
+  whatsappMessageForSource,
   type LandingCopy,
   type MessageKey,
 } from "@/lib/asesoriaLanding";
@@ -56,7 +57,7 @@ function Band({
   id,
   tone,
   children,
-  shellClassName = "py-16 sm:py-24 lg:py-32",
+  shellClassName = "py-20 sm:py-32 lg:py-40",
 }: {
   id: string;
   tone: "paper" | "mist" | "ink";
@@ -100,30 +101,33 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
   const linkWithLang = useLinkWithLang();
   const copy = landingCopy(lang);
   const headlineRef = useRef<HTMLHeadingElement>(null);
+  const [utmSource, setUtmSource] = useState("");
 
   useEffect(() => {
     captureUtm();
+    const source = readUtm().utm_source ?? "";
     const variant = headlineVariant();
     if (variant === "b" && headlineRef.current) headlineRef.current.textContent = HEADLINE_B[lang];
+    // The visit's query string is not available while rendering the server HTML.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read the URL after hydration
+    if (source) setUtmSource(source);
   }, [lang]);
 
-  const href = (key: MessageKey) => whatsappUrl(whatsappMessage(lang, key));
+  const href = (key: MessageKey) => whatsappUrl(whatsappMessageForSource(lang, key, utmSource));
 
   return (
     <main className="overflow-x-clip">
-      <Band id="hero" tone="paper" shellClassName="pb-16 pt-[4.75rem] sm:pb-24 sm:pt-32 lg:pb-32">
-        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(240px,380px)] lg:gap-16">
-          <div>
-            <p className="mono-label max-w-[36ch]">{copy.kicker}</p>
+      <Band id="hero" tone="paper" shellClassName="pb-20 pt-[4.75rem] sm:pb-32 sm:pt-32 lg:pb-40">
+        <div className="grid items-start lg:grid-cols-[minmax(0,1.1fr)_minmax(240px,380px)] lg:gap-x-16">
+          <div className="contents lg:flex lg:flex-col">
+            <p className="mono-label order-1 max-w-[36ch] lg:order-1">{copy.kicker}</p>
             <h1
               ref={headlineRef}
-              className="mt-5 max-w-[16ch] text-[2rem] font-medium leading-[1.12] tracking-brand text-balance sm:text-6xl"
+              className="order-2 mt-5 max-w-[16ch] text-[2rem] font-medium leading-[1.12] tracking-brand text-balance sm:text-6xl lg:order-2"
             >
               {HEADLINE_A[lang]}
             </h1>
-            <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-ink/80">{copy.subtitle}</p>
-            <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-quiet">{copy.support}</p>
-            <div className="mt-8 flex max-w-sm flex-col items-stretch gap-3 sm:max-w-none sm:items-start">
+            <div className="order-3 mt-8 max-w-sm lg:order-4 lg:max-w-none">
               <Wa
                 href={href("hero")}
                 label={copy.primaryCta}
@@ -131,6 +135,12 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
                 location="hero"
                 className={CTA}
               />
+            </div>
+            <div className="order-5 mt-8 max-w-[42ch] lg:order-3 lg:mt-6">
+              <p className="text-lg leading-relaxed text-ink/80">{copy.subtitle}</p>
+              <p className="mt-4 text-sm leading-relaxed text-quiet">{copy.support}</p>
+            </div>
+            <div className="order-6 mt-8 max-w-sm lg:order-5 lg:mt-3 lg:max-w-none">
               <a
                 href="#sesion"
                 className="btn btn-secondary w-full sm:w-auto"
@@ -146,7 +156,9 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
               </a>
             </div>
           </div>
-          <HeroVideo label={copy.heroVideoLabel} title={copy.heroVideoTitle} />
+          <div className="order-4 mt-8 lg:order-none lg:mt-0">
+            <HeroVideo label={copy.heroVideoLabel} title={copy.heroVideoTitle} />
+          </div>
         </div>
       </Band>
 
@@ -202,50 +214,64 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
       <Band id="sobre-emmanuel" tone="mist">
         <SectionTitle>{copy.aboutTitle}</SectionTitle>
         <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink/75">{copy.aboutLead}</p>
-        <div className="mt-10 grid items-start gap-10 sm:mt-14 sm:grid-cols-[18rem_minmax(0,1fr)] sm:gap-14">
-          <div className="max-w-sm">
-            <EmmanuelPhoto sizes="(min-width: 640px) 288px, 100vw" />
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[minmax(14rem,20rem)_minmax(0,1fr)] lg:gap-16">
+          <div className="mx-auto w-full max-w-xs lg:mx-0 lg:max-w-none">
+            <EmmanuelPhoto sizes="(min-width: 1024px) 320px, 280px" />
           </div>
           <div className="min-w-0">
             <p className="max-w-[46ch] text-lg leading-relaxed text-ink/80">{copy.bio}</p>
             <blockquote className="mt-6 max-w-[42ch] text-lg leading-relaxed text-ink">“{copy.quote}”</blockquote>
-            <h3 className="mt-12 text-lg font-medium">{copy.projectsTitle}</h3>
-            <ul className="mt-4 space-y-2">
-              {copy.projects.map((project) => (
-                <li key={project.name} className="max-w-[52ch]">
-                  {project.href ? (
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 min-w-11 items-center font-medium no-underline"
-                    >
-                      {project.name}
-                    </a>
-                  ) : (
-                    <p className="py-2.5 font-medium leading-6">{project.name}</p>
-                  )}
-                  <p className="-mt-1 font-normal leading-relaxed text-ink/75">{project.line}</p>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
+        <h3 className="mt-12 text-lg font-medium">{copy.projectsTitle}</h3>
+        <ul className="mt-4 space-y-2">
+          {copy.projects.map((project) => (
+            <li key={project.name} className="max-w-[52ch]">
+              {project.href ? (
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 min-w-11 items-center font-medium no-underline"
+                >
+                  {project.name}
+                </a>
+              ) : (
+                <p className="py-2.5 font-medium leading-6">{project.name}</p>
+              )}
+              <p className="-mt-1 font-normal leading-relaxed text-ink/75">{project.line}</p>
+            </li>
+          ))}
+        </ul>
       </Band>
 
       <Band id="paquetes" tone="paper">
         <SectionTitle>{copy.packagesTitle}</SectionTitle>
         <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink/75">{copy.packagesNote}</p>
-        <div className="mt-10 grid gap-12 sm:mt-14 sm:grid-cols-2 xl:grid-cols-4 xl:gap-8">
-          {copy.packages.map((pack) => (
-            <article key={pack.id} className="max-w-[32ch]">
-              <p className="mono-label mb-3">
-                {"recommended" in pack && pack.recommended ? copy.recommended : copy.packageLabel}
-              </p>
-              <h3 className="text-xl font-medium tracking-tight-brand">{pack.name}</h3>
-              <p className="mt-3 text-base leading-relaxed text-ink/75">{pack.line}</p>
-            </article>
-          ))}
+        <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
+          {copy.packages.map((pack) => {
+            const featured = "recommended" in pack && pack.recommended;
+            return (
+              <article key={pack.id} className={`pkg-card flex h-full flex-col${featured ? " is-featured" : ""}`}>
+                {featured ? <p className="pkg-badge">{copy.recommended}</p> : null}
+                <h3 className="text-xl font-medium tracking-tight-brand">{pack.name}</h3>
+                <p className="mt-3 text-base leading-relaxed text-ink/80">
+                  <span className="font-medium text-ink">{copy.forWhomLabel}: </span>
+                  {pack.forWhom}
+                </p>
+                <div className="mt-auto pt-8">
+                  <Wa
+                    href={whatsappUrl(whatsappMessage(lang, pack.message))}
+                    label={pack.cta}
+                    buttonId={`pkg_${pack.id}`}
+                    packageId={pack.id}
+                    location={`pkg_${pack.id}`}
+                    className={CTA}
+                  />
+                </div>
+              </article>
+            );
+          })}
         </div>
       </Band>
 
