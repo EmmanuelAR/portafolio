@@ -55,7 +55,7 @@ export default function InstagramEmbed({
               src={HERO_VIDEO_POSTER.src}
               alt=""
               fill
-              sizes="(min-width: 1024px) 380px, 100vw"
+              sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
             <span className="relative z-10 flex flex-col items-center gap-3">
