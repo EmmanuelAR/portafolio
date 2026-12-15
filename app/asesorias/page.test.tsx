@@ -15,8 +15,9 @@ test("a single service renders its landing on /asesorias without the hub", async
   const page = await AsesoriasPage({ searchParams: Promise.resolve({}) });
   render(page);
 
+  expect(screen.getByText("El empleado que no se cansa")).toBeInTheDocument();
   expect(
-    screen.getByRole("heading", { level: 1, name: "El empleado que no se cansa" })
+    screen.getByRole("heading", { level: 1, name: "Estudio tu negocio y te digo qué automatizar" })
   ).toBeInTheDocument();
   expect(
     screen.queryByRole("heading", { name: /Tu negocio necesita un empleado más/ })
@@ -28,7 +29,7 @@ test("a single service renders its landing on /asesorias without the hub", async
 
   expect(screen.getByText("¿Necesito saber de tecnología?")).toBeInTheDocument();
   const ctas = screen.getAllByRole("link", { name: "Escribime por WhatsApp" });
-  expect(ctas).toHaveLength(2);
+  expect(ctas).toHaveLength(3);
   expect(screen.getByRole("link", { name: "asesorías" })).toHaveAttribute("href", "/asesorias");
 
   const scripts = document.querySelectorAll('script[type="application/ld+json"]');
@@ -42,8 +43,9 @@ test("english /asesorias is the same landing and keeps lang on internal links", 
   const page = await AsesoriasPage({ searchParams: Promise.resolve({ lang: "en" }) });
   render(page);
 
+  expect(screen.getByText("The employee who never gets tired")).toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-    "The employee who never gets tired"
+    "I study your business and tell you what to automate"
   );
   expect(screen.queryByRole("link", { name: /all consulting/i })).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Consulting" })).toHaveAttribute(
@@ -51,7 +53,7 @@ test("english /asesorias is the same landing and keeps lang on internal links", 
     "/asesorias?lang=en"
   );
   expect(screen.getByRole("link", { name: "en" })).toHaveAttribute("href", "/asesorias?lang=en");
-  expect(screen.getAllByRole("link", { name: "Message me on WhatsApp" })).toHaveLength(2);
+  expect(screen.getAllByRole("link", { name: "Message me on WhatsApp" })).toHaveLength(3);
 });
 
 test("index switches on the number of services", () => {
@@ -63,8 +65,9 @@ test("index switches on the number of services", () => {
   };
 
   const single = render(<AsesoriasIndex lang="es" advisories={[advisory]} />);
+  expect(screen.getByText("El empleado que no se cansa")).toBeInTheDocument();
   expect(
-    screen.getByRole("heading", { level: 1, name: "El empleado que no se cansa" })
+    screen.getByRole("heading", { level: 1, name: "Estudio tu negocio y te digo qué automatizar" })
   ).toBeInTheDocument();
   expect(screen.queryByText(/Seamos honestos/)).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: /todas las asesorías/i })).not.toBeInTheDocument();

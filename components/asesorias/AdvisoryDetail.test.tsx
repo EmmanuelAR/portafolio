@@ -76,7 +76,11 @@ afterEach(() => {
 test("spanish landing shows the promise, video, and only the WhatsApp CTA", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
 
-  const title = screen.getByRole("heading", { level: 1, name: "El empleado que no se cansa" });
+  const name = screen.getByText("El empleado que no se cansa");
+  const title = screen.getByRole("heading", {
+    level: 1,
+    name: "Estudio tu negocio y te digo qué automatizar",
+  });
   const promise = screen.getByText(
     "Diagnóstico previo, una sesión con las horas que se necesiten y soporte de Emmanuel de por vida."
   );
@@ -113,12 +117,14 @@ test("spanish landing shows the promise, video, and only the WhatsApp CTA", () =
   expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
 
   const ctas = screen.getAllByRole("link", { name: "Escribime por WhatsApp" });
-  expect(ctas).toHaveLength(2);
+  expect(ctas).toHaveLength(3);
   for (const cta of ctas) {
     expect(cta).toHaveAttribute("href", WA);
     expect(cta).toHaveAttribute("target", "_blank");
   }
 
+  const steps = screen.getByRole("heading", { name: "Cómo funciona" });
+  const industries = screen.getByRole("heading", { name: "Ejemplos por industria" });
   const about = screen.getByText("De qué trata");
   const deliverables = screen.getByText("Qué te vas a llevar");
   const examples = screen.getByText("Ejemplos de tareas");
@@ -129,17 +135,21 @@ test("spanish landing shows the promise, video, and only the WhatsApp CTA", () =
     "Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa."
   );
 
+  follows(name, title);
   follows(title, promise);
   follows(promise, ctas[0]);
   follows(ctas[0], quote!);
-  follows(quote!, about);
+  follows(quote!, steps);
+  follows(steps, industries);
+  follows(industries, ctas[1]);
+  follows(ctas[1], about);
   follows(about, deliverables);
   follows(deliverables, examples);
   follows(examples, bio);
   follows(bio, detail);
   follows(detail, faq);
-  follows(faq, ctas[1]);
-  follows(ctas[1], disclaimer);
+  follows(faq, ctas[2]);
+  follows(ctas[2], disclaimer);
 
   expect(screen.queryByText("Asesoría de automatización para emprendedores")).not.toBeInTheDocument();
   expect(
@@ -147,9 +157,24 @@ test("spanish landing shows the promise, video, and only the WhatsApp CTA", () =
       "Diagnóstico previo: antes de la sesión revisamos los pain points del negocio y qué se puede optimizar con Grok Bot, para no llegar desde cero."
     )
   ).toBeInTheDocument();
-  expect(screen.getByText("Soporte de Emmanuel de por vida.")).toBeInTheDocument();
+  expect(screen.getAllByText("Soporte de Emmanuel de por vida.")).toHaveLength(2);
   expect(screen.getByText("Las horas que se necesiten")).toBeInTheDocument();
   expect(screen.queryByText(/90 minutos|7 días/)).not.toBeInTheDocument();
+  const stepSection = screen.getByRole("heading", { name: "Cómo funciona" }).closest("section");
+  expect(stepSection).toHaveTextContent(
+    "Diagnóstico previo de tus pain points y de qué optimizar con Grok Bot."
+  );
+  expect(stepSection).toHaveTextContent("Sesión personalizada: creamos la base de cada bot.");
+  expect(stepSection).toHaveTextContent("Salís sabiendo usarla, para que el equipo siga solo.");
+  expect(stepSection).toHaveTextContent("Soporte de Emmanuel de por vida.");
+  expect(screen.getByText("Ejemplos ilustrativos, no son clientes reales")).toBeInTheDocument();
+  for (const industry of ["Mueblería", "Clínica dental", "Boutique", "Veterinaria"]) {
+    expect(screen.getByRole("heading", { level: 3, name: industry })).toBeInTheDocument();
+  }
+  expect(document.body.textContent).not.toMatch(/\$\s?\d|USD|\b₡|colones/);
+  expect(
+    [...document.querySelectorAll("a.btn")].map((node) => node.textContent)
+  ).toEqual(["Escribime por WhatsApp", "Escribime por WhatsApp", "Escribime por WhatsApp"]);
   expect(screen.getByText("Contestar precios y horarios por WhatsApp")).toBeInTheDocument();
   expect(screen.getByText("Recordatorios de citas")).toBeInTheDocument();
   expect(screen.getByText("Publicar en redes")).toBeInTheDocument();
@@ -174,7 +199,7 @@ test("spanish landing shows the promise, video, and only the WhatsApp CTA", () =
   expect(screen.getByText(/no está incluida en la sesión/)).toBeInTheDocument();
   expect(screen.queryByText(/esta propuesta/)).not.toBeInTheDocument();
 
-  expect(document.querySelectorAll("a.btn")).toHaveLength(2);
+  expect(document.querySelectorAll("a.btn")).toHaveLength(3);
   expect(screen.getByText("Qué te vas a llevar")).toBeInTheDocument();
   expect(screen.getByText("Pago único · SINPE Móvil o transferencia")).toBeInTheDocument();
   expect(screen.getByText(/suscripción a Grok Bot/)).toBeInTheDocument();
@@ -198,16 +223,17 @@ test("a discreet Material link follows the disclaimer and points at /material", 
   const cta = screen.getAllByRole("link", { name: "Escribime por WhatsApp" }).at(-1)!;
   follows(cta, disclaimer);
   follows(disclaimer, material);
-  expect(screen.getAllByRole("link", { name: "Escribime por WhatsApp" })).toHaveLength(2);
-  expect(document.querySelectorAll("a.btn")).toHaveLength(2);
+  expect(screen.getAllByRole("link", { name: "Escribime por WhatsApp" })).toHaveLength(3);
+  expect(document.querySelectorAll("a.btn")).toHaveLength(3);
 });
 
 test("english keeps the same WhatsApp link and the translated landing", () => {
   window.history.pushState({}, "", "/asesorias/el-empleado-que-no-se-cansa?lang=en");
   render(<AdvisoryDetail advisory={advisory} lang="en" />);
 
+  expect(screen.getByText("The employee who never gets tired")).toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-    "The employee who never gets tired"
+    "I study your business and tell you what to automate"
   );
   expect(
     screen.getByText(
@@ -215,7 +241,7 @@ test("english keeps the same WhatsApp link and the translated landing", () => {
     )
   ).toBeInTheDocument();
   const ctas = screen.getAllByRole("link", { name: "Message me on WhatsApp" });
-  expect(ctas).toHaveLength(2);
+  expect(ctas).toHaveLength(3);
   for (const cta of ctas) {
     expect(cta).toHaveAttribute("href", WA_EN);
   }
@@ -223,9 +249,25 @@ test("english keeps the same WhatsApp link and the translated landing", () => {
   expect(screen.queryByText(/advisories/i)).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Escribime por WhatsApp" })).not.toBeInTheDocument();
   expect(screen.queryByText("Asesoría de automatización para emprendedores")).not.toBeInTheDocument();
-  expect(screen.getByText("Lifetime support from Emmanuel.")).toBeInTheDocument();
+  expect(screen.getAllByText("Lifetime support from Emmanuel.")).toHaveLength(2);
   expect(screen.getByText("As many hours as it takes")).toBeInTheDocument();
   expect(screen.queryByText(/90 minutes|7 days/)).not.toBeInTheDocument();
+  const stepSection = screen.getByRole("heading", { name: "How it works" }).closest("section");
+  expect(stepSection).toHaveTextContent(
+    "A prior diagnosis of the pain points and what to optimize with Grok Bot."
+  );
+  expect(stepSection).toHaveTextContent("A tailored session where we build the base of each bot.");
+  expect(stepSection).toHaveTextContent(
+    "You leave knowing how to use it, so the team can continue on its own."
+  );
+  expect(screen.getByText("Illustrative examples, not real clients")).toBeInTheDocument();
+  for (const industry of ["Furniture store", "Dental clinic", "Boutique", "Veterinary clinic"]) {
+    expect(screen.getByRole("heading", { level: 3, name: industry })).toBeInTheDocument();
+  }
+  expect(document.body.textContent).not.toMatch(/\$\s?\d|USD|\b₡/);
+  expect(
+    [...document.querySelectorAll("a.btn")].map((node) => node.textContent)
+  ).toEqual(["Message me on WhatsApp", "Message me on WhatsApp", "Message me on WhatsApp"]);
   expect(screen.getByText("Example tasks")).toBeInTheDocument();
   expect(screen.getByText("Answer prices and hours on WhatsApp")).toBeInTheDocument();
   expect(screen.getByText("Appointment reminders")).toBeInTheDocument();
@@ -318,7 +360,7 @@ test("reel poster stays in the blockquote after embed.js processes", () => {
   expect(quote).toContainElement(reel);
   expect(screen.getByRole("img", { name: REEL_ALT })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "@ear.dev" })).toBeInTheDocument();
-  expect(document.querySelectorAll("a.btn")).toHaveLength(2);
+  expect(document.querySelectorAll("a.btn")).toHaveLength(3);
 });
 
 test("person json-ld sameAs points instagram at ear.dev", () => {
@@ -364,14 +406,14 @@ test("WhatsApp clicks send Contact when the pixel id is set and do not cancel th
   expect(fbq).toHaveBeenCalledWith("track", "ViewContent");
 
   const ctas = screen.getAllByRole("link", { name: "Escribime por WhatsApp" });
-  expect(ctas).toHaveLength(2);
+  expect(ctas).toHaveLength(3);
   for (const cta of ctas) {
     expect(cta).toHaveAttribute("href", WA);
     expect(fireEvent.click(cta)).toBe(true);
   }
 
   const contacts = fbq.mock.calls.filter((call) => call[0] === "track" && call[1] === "Contact");
-  expect(contacts).toHaveLength(2);
+  expect(contacts).toHaveLength(3);
 });
 
 test("pixel events are a no-op on the landing when NEXT_PUBLIC_META_PIXEL_ID is unset", () => {
@@ -393,10 +435,13 @@ test("landing headings are one h1, section labels as h2, and faq questions as h3
 
   expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-    "El empleado que no se cansa"
+    "Estudio tu negocio y te digo qué automatizar"
   );
+  expect(screen.getByText("El empleado que no se cansa")).toBeInTheDocument();
 
   for (const label of [
+    "Cómo funciona",
+    "Ejemplos por industria",
     "El problema",
     "De qué trata",
     "Qué te vas a llevar",
@@ -416,8 +461,14 @@ test("landing headings are one h1, section labels as h2, and faq questions as h3
     "¿La suscripción de Grok Bot está incluida?",
   ];
   const h3s = screen.getAllByRole("heading", { level: 3 });
-  expect(h3s.map((node) => node.textContent)).toEqual(questions);
-  for (const heading of h3s) {
+  expect(h3s.map((node) => node.textContent)).toEqual([
+    "Mueblería",
+    "Clínica dental",
+    "Boutique",
+    "Veterinaria",
+    ...questions,
+  ]);
+  for (const heading of h3s.slice(4)) {
     expect(heading.closest("summary")).not.toBeNull();
     expect(heading.closest("details")).not.toBeNull();
   }

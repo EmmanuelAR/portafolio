@@ -39,6 +39,35 @@ test("landing promise matches the open session and lifetime support", () => {
   expect(blob).not.toMatch(/90 minutos|90 minutes|90-min|7 días|7 days/);
 });
 
+test("landing adds the diagnosis headline, four steps, and illustrative industries", () => {
+  expect(landingCopy.es.valueProp).toBe("Estudio tu negocio y te digo qué automatizar");
+  expect(landingCopy.en.valueProp).toBe("I study your business and tell you what to automate");
+  expect(landingCopy.es.stepsHeading).toBe("Cómo funciona");
+  expect(landingCopy.en.stepsHeading).toBe("How it works");
+  expect(landingCopy.es.steps).toEqual([
+    "Diagnóstico previo de tus pain points y de qué optimizar con Grok Bot.",
+    "Sesión personalizada: creamos la base de cada bot.",
+    "Salís sabiendo usarla, para que el equipo siga solo.",
+    "Soporte de Emmanuel de por vida.",
+  ]);
+  expect(landingCopy.en.steps).toHaveLength(4);
+  expect(landingCopy.es.industriesNote).toBe("Ejemplos ilustrativos, no son clientes reales");
+  expect(landingCopy.en.industriesNote).toBe("Illustrative examples, not real clients");
+  expect(landingCopy.es.industries.map((item) => item.name)).toEqual([
+    "Mueblería",
+    "Clínica dental",
+    "Boutique",
+    "Veterinaria",
+  ]);
+  for (const lang of ["es", "en"] as const) {
+    expect(landingCopy[lang].industries).toHaveLength(4);
+    for (const industry of landingCopy[lang].industries) {
+      expect(industry.tasks).toHaveLength(3);
+    }
+  }
+  expect(JSON.stringify(landingCopy)).not.toMatch(/\$\s?\d|USD|₡|testimonio/);
+});
+
 test("catalog prefill stays the longer advisory message", () => {
   const copy = getAdvisory("el-empleado-que-no-se-cansa")!.es;
   expect(copy.whatsappMessage).toContain("me interesa la asesoría");

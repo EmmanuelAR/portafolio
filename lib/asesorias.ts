@@ -193,9 +193,21 @@ export interface LandingFaq {
   answer: string;
 }
 
+export interface LandingIndustry {
+  name: string;
+  tasks: string[];
+}
+
 /** Copy that exists only on the ads landing, in both languages. */
 export interface LandingCopy {
+  /** Hero value proposition. The service title stays above it. */
+  valueProp: string;
   promise: string;
+  stepsHeading: string;
+  steps: string[];
+  industriesHeading: string;
+  industriesNote: string;
+  industries: LandingIndustry[];
   examplesHeading: string;
   examples: string[];
   bioHeading: string;
@@ -206,8 +218,52 @@ export interface LandingCopy {
 
 export const landingCopy: Record<Lang, LandingCopy> = {
   es: {
+    valueProp: "Estudio tu negocio y te digo qué automatizar",
     promise:
       "Diagnóstico previo, una sesión con las horas que se necesiten y soporte de Emmanuel de por vida.",
+    stepsHeading: "Cómo funciona",
+    steps: [
+      "Diagnóstico previo de tus pain points y de qué optimizar con Grok Bot.",
+      "Sesión personalizada: creamos la base de cada bot.",
+      "Salís sabiendo usarla, para que el equipo siga solo.",
+      "Soporte de Emmanuel de por vida.",
+    ],
+    industriesHeading: "Ejemplos por industria",
+    industriesNote: "Ejemplos ilustrativos, no son clientes reales",
+    industries: [
+      {
+        name: "Mueblería",
+        tasks: [
+          "Contestar medidas, telas y tiempos de entrega",
+          "Dar seguimiento a cotizaciones sin respuesta",
+          "Avisar cuando llega un pedido o cambia el inventario",
+        ],
+      },
+      {
+        name: "Clínica dental",
+        tasks: [
+          "Contestar dudas de horarios y tratamientos",
+          "Recordar citas y confirmaciones",
+          "Dar seguimiento a quien pidió cita y no confirmó",
+        ],
+      },
+      {
+        name: "Boutique",
+        tasks: [
+          "Contestar tallas, colores y disponibilidad",
+          "Avisar cuando llega mercadería o se acaba una talla",
+          "Dar seguimiento a apartados",
+        ],
+      },
+      {
+        name: "Veterinaria",
+        tasks: [
+          "Contestar horarios, vacunas y qué llevar",
+          "Recordar vacunas y controles",
+          "Avisar cuando está listo un resultado o un pedido",
+        ],
+      },
+    ],
     examplesHeading: "Ejemplos de tareas",
     examples: [
       "Contestar precios y horarios por WhatsApp",
@@ -234,8 +290,52 @@ export const landingCopy: Record<Lang, LandingCopy> = {
     ],
   },
   en: {
+    valueProp: "I study your business and tell you what to automate",
     promise:
       "A diagnosis beforehand, a session that takes as long as it needs, and lifetime support from Emmanuel.",
+    stepsHeading: "How it works",
+    steps: [
+      "A prior diagnosis of the pain points and what to optimize with Grok Bot.",
+      "A tailored session where we build the base of each bot.",
+      "You leave knowing how to use it, so the team can continue on its own.",
+      "Lifetime support from Emmanuel.",
+    ],
+    industriesHeading: "Examples by industry",
+    industriesNote: "Illustrative examples, not real clients",
+    industries: [
+      {
+        name: "Furniture store",
+        tasks: [
+          "Answer questions about sizes, fabrics, and delivery times",
+          "Follow up on quotes that went quiet",
+          "Notify when an order arrives or inventory changes",
+        ],
+      },
+      {
+        name: "Dental clinic",
+        tasks: [
+          "Answer questions about hours and treatments",
+          "Send appointment reminders and confirmations",
+          "Follow up when someone asked for a visit and didn't confirm",
+        ],
+      },
+      {
+        name: "Boutique",
+        tasks: [
+          "Answer questions about sizes, colors, and availability",
+          "Notify when new stock arrives or a size runs out",
+          "Follow up on items set aside",
+        ],
+      },
+      {
+        name: "Veterinary clinic",
+        tasks: [
+          "Answer questions about hours, vaccines, and what to bring",
+          "Remind about vaccines and checkups",
+          "Notify when a result or an order is ready",
+        ],
+      },
+    ],
     examplesHeading: "Example tasks",
     examples: [
       "Answer prices and hours on WhatsApp",
