@@ -51,7 +51,7 @@ function intersect(observer: EmbedObserver) {
 const GROK_ES =
   "Grok Bot es un asistente con inteligencia artificial que contesta mensajes, manda recordatorios y hace tareas repetidas por vos.";
 const PROMISE_ES =
-  "Diagnóstico previo, una sesión de 90 minutos y 7 días de dudas por WhatsApp. Si querés seguir, hay seguimiento mensual aparte.";
+  "Diagnóstico previo, una sesión de 90 minutos y 7 días de dudas por WhatsApp.";
 
 function setNavigatorLanguage(language: string) {
   Object.defineProperty(navigator, "language", {
@@ -141,7 +141,10 @@ test("spanish landing shows the short offer and three identical WhatsApp links",
   );
 
   expect(promise).toHaveClass("text-lead", "text-ink/80");
-  expect(grok).toHaveClass("text-lead", "text-ink/80");
+  expect(grok).toHaveClass("text-lg", "sm:text-2xl", "text-ink/80");
+  expect(grok).not.toHaveClass("text-lead");
+  expect(grok.className).not.toMatch(/text-ink\/4|text-sm|text-xs/);
+  expect(promise.textContent).not.toMatch(/seguimiento mensual/);
 
   follows(name, title);
   follows(title, promise);
@@ -211,7 +214,11 @@ test("spanish landing shows the short offer and three identical WhatsApp links",
   expect(document.body.textContent).toContain(
     "Tenés 7 días después de la sesión para escribirme cualquier duda por WhatsApp. Si querés seguir, hay seguimiento mensual aparte."
   );
-  expect(document.querySelectorAll("details")).toHaveLength(6);
+  expect(screen.getByText("¿Y después de los 7 días?")).toBeInTheDocument();
+  expect(document.body.textContent).toContain(
+    "Si querés seguir, hay seguimiento mensual aparte. Escribime y te paso el detalle."
+  );
+  expect(document.querySelectorAll("details")).toHaveLength(7);
   expect(screen.getByText(/no está incluida en la sesión/)).toBeInTheDocument();
   expect(screen.queryByText(/esta propuesta/)).not.toBeInTheDocument();
   expect(document.querySelectorAll("a.btn")).toHaveLength(3);
@@ -268,7 +275,7 @@ test("english keeps the same WhatsApp link and the translated landing", () => {
   );
   expect(
     screen.getByText(
-      "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp. If you want to continue, monthly follow-up is separate."
+      "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp."
     )
   ).toBeInTheDocument();
   expect(
@@ -341,13 +348,16 @@ test("english keeps the same WhatsApp link and the translated landing", () => {
     REEL_POSTER
   );
   const englishPromise = screen.getByText(
-    "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp. If you want to continue, monthly follow-up is separate."
+    "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp."
   );
   const englishGrok = screen.getAllByText(
     "Grok Bot is an AI assistant that answers messages, sends reminders, and does repetitive tasks for you."
   )[0];
   expect(englishPromise).toHaveClass("text-lead", "text-ink/80");
-  expect(englishGrok).toHaveClass("text-lead", "text-ink/80");
+  expect(englishGrok).toHaveClass("text-lg", "sm:text-2xl", "text-ink/80");
+  expect(englishGrok).not.toHaveClass("text-lead");
+  expect(englishPromise.textContent).not.toMatch(/monthly follow-up/);
+  expect(screen.getByText("What about after the 7 days?")).toBeInTheDocument();
   follows(englishPromise, englishGrok);
   const englishCtas = screen.getAllByRole("link", { name: "Message me on WhatsApp" });
   const how = screen.getByRole("heading", { name: "How it works" });
@@ -509,6 +519,7 @@ test("landing headings are one h1, section labels as h2, and faq questions as h3
     "¿Cuánto cuesta?",
     "¿Qué es Grok Bot?",
     "¿Y si no me sale después?",
+    "¿Y después de los 7 días?",
   ];
   const h3s = screen.getAllByRole("heading", { level: 3 });
   expect(h3s.map((node) => node.textContent)).toEqual([
@@ -522,5 +533,5 @@ test("landing headings are one h1, section labels as h2, and faq questions as h3
     expect(heading.closest("summary")).not.toBeNull();
     expect(heading.closest("details")).not.toBeNull();
   }
-  expect(document.querySelectorAll("details")).toHaveLength(6);
+  expect(document.querySelectorAll("details")).toHaveLength(7);
 });
