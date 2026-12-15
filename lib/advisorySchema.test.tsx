@@ -14,7 +14,7 @@ test("spanish service json-ld stays the detalle summary and has no price", () =>
     name: "El empleado que no se cansa",
     serviceType: "Asesoría de automatización con inteligencia artificial",
     description:
-      "Asesoría para emprendedores: diagnóstico previo de los pain points y de lo que se puede optimizar con Grok Bot, sesión personalizada con las horas que se necesiten para explicar la herramienta, dar un norte y crear la base de cada bot, y soporte de Emmanuel de por vida.",
+      "Asesoría para emprendedores: diagnóstico previo de lo que te quita tiempo, una sesión de unos 90 minutos donde te enseño a usar Grok Bot y salís con tus primeras tareas funcionando, y 7 días de dudas por WhatsApp.",
     url: `${SITE_URL}/asesorias`,
   });
   expect(JSON.stringify(data)).not.toMatch(/offers|price|USD|₡|\$\s?\d/i);
@@ -37,7 +37,7 @@ test("english service json-ld is the english session and url", () => {
     name: "The employee who never gets tired",
     serviceType: "AI automation advisory",
     description:
-      "Advisory for entrepreneurs: a prior diagnosis of the pain points and what can be optimized with Grok Bot, a tailored session for as many hours as it takes to explain the tool, set a direction, and build the base of each bot, and lifetime support from Emmanuel.",
+      "Advisory for entrepreneurs: a prior diagnosis of what takes your time, a session of about 90 minutes where I teach you to use Grok Bot and you leave with your first tasks running, and 7 days of questions on WhatsApp.",
     url: `${SITE_URL}/asesorias?lang=en`,
   });
   expect(JSON.stringify(serviceJsonLd(SLUG, "en"))).not.toMatch(/offers|priceCurrency|\$\s?\d/);
@@ -50,7 +50,7 @@ test("faq page json-ld copies the visible questions for each language", () => {
       "@context": "https://schema.org",
       "@type": "FAQPage",
     });
-    expect(data?.mainEntity).toHaveLength(3);
+    expect(data?.mainEntity).toHaveLength(6);
     expect(data?.mainEntity).toEqual(
       landingCopy[lang].faq.map((item) => ({
         "@type": "Question",
@@ -69,7 +69,7 @@ test("landing scripts embed parseable json-ld for the active language", () => {
   const parsed = [...scripts].map((node) => JSON.parse(node.innerHTML));
   expect(parsed.map((block) => block["@type"])).toEqual(["Service", "FAQPage"]);
   expect(parsed[0].name).toBe("The employee who never gets tired");
-  expect(parsed[1].mainEntity).toHaveLength(3);
+  expect(parsed[1].mainEntity).toHaveLength(6);
   expect(parsed[1].mainEntity[2].name).toBe("Is the Grok Bot subscription included?");
   expect(parsed[1].mainEntity[2].acceptedAnswer.text).toBe(
     "No, it's paid separately, directly to the tool."

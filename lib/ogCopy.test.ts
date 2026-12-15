@@ -46,8 +46,8 @@ test("landing title wraps so the subtitle is not on the same line as cansa", () 
   expect(en.titleLines).toEqual(["The employee", "who never gets tired"]);
   expect(en.tagline.toLowerCase()).not.toContain("asesoría");
   expect(en.titleLines.every((line) => line.length <= 22)).toBe(true);
-  expect(es.footer).toBe("soporte de por vida · automatización con ia");
-  expect(en.footer).toBe("lifetime support · ai automation");
-  expect(es.footer).not.toMatch(/90/);
-  expect(en.footer.toLowerCase()).not.toMatch(/spacex|\$\s?\d|90/);
+  expect(es.footer).toBe("90 minutos · automatización con ia");
+  expect(en.footer).toBe("90 minutes · ai automation");
+  expect(es.footer).not.toMatch(/por vida|spacex|\$\s?\d/i);
+  expect(en.footer.toLowerCase()).not.toMatch(/lifetime|spacex|\$\s?\d/);
 });

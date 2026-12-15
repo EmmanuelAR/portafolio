@@ -144,12 +144,11 @@ export const slides: readonly Slide[] = [
     kind: "advisory",
     title: "La asesoría",
     items: [
-      "Diagnóstico previo: sus pain points y qué optimizar con Grok Bot, para no llegar desde cero",
-      "Sesión personalizada, con las horas que se necesiten",
-      "Explicamos la herramienta, damos un norte y creamos la base de cada bot para que el equipo siga solo",
-      "Soporte de Emmanuel de por vida",
+      "Diagnóstico previo de lo que le quita tiempo",
+      "Una sesión de unos 90 minutos: aprende a usar Grok Bot y se va con sus primeras tareas funcionando",
+      "7 días de dudas por WhatsApp",
     ],
-    closing: "Se va con bots funcionando, no solo con teoría.",
+    closing: "Se va con sus primeras tareas funcionando, no solo con teoría.",
   },
   {
     kind: "cover",

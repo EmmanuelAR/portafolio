@@ -384,11 +384,12 @@ test("the deck copy stays on the ten slides and avoids forbidden brand language"
   const advisory = slides.find((slide) => slide.kind === "advisory");
   expect(advisory).toMatchObject({
     items: [
-      "Diagnóstico previo: sus pain points y qué optimizar con Grok Bot, para no llegar desde cero",
-      "Sesión personalizada, con las horas que se necesiten",
-      "Explicamos la herramienta, damos un norte y creamos la base de cada bot para que el equipo siga solo",
-      "Soporte de Emmanuel de por vida",
+      "Diagnóstico previo de lo que le quita tiempo",
+      "Una sesión de unos 90 minutos: aprende a usar Grok Bot y se va con sus primeras tareas funcionando",
+      "7 días de dudas por WhatsApp",
     ],
   });
-  expect(JSON.stringify(slides)).not.toMatch(/90 minutos|7 días/);
+  expect(JSON.stringify(slides)).not.toMatch(/pain points|por vida|horas que se necesiten|base de cada bot/i);
+  expect(JSON.stringify(advisory)).toMatch(/90 minutos/);
+  expect(JSON.stringify(advisory)).toMatch(/7 días/);
 });

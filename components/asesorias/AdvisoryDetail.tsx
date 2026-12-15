@@ -167,14 +167,14 @@ function Block({
 
 function StepList({ steps }: { steps: string[] }) {
   return (
-    <ol className="grid list-none grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+    <ol className="grid list-none grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
       {steps.map((step, index) => (
         <li
           key={step}
           className="flex min-w-0 gap-4 rounded-[4px] border border-ink/10 p-5 sm:p-6"
         >
           <span aria-hidden className="mono-label w-6 shrink-0 tabular-nums">
-            {String(index + 1).padStart(2, "0")}
+            {index + 1}
           </span>
           <p className="min-w-0 text-lg leading-snug text-ink/80">{step}</p>
         </li>
@@ -272,110 +272,96 @@ function DetailInner({
         <h1 className="mt-3 max-w-[18ch] text-display font-medium tracking-brand text-balance sm:mt-4">
           {isLanding ? landing.valueProp : copy.title}
         </h1>
-        <p className="mt-4 max-w-[36ch] text-lead text-ink/80 text-balance">
+        <p className="mt-4 max-w-[52ch] text-lead text-ink/80 text-balance">
           {isLanding ? landing.promise : copy.tagline}
         </p>
+        {isLanding ? (
+          <p className="mt-4 max-w-[52ch] text-lead text-ink/80 text-balance">{landing.grokBot}</p>
+        ) : null}
 
         <div className="mt-5 w-full max-w-sm">
           <WhatsAppButton href={wa} label={copy.whatsappCta} />
         </div>
 
-        {isLanding && <InstagramReel lang={lang} />}
+        {isLanding ? (
+          <>
+            <Block index="00" label={landing.industriesHeading}>
+              <IndustryGrid note={landing.industriesNote} industries={landing.industries} />
+            </Block>
 
-        {isLanding && (
-          <Block index="00" label={landing.stepsHeading}>
-            <StepList steps={landing.steps} />
-          </Block>
-        )}
+            <Block index="01" label={landing.stepsHeading}>
+              <StepList steps={landing.steps} />
+            </Block>
 
-        {isLanding && (
-          <Block index="01" label={landing.industriesHeading}>
-            <IndustryGrid note={landing.industriesNote} industries={landing.industries} />
-          </Block>
-        )}
+            <InstagramReel lang={lang} />
 
-        {isLanding && (
-          <div className="mt-10 w-full max-w-sm sm:mt-12">
-            <WhatsAppButton href={wa} label={copy.whatsappCta} />
-          </div>
-        )}
+            <div className="mt-10 w-full max-w-sm sm:mt-12">
+              <WhatsAppButton href={wa} label={copy.whatsappCta} />
+            </div>
 
-        <Block
-          index={isLanding ? "02" : "00"}
-          label={copy.hookLabel}
-          className="mt-12 border-t border-ink/10 pt-12 sm:mt-16 sm:pt-16"
-        >
-          <div className="max-w-[48ch]">
-            <h2 className="text-title font-medium tracking-tight-brand text-balance">
-              {copy.hookTitle}
-            </h2>
-            <p className="mt-4 text-lg leading-snug text-ink/70 sm:text-xl">{copy.hookBody}</p>
-          </div>
-        </Block>
-
-        <Block index={isLanding ? "03" : "01"} label={copy.aboutHeading}>
-          <BulletList items={copy.about} />
-        </Block>
-
-        <Block index={isLanding ? "04" : "02"} label={copy.deliverablesHeading}>
-          <BulletList items={copy.deliverables} loose />
-        </Block>
-
-        {isLanding && (
-          <Block index="05" label={landing.examplesHeading}>
-            <BulletList items={landing.examples} />
-          </Block>
-        )}
-
-        {isLanding && (
-          <Block index="06" label={landing.bioHeading}>
-            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-              <div className="relative h-40 w-40 shrink-0 overflow-hidden rounded-[4px] sm:h-48 sm:w-48">
-                <Image
-                  src={PORTRAIT}
-                  alt="Emmanuel Agüero Rojas"
-                  fill
-                  sizes="(min-width: 640px) 192px, 160px"
-                  className="object-cover object-top"
-                />
+            <Block index="02" label={landing.bioHeading}>
+              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+                <div className="relative h-40 w-40 shrink-0 overflow-hidden rounded-[4px] sm:h-48 sm:w-48">
+                  <Image
+                    src={PORTRAIT}
+                    alt="Emmanuel Agüero Rojas"
+                    fill
+                    sizes="(min-width: 640px) 192px, 160px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <p className="max-w-[42ch] text-lg leading-snug text-ink/80 sm:text-xl">{landing.bio}</p>
               </div>
-              <p className="max-w-[42ch] text-lg leading-snug text-ink/80 sm:text-xl">{landing.bio}</p>
-            </div>
-          </Block>
-        )}
+            </Block>
 
-        <Block index={isLanding ? "07" : "03"} label={copy.logisticsHeading}>
-          <dl className="grid gap-6 sm:grid-cols-3">
-            <div>
-              <dt className="mono-label">{copy.durationLabel}</dt>
-              <dd className="mt-2 text-lg text-ink/80">{copy.duration}</dd>
-            </div>
-            <div>
-              <dt className="mono-label">{copy.scheduleLabel}</dt>
-              <dd className="mt-2 text-lg text-ink/80">{copy.schedule}</dd>
-            </div>
-            <div>
-              <dt className="mono-label">{copy.paymentLabel}</dt>
-              <dd className="mt-2 text-lg text-ink/80">{copy.payment}</dd>
-            </div>
-          </dl>
-        </Block>
-
-        {isLanding && (
-          <Block index="08" label={landing.faqHeading}>
-            <div className="max-w-[48ch] divide-y divide-ink/10 border-y border-ink/10">
-              {landing.faq.map((item) => (
-                <details key={item.question} className="group py-4">
-                  <summary className="cursor-pointer marker:text-ink/40">
-                    <h3 className="inline text-lg font-medium leading-snug text-ink">
-                      {item.question}
-                    </h3>
-                  </summary>
-                  <p className="mt-2 text-lg leading-snug text-ink/70">{item.answer}</p>
-                </details>
-              ))}
-            </div>
-          </Block>
+            <Block index="03" label={landing.faqHeading}>
+              <div className="max-w-[48ch] divide-y divide-ink/10 border-y border-ink/10">
+                {landing.faq.map((item) => (
+                  <details key={item.question} className="group py-4">
+                    <summary className="cursor-pointer marker:text-ink/40">
+                      <h3 className="inline text-lg font-medium leading-snug text-ink">
+                        {item.question}
+                      </h3>
+                    </summary>
+                    <p className="mt-2 text-lg leading-snug text-ink/70">{item.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </Block>
+          </>
+        ) : (
+          <>
+            <Block index="00" label={copy.hookLabel}>
+              <div className="max-w-[48ch]">
+                <h2 className="text-title font-medium tracking-tight-brand text-balance">
+                  {copy.hookTitle}
+                </h2>
+                <p className="mt-4 text-lg leading-snug text-ink/70 sm:text-xl">{copy.hookBody}</p>
+              </div>
+            </Block>
+            <Block index="01" label={copy.aboutHeading}>
+              <BulletList items={copy.about} />
+            </Block>
+            <Block index="02" label={copy.deliverablesHeading}>
+              <BulletList items={copy.deliverables} loose />
+            </Block>
+            <Block index="03" label={copy.logisticsHeading}>
+              <dl className="grid gap-6 sm:grid-cols-3">
+                <div>
+                  <dt className="mono-label">{copy.durationLabel}</dt>
+                  <dd className="mt-2 text-lg text-ink/80">{copy.duration}</dd>
+                </div>
+                <div>
+                  <dt className="mono-label">{copy.scheduleLabel}</dt>
+                  <dd className="mt-2 text-lg text-ink/80">{copy.schedule}</dd>
+                </div>
+                <div>
+                  <dt className="mono-label">{copy.paymentLabel}</dt>
+                  <dd className="mt-2 text-lg text-ink/80">{copy.payment}</dd>
+                </div>
+              </dl>
+            </Block>
+          </>
         )}
 
         <section className="mt-12 border-t border-ink/10 pt-12 sm:mt-16 sm:pt-16">

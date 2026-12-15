@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import AdvisoryDetail from "./AdvisoryDetail";
 import { routeAdvisories } from "@/lib/advisoryRouting";
 import { getAdvisory } from "@/lib/asesorias";
@@ -47,6 +48,10 @@ function intersect(observer: EmbedObserver) {
     );
   });
 }
+const GROK_ES =
+  "Grok Bot es un asistente con inteligencia artificial que contesta mensajes, manda recordatorios y hace tareas repetidas por vos.";
+const PROMISE_ES =
+  "Diagnóstico previo, una sesión de 90 minutos y 7 días de dudas por WhatsApp. Si querés seguir, hay seguimiento mensual aparte.";
 
 function setNavigatorLanguage(language: string) {
   Object.defineProperty(navigator, "language", {
@@ -57,6 +62,12 @@ function setNavigatorLanguage(language: string) {
 
 function follows(before: Node, after: Node) {
   expect(before.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+}
+
+function sectionLabels() {
+  return [...document.querySelectorAll("h2.mono-label")].map((node) =>
+    (node.textContent ?? "").replace(/\s+/g, " ").trim()
+  );
 }
 
 beforeEach(() => {
@@ -73,7 +84,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("spanish landing shows the promise, video, and only the WhatsApp CTA", () => {
+test("spanish landing shows the short offer and three identical WhatsApp links", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
 
   const name = screen.getByText("El empleado que no se cansa");
@@ -81,14 +92,12 @@ test("spanish landing shows the promise, video, and only the WhatsApp CTA", () =
     level: 1,
     name: "Estudio tu negocio y te digo qué automatizar",
   });
-  const promise = screen.getByText(
-    "Diagnóstico previo, una sesión con las horas que se necesiten y soporte de Emmanuel de por vida."
-  );
+  const grok = screen.getAllByText(GROK_ES)[0];
+  const promise = screen.getByText(PROMISE_ES);
   expect(document.querySelector("video")).toBeNull();
   const quote = document.querySelector("blockquote.instagram-media");
   expect(quote).not.toBeNull();
   expect(document.querySelectorAll("blockquote.instagram-media")).toHaveLength(1);
-  expect(title.compareDocumentPosition(quote!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(quote).toHaveAttribute("data-instgrm-permalink", INSTAGRAM_POST);
   expect(quote).toHaveAttribute("data-instgrm-version", "14");
   const fallback = screen.getByRole("link", { name: "@ear.dev" });
@@ -113,7 +122,6 @@ test("spanish landing shows the promise, video, and only the WhatsApp CTA", () =
   expect(slot?.parentElement?.className).toContain("mx-auto");
   expect(slot?.parentElement?.className).toContain("max-w-[540px]");
   expect(document.body.innerHTML).not.toMatch(/el-empleado-que-no-se-cansa\.(mp4|jpg)|video\/mp4/);
-  expect(screen.queryByRole("link", { name: /Velo en Instagram|Watch it on Instagram/ })).not.toBeInTheDocument();
   expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
 
   const ctas = screen.getAllByRole("link", { name: "Escribime por WhatsApp" });
@@ -122,62 +130,62 @@ test("spanish landing shows the promise, video, and only the WhatsApp CTA", () =
     expect(cta).toHaveAttribute("href", WA);
     expect(cta).toHaveAttribute("target", "_blank");
   }
+  expect(new Set(ctas.map((cta) => cta.getAttribute("href"))).size).toBe(1);
 
-  const steps = screen.getByRole("heading", { name: "Cómo funciona" });
   const industries = screen.getByRole("heading", { name: "Ejemplos por industria" });
-  const about = screen.getByText("De qué trata");
-  const deliverables = screen.getByText("Qué te vas a llevar");
-  const examples = screen.getByText("Ejemplos de tareas");
-  const bio = screen.getByText("Quién soy");
-  const detail = screen.getByText("Detalle");
-  const faq = screen.getByText("¿Necesito saber de tecnología?");
+  const steps = screen.getByRole("heading", { name: "Cómo funciona" });
+  const bio = screen.getByRole("heading", { name: "Quién soy" });
+  const faq = screen.getByRole("heading", { name: "Preguntas frecuentes" });
   const disclaimer = screen.getByText(
     "Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa."
   );
 
+  expect(promise).toHaveClass("text-lead", "text-ink/80");
+  expect(grok).toHaveClass("text-lead", "text-ink/80");
+
   follows(name, title);
   follows(title, promise);
-  follows(promise, ctas[0]);
-  follows(ctas[0], quote!);
-  follows(quote!, steps);
-  follows(steps, industries);
-  follows(industries, ctas[1]);
-  follows(ctas[1], about);
-  follows(about, deliverables);
-  follows(deliverables, examples);
-  follows(examples, bio);
-  follows(bio, detail);
-  follows(detail, faq);
+  follows(promise, grok);
+  follows(grok, ctas[0]);
+  follows(ctas[0], industries);
+  follows(industries, steps);
+  follows(steps, quote!);
+  follows(quote!, ctas[1]);
+  follows(ctas[1], bio);
+  follows(bio, faq);
   follows(faq, ctas[2]);
   follows(ctas[2], disclaimer);
 
+  expect(sectionLabels()).toEqual([
+    "00—Ejemplos por industria",
+    "01—Cómo funciona",
+    "02—Quién soy",
+    "03—Preguntas frecuentes",
+  ]);
+
+  expect(screen.queryByText("Ejemplos de tareas")).not.toBeInTheDocument();
+  expect(screen.queryByText("De qué trata")).not.toBeInTheDocument();
+  expect(screen.queryByText("El problema")).not.toBeInTheDocument();
+  expect(screen.queryByText("Detalle")).not.toBeInTheDocument();
+  expect(document.body.textContent).not.toMatch(/pain points/i);
+  expect(document.body.textContent).not.toMatch(/por vida/);
+  expect(document.body.textContent).not.toMatch(/\$\s?\d|USD|\b₡|colones/i);
   expect(screen.queryByText("Asesoría de automatización para emprendedores")).not.toBeInTheDocument();
-  expect(
-    screen.getByText(
-      "Diagnóstico previo: antes de la sesión revisamos los pain points del negocio y qué se puede optimizar con Grok Bot, para no llegar desde cero."
-    )
-  ).toBeInTheDocument();
-  expect(screen.getAllByText("Soporte de Emmanuel de por vida.")).toHaveLength(2);
-  expect(screen.getByText("Las horas que se necesiten")).toBeInTheDocument();
-  expect(screen.queryByText(/90 minutos|7 días/)).not.toBeInTheDocument();
-  const stepSection = screen.getByRole("heading", { name: "Cómo funciona" }).closest("section");
+
+  const stepSection = steps.closest("section");
+  expect(stepSection).toHaveTextContent("1");
+  expect(stepSection).toHaveTextContent("Diagnóstico previo de lo que te quita tiempo.");
   expect(stepSection).toHaveTextContent(
-    "Diagnóstico previo de tus pain points y de qué optimizar con Grok Bot."
+    "Una sesión de unos 90 minutos donde te enseño y salís con tus primeras tareas funcionando."
   );
-  expect(stepSection).toHaveTextContent("Sesión personalizada: creamos la base de cada bot.");
-  expect(stepSection).toHaveTextContent("Salís sabiendo usarla, para que el equipo siga solo.");
-  expect(stepSection).toHaveTextContent("Soporte de Emmanuel de por vida.");
+  expect(stepSection).toHaveTextContent("7 días de dudas por WhatsApp.");
   expect(screen.getByText("Ejemplos ilustrativos, no son clientes reales")).toBeInTheDocument();
   for (const industry of ["Mueblería", "Clínica dental", "Boutique", "Veterinaria"]) {
     expect(screen.getByRole("heading", { level: 3, name: industry })).toBeInTheDocument();
   }
-  expect(document.body.textContent).not.toMatch(/\$\s?\d|USD|\b₡|colones/);
   expect(
     [...document.querySelectorAll("a.btn")].map((node) => node.textContent)
   ).toEqual(["Escribime por WhatsApp", "Escribime por WhatsApp", "Escribime por WhatsApp"]);
-  expect(screen.getByText("Contestar precios y horarios por WhatsApp")).toBeInTheDocument();
-  expect(screen.getByText("Recordatorios de citas")).toBeInTheDocument();
-  expect(screen.getByText("Publicar en redes")).toBeInTheDocument();
   expect(
     screen.getByText(
       "Soy Emmanuel Agüero, ingeniero de software y fundador en Costa Rica. Uso bots para automatizar mi propio negocio."
@@ -189,23 +197,46 @@ test("spanish landing shows the promise, video, and only the WhatsApp CTA", () =
   expect(photo).toBeTruthy();
   expect(photo).toHaveClass("object-cover");
   expect(photo).toHaveClass("object-top");
-  expect(document.body.textContent).toContain("No. Lo armamos juntos en la sesión.");
+  expect(document.body.textContent).toContain("No. Te lo enseño en la sesión.");
   expect(document.body.textContent).toContain(
     "Tu computadora y una cuenta de Grok Bot. Si no la tenés, te ayudo a crearla antes de la sesión."
   );
   expect(screen.getByText("¿La suscripción de Grok Bot está incluida?")).toBeInTheDocument();
   expect(document.body.textContent).toContain("No, se paga aparte, directo a la herramienta.");
-  expect(document.querySelectorAll("details")).toHaveLength(3);
+  expect(screen.getByText("¿Cuánto cuesta?")).toBeInTheDocument();
+  expect(document.body.textContent).toContain("Escribime por WhatsApp y te paso el detalle.");
+  expect(screen.getByText("¿Qué es Grok Bot?")).toBeInTheDocument();
+  expect(screen.getAllByText(GROK_ES)).toHaveLength(2);
+  expect(screen.getByText("¿Y si no me sale después?")).toBeInTheDocument();
+  expect(document.body.textContent).toContain(
+    "Tenés 7 días después de la sesión para escribirme cualquier duda por WhatsApp. Si querés seguir, hay seguimiento mensual aparte."
+  );
+  expect(document.querySelectorAll("details")).toHaveLength(6);
   expect(screen.getByText(/no está incluida en la sesión/)).toBeInTheDocument();
   expect(screen.queryByText(/esta propuesta/)).not.toBeInTheDocument();
-
   expect(document.querySelectorAll("a.btn")).toHaveLength(3);
-  expect(screen.getByText("Qué te vas a llevar")).toBeInTheDocument();
-  expect(screen.getByText("Pago único · SINPE Móvil o transferencia")).toBeInTheDocument();
-  expect(screen.getByText(/suscripción a Grok Bot/)).toBeInTheDocument();
-  expect(screen.getByText(/datos sensibles/)).toBeInTheDocument();
-  expect(document.body.textContent).not.toMatch(/\$\s?\d|USD|\b₡|colones/i);
   expect(screen.queryByRole("link", { name: /book|agendar|email|correo/i })).not.toBeInTheDocument();
+});
+
+test("the WhatsApp buttons and the disclaimer are in the server HTML", () => {
+  const html = renderToStaticMarkup(<AdvisoryDetail advisory={advisory} lang="es" />);
+  const hrefs = html.match(/href="https:\/\/wa\.me\/50684339541\?text=[^"]+"/g) ?? [];
+  expect(hrefs).toHaveLength(3);
+  expect(new Set(hrefs).size).toBe(1);
+  expect(hrefs[0]).toBe(`href="${WA}"`);
+  expect(html).toContain("Escribime por WhatsApp");
+  expect(html).toContain(
+    "Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa."
+  );
+  expect(html).toContain(GROK_ES);
+  expect(html).toContain(PROMISE_ES);
+  expect(html).toContain(INSTAGRAM_POST);
+  expect(html).toContain("Ver el reel en Instagram");
+  expect(html).toContain("Vos no tenés un negocio");
+  expect(html).not.toContain("Ejemplos de tareas");
+  expect(html).not.toMatch(/pain points/i);
+  expect(html).not.toMatch(/por vida/);
+  expect(html).not.toMatch(/\$\s?\d|USD|\b₡|colones/i);
 });
 
 test("a discreet Material link follows the disclaimer and points at /material", () => {
@@ -237,29 +268,38 @@ test("english keeps the same WhatsApp link and the translated landing", () => {
   );
   expect(
     screen.getByText(
-      "A diagnosis beforehand, a session that takes as long as it needs, and lifetime support from Emmanuel."
+      "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp. If you want to continue, monthly follow-up is separate."
     )
   ).toBeInTheDocument();
+  expect(
+    screen.getAllByText(
+      "Grok Bot is an AI assistant that answers messages, sends reminders, and does repetitive tasks for you."
+    )
+  ).toHaveLength(2);
   const ctas = screen.getAllByRole("link", { name: "Message me on WhatsApp" });
   expect(ctas).toHaveLength(3);
   for (const cta of ctas) {
     expect(cta).toHaveAttribute("href", WA_EN);
   }
+  expect(new Set(ctas.map((cta) => cta.getAttribute("href"))).size).toBe(1);
   expect(screen.queryByRole("link", { name: /all consulting/i })).not.toBeInTheDocument();
   expect(screen.queryByText(/advisories/i)).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Escribime por WhatsApp" })).not.toBeInTheDocument();
   expect(screen.queryByText("Asesoría de automatización para emprendedores")).not.toBeInTheDocument();
-  expect(screen.getAllByText("Lifetime support from Emmanuel.")).toHaveLength(2);
-  expect(screen.getByText("As many hours as it takes")).toBeInTheDocument();
-  expect(screen.queryByText(/90 minutes|7 days/)).not.toBeInTheDocument();
+  expect(screen.queryByText("Example tasks")).not.toBeInTheDocument();
+  expect(document.body.textContent).not.toMatch(/pain points|lifetime|por vida/i);
+  expect(sectionLabels()).toEqual([
+    "00—Examples by industry",
+    "01—How it works",
+    "02—Who I am",
+    "03—Common questions",
+  ]);
   const stepSection = screen.getByRole("heading", { name: "How it works" }).closest("section");
+  expect(stepSection).toHaveTextContent("A prior diagnosis of what takes your time.");
   expect(stepSection).toHaveTextContent(
-    "A prior diagnosis of the pain points and what to optimize with Grok Bot."
+    "A session of about 90 minutes where I teach you and you leave with your first tasks running."
   );
-  expect(stepSection).toHaveTextContent("A tailored session where we build the base of each bot.");
-  expect(stepSection).toHaveTextContent(
-    "You leave knowing how to use it, so the team can continue on its own."
-  );
+  expect(stepSection).toHaveTextContent("7 days of questions on WhatsApp.");
   expect(screen.getByText("Illustrative examples, not real clients")).toBeInTheDocument();
   for (const industry of ["Furniture store", "Dental clinic", "Boutique", "Veterinary clinic"]) {
     expect(screen.getByRole("heading", { level: 3, name: industry })).toBeInTheDocument();
@@ -268,10 +308,6 @@ test("english keeps the same WhatsApp link and the translated landing", () => {
   expect(
     [...document.querySelectorAll("a.btn")].map((node) => node.textContent)
   ).toEqual(["Message me on WhatsApp", "Message me on WhatsApp", "Message me on WhatsApp"]);
-  expect(screen.getByText("Example tasks")).toBeInTheDocument();
-  expect(screen.getByText("Answer prices and hours on WhatsApp")).toBeInTheDocument();
-  expect(screen.getByText("Appointment reminders")).toBeInTheDocument();
-  expect(screen.getByText("Post on social media")).toBeInTheDocument();
   expect(screen.getByText("Who I am")).toBeInTheDocument();
   expect(
     screen.getByText(
@@ -279,12 +315,15 @@ test("english keeps the same WhatsApp link and the translated landing", () => {
     )
   ).toBeInTheDocument();
   expect(screen.getByText("Do I need to know about technology?")).toBeInTheDocument();
-  expect(document.body.textContent).toContain("No. We set it up together in the session.");
+  expect(document.body.textContent).toContain("No. I teach you in the session.");
   expect(document.body.textContent).toContain(
     "Your computer and a Grok Bot account. If you don't have one, I'll help you set it up before the session."
   );
   expect(screen.getByText("Is the Grok Bot subscription included?")).toBeInTheDocument();
   expect(document.body.textContent).toContain("No, it's paid separately, directly to the tool.");
+  expect(screen.getByText("How much does it cost?")).toBeInTheDocument();
+  expect(document.body.textContent).toContain("Message me on WhatsApp and I'll send you the details.");
+  expect(screen.getByText("What if I get stuck afterward?")).toBeInTheDocument();
   expect(screen.getByText(/not included in the session/)).toBeInTheDocument();
   expect(document.querySelector("video")).toBeNull();
   const quote = document.querySelector("blockquote.instagram-media");
@@ -301,7 +340,19 @@ test("english keeps the same WhatsApp link and the translated landing", () => {
   expect(decodeURIComponent(screen.getByRole("img", { name: REEL_ALT }).getAttribute("src") ?? "")).toContain(
     REEL_POSTER
   );
-  expect(screen.queryByRole("link", { name: /Velo en Instagram|Watch it on Instagram/ })).not.toBeInTheDocument();
+  const englishPromise = screen.getByText(
+    "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp. If you want to continue, monthly follow-up is separate."
+  );
+  const englishGrok = screen.getAllByText(
+    "Grok Bot is an AI assistant that answers messages, sends reminders, and does repetitive tasks for you."
+  )[0];
+  expect(englishPromise).toHaveClass("text-lead", "text-ink/80");
+  expect(englishGrok).toHaveClass("text-lead", "text-ink/80");
+  follows(englishPromise, englishGrok);
+  const englishCtas = screen.getAllByRole("link", { name: "Message me on WhatsApp" });
+  const how = screen.getByRole("heading", { name: "How it works" });
+  follows(how, quote!);
+  follows(quote!, englishCtas[1]);
   expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
 });
 
@@ -440,25 +491,24 @@ test("landing headings are one h1, section labels as h2, and faq questions as h3
   expect(screen.getByText("El empleado que no se cansa")).toBeInTheDocument();
 
   for (const label of [
-    "Cómo funciona",
     "Ejemplos por industria",
-    "El problema",
-    "De qué trata",
-    "Qué te vas a llevar",
-    "Ejemplos de tareas",
+    "Cómo funciona",
     "Quién soy",
-    "Detalle",
     "Preguntas frecuentes",
   ]) {
     const heading = screen.getByRole("heading", { level: 2, name: label });
     expect(heading.tagName).toBe("H2");
     expect(heading).toHaveClass("mono-label");
   }
+  expect(screen.queryByRole("heading", { name: "Ejemplos de tareas" })).not.toBeInTheDocument();
 
   const questions = [
     "¿Necesito saber de tecnología?",
     "¿Qué necesito tener?",
     "¿La suscripción de Grok Bot está incluida?",
+    "¿Cuánto cuesta?",
+    "¿Qué es Grok Bot?",
+    "¿Y si no me sale después?",
   ];
   const h3s = screen.getAllByRole("heading", { level: 3 });
   expect(h3s.map((node) => node.textContent)).toEqual([
@@ -472,5 +522,5 @@ test("landing headings are one h1, section labels as h2, and faq questions as h3
     expect(heading.closest("summary")).not.toBeNull();
     expect(heading.closest("details")).not.toBeNull();
   }
-  expect(document.querySelectorAll("details")).toHaveLength(3);
+  expect(document.querySelectorAll("details")).toHaveLength(6);
 });

@@ -16,41 +16,50 @@ test("landing WhatsApp link reuses the site number and the funnel message", () =
   );
 });
 
-test("landing promise matches the open session and lifetime support", () => {
+test("landing promise is a 90-minute session plus seven days of questions", () => {
   const es = getAdvisory("el-empleado-que-no-se-cansa")!.es;
   const en = getAdvisory("el-empleado-que-no-se-cansa")!.en;
-  expect(es.duration).toBe("Las horas que se necesiten");
-  expect(es.deliverables).toContain("Soporte de Emmanuel de por vida");
+  expect(es.duration).toBe("Unos 90 minutos");
+  expect(es.deliverables).toContain("Tus primeras tareas funcionando");
   expect(es.about).toEqual([
-    "Diagnóstico previo: antes de la sesión revisamos los pain points del negocio y qué se puede optimizar con Grok Bot, para no llegar desde cero.",
-    "Sesión personalizada, con las horas que se necesiten: te explico la herramienta, te doy un norte y creamos la base de cada bot para que el equipo siga solo.",
-    "Soporte de Emmanuel de por vida.",
+    "Diagnóstico previo de lo que te quita tiempo.",
+    "En la sesión te enseño a usar Grok Bot y salís con tus primeras tareas funcionando.",
+    "7 días de dudas por WhatsApp.",
   ]);
   expect(landingCopy.es.promise).toBe(
-    "Diagnóstico previo, una sesión con las horas que se necesiten y soporte de Emmanuel de por vida."
+    "Diagnóstico previo, una sesión de 90 minutos y 7 días de dudas por WhatsApp. Si querés seguir, hay seguimiento mensual aparte."
   );
-  expect(en.duration).toBe("As many hours as it takes");
-  expect(en.deliverables).toContain("Lifetime support from Emmanuel");
-  expect(en.about[1]).toContain("as many hours as it takes");
+  expect(en.duration).toBe("About 90 minutes");
+  expect(en.deliverables).toContain("Your first tasks running");
+  expect(en.about[1]).toContain("your first tasks running");
   expect(landingCopy.en.promise).toBe(
-    "A diagnosis beforehand, a session that takes as long as it needs, and lifetime support from Emmanuel."
+    "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp. If you want to continue, monthly follow-up is separate."
   );
   const blob = JSON.stringify({ es, en, landing: landingCopy, ui: asesoriasUi });
-  expect(blob).not.toMatch(/90 minutos|90 minutes|90-min|7 días|7 days/);
+  expect(blob).not.toMatch(/pain points|por vida|horas que se necesiten|as many hours|lifetime support|base de cada bot|base de tus bots|base of each bot/i);
 });
 
-test("landing adds the diagnosis headline, four steps, and illustrative industries", () => {
+test("landing adds the diagnosis headline, three steps, and illustrative industries", () => {
   expect(landingCopy.es.valueProp).toBe("Estudio tu negocio y te digo qué automatizar");
   expect(landingCopy.en.valueProp).toBe("I study your business and tell you what to automate");
+  expect(landingCopy.es.grokBot).toBe(
+    "Grok Bot es un asistente con inteligencia artificial que contesta mensajes, manda recordatorios y hace tareas repetidas por vos."
+  );
+  expect(landingCopy.en.grokBot).toBe(
+    "Grok Bot is an AI assistant that answers messages, sends reminders, and does repetitive tasks for you."
+  );
   expect(landingCopy.es.stepsHeading).toBe("Cómo funciona");
   expect(landingCopy.en.stepsHeading).toBe("How it works");
   expect(landingCopy.es.steps).toEqual([
-    "Diagnóstico previo de tus pain points y de qué optimizar con Grok Bot.",
-    "Sesión personalizada: creamos la base de cada bot.",
-    "Salís sabiendo usarla, para que el equipo siga solo.",
-    "Soporte de Emmanuel de por vida.",
+    "Diagnóstico previo de lo que te quita tiempo.",
+    "Una sesión de unos 90 minutos donde te enseño y salís con tus primeras tareas funcionando.",
+    "7 días de dudas por WhatsApp.",
   ]);
-  expect(landingCopy.en.steps).toHaveLength(4);
+  expect(landingCopy.en.steps).toEqual([
+    "A prior diagnosis of what takes your time.",
+    "A session of about 90 minutes where I teach you and you leave with your first tasks running.",
+    "7 days of questions on WhatsApp.",
+  ]);
   expect(landingCopy.es.industriesNote).toBe("Ejemplos ilustrativos, no son clientes reales");
   expect(landingCopy.en.industriesNote).toBe("Illustrative examples, not real clients");
   expect(landingCopy.es.industries.map((item) => item.name)).toEqual([
@@ -93,11 +102,11 @@ test("spanish bio says fundador and the subscription note says sesión", () => {
   expect(es.payment).toBe("Pago único · SINPE Móvil o transferencia");
 });
 
-test("landing FAQ has three questions with the session account copy", () => {
+test("landing FAQ has six questions with the session account copy", () => {
   expect(landingCopy.es.faq).toEqual([
     {
       question: "¿Necesito saber de tecnología?",
-      answer: "No. Lo armamos juntos en la sesión.",
+      answer: "No. Te lo enseño en la sesión.",
     },
     {
       question: "¿Qué necesito tener?",
@@ -108,11 +117,24 @@ test("landing FAQ has three questions with the session account copy", () => {
       question: "¿La suscripción de Grok Bot está incluida?",
       answer: "No, se paga aparte, directo a la herramienta.",
     },
+    {
+      question: "¿Cuánto cuesta?",
+      answer: "Escribime por WhatsApp y te paso el detalle.",
+    },
+    {
+      question: "¿Qué es Grok Bot?",
+      answer: landingCopy.es.grokBot,
+    },
+    {
+      question: "¿Y si no me sale después?",
+      answer:
+        "Tenés 7 días después de la sesión para escribirme cualquier duda por WhatsApp. Si querés seguir, hay seguimiento mensual aparte.",
+    },
   ]);
   expect(landingCopy.en.faq).toEqual([
     {
       question: "Do I need to know about technology?",
-      answer: "No. We set it up together in the session.",
+      answer: "No. I teach you in the session.",
     },
     {
       question: "What do I need to have?",
@@ -122,6 +144,19 @@ test("landing FAQ has three questions with the session account copy", () => {
     {
       question: "Is the Grok Bot subscription included?",
       answer: "No, it's paid separately, directly to the tool.",
+    },
+    {
+      question: "How much does it cost?",
+      answer: "Message me on WhatsApp and I'll send you the details.",
+    },
+    {
+      question: "What is Grok Bot?",
+      answer: landingCopy.en.grokBot,
+    },
+    {
+      question: "What if I get stuck afterward?",
+      answer:
+        "You have 7 days after the session to message me any question on WhatsApp. If you want to continue, monthly follow-up is separate.",
     },
   ]);
 });

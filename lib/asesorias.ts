@@ -73,7 +73,7 @@ export const asesoriasUi: Record<Lang, AsesoriasUiCopy> = {
     painClosing:
       "Mientras hacés todo a mano, otros negocios con menos talento que el tuyo ya están creciendo con IA.",
     solutionText:
-      "En la asesoría «El empleado que no se cansa» hay un diagnóstico previo: revisamos los pain points del negocio y qué se puede optimizar con Grok Bot, para no llegar desde cero. La sesión es personalizada, con las horas que se necesiten: te explico la herramienta, te doy un norte y creamos la base de cada bot para que el equipo siga solo. El soporte queda de por vida. Redes, plata e inventario son ejemplos de lo que podemos atacar; cada sesión arranca por lo que más te frena.",
+      "Estudio tu negocio y te digo qué automatizar. Hay un diagnóstico previo de lo que te quita tiempo, una sesión de unos 90 minutos donde te enseño a usar Grok Bot y salís con tus primeras tareas funcionando, y 7 días de dudas por WhatsApp.",
     ctaButton: "Quiero mi empleado que no se cansa",
   },
   en: {
@@ -95,7 +95,7 @@ export const asesoriasUi: Record<Lang, AsesoriasUiCopy> = {
     painClosing:
       "While you do everything by hand, other businesses with less talent than yours are already growing with AI.",
     solutionText:
-      "The advisory «The employee who never gets tired» starts with a diagnosis: we review the business pain points and what can be optimized with Grok Bot, so we don't start from zero. The session is tailored and takes as many hours as it needs: I explain the tool, give you a direction, and we build the base of each bot so the team can continue on its own. Support stays for life. Social media, finances, and inventory are examples of what we can tackle; each session starts with what's slowing you down most.",
+      "I study your business and tell you what to automate. There is a prior diagnosis of what takes your time, a session of about 90 minutes where I teach you to use Grok Bot and you leave with your first tasks running, and 7 days of questions on WhatsApp.",
     ctaButton: "I want my employee who never gets tired",
   },
 };
@@ -107,31 +107,30 @@ const empleadoQueNoSeCansa: Advisory = {
     metaTitle: "Automatizá tu negocio con IA: asesoría en Costa Rica · Emmanuel Agüero",
     tagline: "Asesoría de automatización para emprendedores",
     metaDescription:
-      "¿Seguís respondiendo mensajes, cotizaciones y recordatorios a mano? Diagnóstico previo, sesión con las horas que se necesiten y soporte de por vida con Grok Bot.",
+      "¿Seguís respondiendo mensajes, cotizaciones y recordatorios a mano? Diagnóstico previo, una sesión de 90 minutos y 7 días de dudas por WhatsApp.",
     hookShort:
       "¿Seguís respondiendo los mismos mensajes, cotizaciones y recordatorios a mano?",
     hookLabel: "El problema",
     hookTitle:
       "¿Seguís respondiendo los mismos mensajes, cotizaciones y recordatorios a mano?",
     hookBody:
-      "Cada hora que se te va en tareas repetitivas es una hora que no le dedicás a vender ni a crecer. Con diagnóstico previo y las horas que se necesiten, creamos la base de cada bot para que lo haga Grok Bot, no vos.",
+      "Cada hora que se te va en tareas repetitivas es una hora que no le dedicás a vender ni a crecer. En la sesión te enseño a usar Grok Bot y salís con tus primeras tareas funcionando.",
     serviceLabel: "Servicio",
     aboutHeading: "De qué trata",
     about: [
-      "Diagnóstico previo: antes de la sesión revisamos los pain points del negocio y qué se puede optimizar con Grok Bot, para no llegar desde cero.",
-      "Sesión personalizada, con las horas que se necesiten: te explico la herramienta, te doy un norte y creamos la base de cada bot para que el equipo siga solo.",
-      "Soporte de Emmanuel de por vida.",
+      "Diagnóstico previo de lo que te quita tiempo.",
+      "En la sesión te enseño a usar Grok Bot y salís con tus primeras tareas funcionando.",
+      "7 días de dudas por WhatsApp.",
     ],
     deliverablesHeading: "Qué te vas a llevar",
     deliverables: [
-      "El diagnóstico de los pain points y de lo que se puede optimizar con Grok Bot",
-      "Un norte claro de la herramienta",
-      "La base de cada bot, para que el equipo siga solo",
-      "Soporte de Emmanuel de por vida",
+      "El diagnóstico de lo que te quita tiempo",
+      "Tus primeras tareas funcionando",
+      "7 días para escribirme cualquier duda por WhatsApp",
     ],
     logisticsHeading: "Detalle",
     durationLabel: "Duración",
-    duration: "Las horas que se necesiten",
+    duration: "Unos 90 minutos",
     scheduleLabel: "Horario",
     schedule: "A coordinar",
     paymentLabel: "Pago",
@@ -150,29 +149,28 @@ const empleadoQueNoSeCansa: Advisory = {
     metaTitle: "Automate your business with AI: advisory in Costa Rica · Emmanuel Agüero",
     tagline: "Automation advisory for founders",
     metaDescription:
-      "Still answering messages, quotes, and reminders by hand? A prior diagnosis, a session that takes as long as it needs, and lifetime support with Grok Bot.",
+      "Still answering messages, quotes, and reminders by hand? A prior diagnosis, a 90-minute session, and 7 days of questions on WhatsApp.",
     hookShort: "Still answering the same messages, quotes, and reminders by hand?",
     hookLabel: "The problem",
     hookTitle: "Still answering the same messages, quotes, and reminders by hand?",
     hookBody:
-      "Every hour spent on repetitive tasks is an hour you're not selling or growing. With a prior diagnosis and as many hours as it takes, we build the base of each bot so Grok Bot does it, not you.",
+      "Every hour spent on repetitive tasks is an hour you're not selling or growing. In the session I teach you to use Grok Bot and you leave with your first tasks running.",
     serviceLabel: "Service",
     aboutHeading: "What it's about",
     about: [
-      "Prior diagnosis: before the session we review the business pain points and what can be optimized with Grok Bot, so we don't start from zero.",
-      "A tailored session, for as many hours as it takes: I explain the tool, give you a direction, and we build the base of each bot so the team can continue on its own.",
-      "Lifetime support from Emmanuel.",
+      "A prior diagnosis of what takes your time.",
+      "In the session I teach you to use Grok Bot and you leave with your first tasks running.",
+      "7 days of questions on WhatsApp.",
     ],
     deliverablesHeading: "What you leave with",
     deliverables: [
-      "A diagnosis of the pain points and what can be optimized with Grok Bot",
-      "A clear direction for the tool",
-      "The base of each bot, so the team can continue on its own",
-      "Lifetime support from Emmanuel",
+      "A diagnosis of what takes your time",
+      "Your first tasks running",
+      "7 days to message me any question on WhatsApp",
     ],
     logisticsHeading: "Details",
     durationLabel: "Duration",
-    duration: "As many hours as it takes",
+    duration: "About 90 minutes",
     scheduleLabel: "Schedule",
     schedule: "To be coordinated",
     paymentLabel: "Payment",
@@ -199,17 +197,22 @@ export interface LandingIndustry {
 }
 
 /** Copy that exists only on the ads landing, in both languages. */
+const GROK_BOT_ES =
+  "Grok Bot es un asistente con inteligencia artificial que contesta mensajes, manda recordatorios y hace tareas repetidas por vos.";
+const GROK_BOT_EN =
+  "Grok Bot is an AI assistant that answers messages, sends reminders, and does repetitive tasks for you.";
+
 export interface LandingCopy {
   /** Hero value proposition. The service title stays above it. */
   valueProp: string;
+  /** One sentence, next to the title, for someone who has never heard of the tool. */
+  grokBot: string;
   promise: string;
   stepsHeading: string;
   steps: string[];
   industriesHeading: string;
   industriesNote: string;
   industries: LandingIndustry[];
-  examplesHeading: string;
-  examples: string[];
   bioHeading: string;
   bio: string;
   faqHeading: string;
@@ -219,14 +222,14 @@ export interface LandingCopy {
 export const landingCopy: Record<Lang, LandingCopy> = {
   es: {
     valueProp: "Estudio tu negocio y te digo qué automatizar",
+    grokBot: GROK_BOT_ES,
     promise:
-      "Diagnóstico previo, una sesión con las horas que se necesiten y soporte de Emmanuel de por vida.",
+      "Diagnóstico previo, una sesión de 90 minutos y 7 días de dudas por WhatsApp. Si querés seguir, hay seguimiento mensual aparte.",
     stepsHeading: "Cómo funciona",
     steps: [
-      "Diagnóstico previo de tus pain points y de qué optimizar con Grok Bot.",
-      "Sesión personalizada: creamos la base de cada bot.",
-      "Salís sabiendo usarla, para que el equipo siga solo.",
-      "Soporte de Emmanuel de por vida.",
+      "Diagnóstico previo de lo que te quita tiempo.",
+      "Una sesión de unos 90 minutos donde te enseño y salís con tus primeras tareas funcionando.",
+      "7 días de dudas por WhatsApp.",
     ],
     industriesHeading: "Ejemplos por industria",
     industriesNote: "Ejemplos ilustrativos, no son clientes reales",
@@ -264,19 +267,13 @@ export const landingCopy: Record<Lang, LandingCopy> = {
         ],
       },
     ],
-    examplesHeading: "Ejemplos de tareas",
-    examples: [
-      "Contestar precios y horarios por WhatsApp",
-      "Recordatorios de citas",
-      "Publicar en redes",
-    ],
     bioHeading: "Quién soy",
     bio: "Soy Emmanuel Agüero, ingeniero de software y fundador en Costa Rica. Uso bots para automatizar mi propio negocio.",
     faqHeading: "Preguntas frecuentes",
     faq: [
       {
         question: "¿Necesito saber de tecnología?",
-        answer: "No. Lo armamos juntos en la sesión.",
+        answer: "No. Te lo enseño en la sesión.",
       },
       {
         question: "¿Qué necesito tener?",
@@ -287,18 +284,31 @@ export const landingCopy: Record<Lang, LandingCopy> = {
         question: "¿La suscripción de Grok Bot está incluida?",
         answer: "No, se paga aparte, directo a la herramienta.",
       },
+      {
+        question: "¿Cuánto cuesta?",
+        answer: "Escribime por WhatsApp y te paso el detalle.",
+      },
+      {
+        question: "¿Qué es Grok Bot?",
+        answer: GROK_BOT_ES,
+      },
+      {
+        question: "¿Y si no me sale después?",
+        answer:
+          "Tenés 7 días después de la sesión para escribirme cualquier duda por WhatsApp. Si querés seguir, hay seguimiento mensual aparte.",
+      },
     ],
   },
   en: {
     valueProp: "I study your business and tell you what to automate",
+    grokBot: GROK_BOT_EN,
     promise:
-      "A diagnosis beforehand, a session that takes as long as it needs, and lifetime support from Emmanuel.",
+      "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp. If you want to continue, monthly follow-up is separate.",
     stepsHeading: "How it works",
     steps: [
-      "A prior diagnosis of the pain points and what to optimize with Grok Bot.",
-      "A tailored session where we build the base of each bot.",
-      "You leave knowing how to use it, so the team can continue on its own.",
-      "Lifetime support from Emmanuel.",
+      "A prior diagnosis of what takes your time.",
+      "A session of about 90 minutes where I teach you and you leave with your first tasks running.",
+      "7 days of questions on WhatsApp.",
     ],
     industriesHeading: "Examples by industry",
     industriesNote: "Illustrative examples, not real clients",
@@ -336,19 +346,13 @@ export const landingCopy: Record<Lang, LandingCopy> = {
         ],
       },
     ],
-    examplesHeading: "Example tasks",
-    examples: [
-      "Answer prices and hours on WhatsApp",
-      "Appointment reminders",
-      "Post on social media",
-    ],
     bioHeading: "Who I am",
     bio: "I'm Emmanuel Agüero, a software engineer and founder in Costa Rica. I use bots to automate my own business.",
     faqHeading: "Common questions",
     faq: [
       {
         question: "Do I need to know about technology?",
-        answer: "No. We set it up together in the session.",
+        answer: "No. I teach you in the session.",
       },
       {
         question: "What do I need to have?",
@@ -358,6 +362,19 @@ export const landingCopy: Record<Lang, LandingCopy> = {
       {
         question: "Is the Grok Bot subscription included?",
         answer: "No, it's paid separately, directly to the tool.",
+      },
+      {
+        question: "How much does it cost?",
+        answer: "Message me on WhatsApp and I'll send you the details.",
+      },
+      {
+        question: "What is Grok Bot?",
+        answer: GROK_BOT_EN,
+      },
+      {
+        question: "What if I get stuck afterward?",
+        answer:
+          "You have 7 days after the session to message me any question on WhatsApp. If you want to continue, monthly follow-up is separate.",
       },
     ],
   },

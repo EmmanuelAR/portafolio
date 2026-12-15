@@ -191,11 +191,11 @@ export const asesoriasCatalogMeta: Record<
   es: {
     title: "Asesoría de automatización con IA para emprendedores en Costa Rica",
     description:
-      "¿Sin tiempo para redes, con las cuentas enredadas o el inventario a mano? Diagnóstico previo, sesión con las horas que se necesiten y soporte de por vida para tu primer «empleado» con IA.",
+      "¿Sin tiempo para redes, con las cuentas enredadas o el inventario a mano? Diagnóstico previo, una sesión de 90 minutos y 7 días de dudas por WhatsApp.",
   },
   en: {
     title: "AI Automation Advisory for Entrepreneurs in Costa Rica",
     description:
-      "No time for social media, finances tangled, or inventory tracked by hand? A prior diagnosis, a session that takes as long as it needs, and lifetime support for your first AI 'employee'.",
+      "No time for social media, finances tangled, or inventory tracked by hand? A prior diagnosis, a 90-minute session, and 7 days of questions on WhatsApp.",
   },
 };
