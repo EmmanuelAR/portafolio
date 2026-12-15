@@ -106,6 +106,13 @@ test("the published catalog is one service, so sitemap and redirects omit the de
   expect(published).toHaveLength(1);
   const slug = published[0].slug;
   expect(detailRedirectLocation(published, slug, "?lang=en")).toBe("/asesorias?lang=en");
+  expect(
+    detailRedirectLocation(
+      published,
+      slug,
+      "?utm_source=instagram&utm_medium=social&utm_campaign=reel&utm_content=bio"
+    )
+  ).toBe("/asesorias?utm_source=instagram&utm_medium=social&utm_campaign=reel&utm_content=bio");
   expect(routeAdvisories(published).detailPaths).toEqual([]);
 
   const urls = sitemap().map((item) => item.url);

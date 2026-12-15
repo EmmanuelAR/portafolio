@@ -35,6 +35,7 @@ export type MessageKey =
   | "hero"
   | "discovery"
   | "session"
+  | "sessionPackage"
   | "setup"
   | "monthly"
   | "exploratory"
@@ -43,13 +44,29 @@ export type MessageKey =
   | "tiendas"
   | "servicios";
 
+/** General CTAs only. Package-card messages stay on their own text. */
+const GENERAL_WHATSAPP_KEYS = new Set<MessageKey>([
+  "hero",
+  "session",
+  "exploratory",
+  "clinicas",
+  "tiendas",
+  "servicios",
+]);
+
+export const INSTAGRAM_WHATSAPP = {
+  es: "Hola Emmanuel, vi tu contenido en Instagram y quiero que revisés mi negocio para ver qué le automatizarías.",
+  en: "Hi Emmanuel, I saw your content on Instagram and I want you to review my business to see what you would automate for it.",
+} as const;
+
 const MESSAGES: Record<Lang, Record<MessageKey, string>> = {
   es: {
     hero: "Hola Emmanuel, quiero automatizar mi negocio. Tengo un negocio de ___ y mi principal problema es ___.",
-    discovery: "Hola, me interesa el diagnóstico Discovery.",
+    discovery: "Hola, me interesa el paquete Discovery. Quiero saber qué puedo automatizar en mi negocio.",
     session: "Hola, quiero información sobre la Automation Session.",
-    setup: "Hola, me interesa implementar automatizaciones en mi negocio.",
-    monthly: "Hola, quiero conocer más sobre el acompañamiento mensual.",
+    sessionPackage: "Hola, me interesa la Business Automation Session. Quiero automatizar una tarea de mi negocio.",
+    setup: "Hola, me interesa el Business Setup. Quiero implementar automatizaciones en mi negocio.",
+    monthly: "Hola, me interesa el Acompañamiento mensual. Quiero seguir mejorando las automatizaciones de mi negocio.",
     exploratory:
       "Hola Emmanuel, quiero agendar una llamada exploratoria de 15 minutos. Mi negocio es: ___ y lo que más me quita tiempo es: ___",
     book: "Hola Emmanuel, quiero agendar mi sesión. Tengo un negocio de ___ y mi principal problema es ___.",
@@ -62,10 +79,11 @@ const MESSAGES: Record<Lang, Record<MessageKey, string>> = {
   },
   en: {
     hero: "Hi Emmanuel, I want to automate my business. I have a ___ business and my main problem is ___.",
-    discovery: "Hi, I'm interested in the Discovery diagnosis.",
+    discovery: "Hi, I'm interested in the Discovery package. I want to know what I can automate in my business.",
     session: "Hi, I want information about the Automation Session.",
-    setup: "Hi, I'm interested in implementing automations in my business.",
-    monthly: "Hi, I want to know more about the monthly accompaniment.",
+    sessionPackage: "Hi, I'm interested in the Business Automation Session. I want to automate a task in my business.",
+    setup: "Hi, I'm interested in Business Setup. I want to implement automations in my business.",
+    monthly: "Hi, I'm interested in the monthly accompaniment. I want to keep improving my business's automations.",
     exploratory:
       "Hi Emmanuel, I want to book a 15-minute exploratory call. My business is: ___ and what takes most of my time is: ___",
     book: "Hi Emmanuel, I want to book my session. I have a ___ business and my main problem is ___.",
@@ -79,6 +97,12 @@ const MESSAGES: Record<Lang, Record<MessageKey, string>> = {
 };
 
 export function whatsappMessage(lang: Lang, key: MessageKey): string {
+  return MESSAGES[lang][key];
+}
+
+/** Instagram visits replace general CTAs. Package cards keep their own prefilled message. */
+export function whatsappMessageForSource(lang: Lang, key: MessageKey, utmSource?: string | null): string {
+  if (utmSource === "instagram" && GENERAL_WHATSAPP_KEYS.has(key)) return INSTAGRAM_WHATSAPP[lang];
   return MESSAGES[lang][key];
 }
 
@@ -102,6 +126,7 @@ const copy = {
     discoverCta: "Descubrí qué podés automatizar",
     support: "Asesoría personalizada · Implementación guiada · 7 días de acompañamiento",
     heroVideoLabel: "Ver el reel en Instagram",
+    heroVideoTitle: "Video de Emmanuel Agüero sobre automatización para negocios",
     problemsTitle: "¿Cuánto tiempo se te va en tareas que podrían hacerse solas?",
     problems: [
       "Respondés lo mismo por WhatsApp todos los días.",
@@ -162,32 +187,37 @@ const copy = {
     ],
     packagesTitle: "Nuestros paquetes",
     packagesNote: "El precio depende del alcance. Te pasamos el detalle por WhatsApp.",
-    packageLabel: "Paquete",
-    recommended: "Recomendado",
+    forWhomLabel: "Para quién es",
+    recommended: "Recomendado para empezar",
     packages: [
       {
         id: "discovery" as const,
         name: "Discovery",
-        line: "Diagnóstico y plan de acción priorizado.",
+        forWhom: "Para negocios que todavía no saben qué automatizar y quieren un mapa claro antes de arrancar.",
+        cta: "Quiero un diagnóstico",
         message: "discovery" as const,
       },
       {
         id: "session" as const,
         name: "Business Automation Session",
-        line: "Sesión de 90 minutos, primera automatización guiada y 7 días de acompañamiento.",
-        message: "session" as const,
+        forWhom:
+          "Para negocios que ya tienen una tarea que les quita tiempo y quieren salir de la sesión con algo andando, si el alcance lo permite.",
+        cta: "Quiero automatizar mi negocio",
+        message: "sessionPackage" as const,
         recommended: true,
       },
       {
         id: "setup" as const,
         name: "Business Setup",
-        line: "Implementación técnica completa, según complejidad.",
+        forWhom: "Para negocios que quieren que les dejemos varias automatizaciones implementadas y funcionando.",
+        cta: "Quiero implementarlo completo",
         message: "setup" as const,
       },
       {
         id: "monthly" as const,
         name: "Acompañamiento mensual",
-        line: "Optimización, soporte y seguimiento continuo.",
+        forWhom: "Para negocios que ya automatizaron algo y quieren seguir mejorando con nuestro apoyo cada mes.",
+        cta: "Quiero acompañamiento",
         message: "monthly" as const,
       },
     ],
@@ -219,12 +249,11 @@ const copy = {
     exploratoryCta: "Agendar llamada exploratoria · 15 min",
     exploratoryNote: "Sin costo. Se agenda por WhatsApp.",
     grokTitle: "Una de nuestras herramientas: Grok Bot",
-    grokBody:
-      "Grok Bot es un asistente con inteligencia artificial que contesta mensajes, manda recordatorios y hace tareas repetidas por vos.",
+    grokBody: "Lo dejamos listo para que trabaje por vos.",
     grokPoints: [
-      "Una tarea clara.",
-      "Las apps que vos le conectás (Gmail, calendario, Drive…).",
-      "Una computadora propia en la nube.",
+      "Responde mensajes por vos a cualquier hora.",
+      "Manda recordatorios.",
+      "Hace las tareas repetidas.",
     ],
     grokDisclaimer: "Contenido independiente, sin afiliación ni respaldo de Grok Bot.",
     faqTitle: "Preguntas frecuentes",
@@ -240,6 +269,7 @@ const copy = {
     discoverCta: "See what you can automate",
     support: "Personal advisory · Guided implementation · 7 days of accompaniment",
     heroVideoLabel: "Watch the reel on Instagram",
+    heroVideoTitle: "Video of Emmanuel Agüero about business automation",
     problemsTitle: "How much of your time goes to tasks that could run on their own?",
     problems: [
       "You answer the same things on WhatsApp every day.",
@@ -300,32 +330,38 @@ const copy = {
     ],
     packagesTitle: "Our packages",
     packagesNote: "The price depends on the scope. We send you the details on WhatsApp.",
-    packageLabel: "Package",
-    recommended: "Recommended",
+    forWhomLabel: "Who it's for",
+    recommended: "Recommended to get started",
     packages: [
       {
         id: "discovery" as const,
         name: "Discovery",
-        line: "A diagnosis and a prioritized action plan.",
+        forWhom: "For businesses that still don't know what to automate and want a clear map before starting.",
+        cta: "I want a diagnosis",
         message: "discovery" as const,
       },
       {
         id: "session" as const,
         name: "Business Automation Session",
-        line: "A 90-minute session, a guided first automation, and 7 days of accompaniment.",
-        message: "session" as const,
+        forWhom:
+          "For businesses that already have a task that takes up their time and want to leave the session with something running, if the scope allows it.",
+        cta: "I want to automate my business",
+        message: "sessionPackage" as const,
         recommended: true,
       },
       {
         id: "setup" as const,
         name: "Business Setup",
-        line: "Full technical implementation, depending on complexity.",
+        forWhom: "For businesses that want us to leave several automations implemented and working.",
+        cta: "I want the full implementation",
         message: "setup" as const,
       },
       {
         id: "monthly" as const,
         name: "Monthly accompaniment",
-        line: "Optimization, support, and ongoing follow-up.",
+        forWhom:
+          "For businesses that already automated something and want to keep improving with our support each month.",
+        cta: "I want accompaniment",
         message: "monthly" as const,
       },
     ],
@@ -357,9 +393,12 @@ const copy = {
     exploratoryCta: "Book an exploratory call · 15 min",
     exploratoryNote: "At no cost. It is booked on WhatsApp.",
     grokTitle: "One of our tools: Grok Bot",
-    grokBody:
-      "Grok Bot is an AI assistant that answers messages, sends reminders, and does repetitive tasks for you.",
-    grokPoints: ["One clear task.", "The apps you connect (Gmail, calendar, Drive…).", "Its own computer in the cloud."],
+    grokBody: "We set it up so it works for you.",
+    grokPoints: [
+      "Answers messages for you at any hour.",
+      "Sends reminders.",
+      "Does the repetitive tasks.",
+    ],
     grokDisclaimer: "Independent content, with no affiliation or endorsement from Grok Bot.",
     faqTitle: "Common questions",
     finalKicker: "Shall we start?",
@@ -375,8 +414,14 @@ const faq = {
       answer: "No. Si algo requiere apoyo técnico, te lo decimos antes.",
     },
     {
+      question: "¿Qué herramientas usan?",
+      answer:
+        "Trabajamos principalmente con Grok Bot y lo conectamos a las apps que ya usás, como WhatsApp, Gmail, Google Drive o tu calendario. Las licencias o suscripciones van aparte.",
+    },
+    {
       question: "¿Sirve para cualquier negocio?",
-      answer: "Primero revisamos tu proceso y te decimos si tiene sentido.",
+      answer:
+        "Sirve para negocios que repiten tareas todos los días: responder consultas, agendar, dar seguimiento u ordenar información. En la llamada de 15 minutos te decimos si tiene sentido para el tuyo.",
     },
     {
       question: "¿Me van a dejar algo funcionando?",
@@ -419,8 +464,14 @@ const faq = {
       answer: "No. If something needs technical support, we tell you beforehand.",
     },
     {
+      question: "What tools do you use?",
+      answer:
+        "We mainly work with Grok Bot and connect it to the apps you already use, such as WhatsApp, Gmail, Google Drive, or your calendar. Licenses or subscriptions are separate.",
+    },
+    {
       question: "Does it work for any business?",
-      answer: "We review your process first and tell you whether it makes sense.",
+      answer:
+        "It works for businesses that repeat tasks every day: answering inquiries, scheduling, following up, or organizing information. On the 15-minute call we tell you whether it makes sense for yours.",
     },
     {
       question: "Will you leave something running?",

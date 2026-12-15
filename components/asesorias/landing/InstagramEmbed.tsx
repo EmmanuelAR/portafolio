@@ -1,102 +1,75 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useState } from "react";
 import Image from "next/image";
+import { HERO_VIDEO_POSTER } from "@/lib/asesoriaLanding";
 
-const EMBED_SRC = "https://www.instagram.com/embed.js";
-
-declare global {
-  interface Window {
-    instgrm?: { Embeds?: { process?: () => void } };
-  }
+function embedSrc(permalink: string) {
+  return `${permalink.replace(/\/$/, "")}/embed`;
 }
 
-/** Instagram embed. embed.js loads only after the block scrolls into view. The 9:16 box holds the space. */
+/**
+ * Hero reel. The 9:16 box is reserved immediately so the swap to the player
+ * does not shift layout. Instagram's embed.js is never requested: the iframe
+ * src is set only after a click, and the first paint is the still poster so
+ * the box is never an empty gray placeholder.
+ */
 export default function InstagramEmbed({
   permalink,
   label,
-  poster,
+  title,
   className = "mx-auto w-full max-w-[380px]",
 }: {
   permalink: string;
   label: string;
-  poster?: { src: string; alt: string; width: number; height: number };
+  title: string;
   className?: string;
 }) {
-  const slotRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const slot = slotRef.current;
-    if (!slot || typeof IntersectionObserver === "undefined") return;
-
-    let cancelled = false;
-    const process = () => {
-      if (cancelled) return;
-      window.instgrm?.Embeds?.process?.();
-    };
-    const load = () => {
-      const existing = document.querySelector<HTMLScriptElement>(`script[src="${EMBED_SRC}"]`);
-      if (existing) {
-        if (window.instgrm?.Embeds?.process) process();
-        else existing.addEventListener("load", process, { once: true });
-        return;
-      }
-      const script = document.createElement("script");
-      script.src = EMBED_SRC;
-      script.async = true;
-      script.addEventListener("load", process, { once: true });
-      document.body.appendChild(script);
-    };
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      load();
-    });
-    observer.observe(slot);
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-    };
-  }, [permalink]);
+  const [active, setActive] = useState(false);
 
   return (
-    <div ref={slotRef} className={className}>
-      <div className="relative aspect-[9/16] w-full overflow-hidden [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:!h-full [&_iframe]:!w-full">
-        <blockquote
-          className="instagram-media absolute inset-0 h-full w-full not-italic"
-          data-instgrm-permalink={permalink}
-          data-instgrm-version="14"
-        >
+    <div className={className}>
+      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[4px] border border-ink/10 bg-[#0a0a0a] text-ink">
+        {active ? (
+          <iframe
+            src={embedSrc(permalink)}
+            title={title}
+            className="absolute inset-0 h-full w-full border-0"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        ) : (
           <a
             href={permalink}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={label}
-            className="relative block overflow-hidden rounded-[4px] bg-ink/[0.04] no-underline"
+            className="absolute inset-0 flex items-center justify-center no-underline"
+            onClick={(event) => {
+              event.preventDefault();
+              setActive(true);
+            }}
           >
-            {poster ? (
-              <Image
-                src={poster.src}
-                alt={poster.alt}
-                width={poster.width}
-                height={poster.height}
-                sizes="(min-width: 540px) 540px, 100vw"
-                className="aspect-[9/16] h-auto w-full object-cover"
-              />
-            ) : (
-              <span className="flex aspect-[9/16] items-end p-4 text-sm text-ink">{label}</span>
-            )}
-            {poster ? (
-              <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-paper/90 text-ink">
-                  <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </span>
+            <Image
+              src={HERO_VIDEO_POSTER.src}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 380px, 100vw"
+              className="object-cover"
+            />
+            <span className="relative z-10 flex flex-col items-center gap-3">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#0a0a0a]">
+                <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
               </span>
-            ) : null}
+              <span className="rounded-[4px] bg-[#0a0a0a] px-3 py-1.5 text-sm font-medium leading-snug text-white">
+                {label}
+              </span>
+            </span>
           </a>
-        </blockquote>
+        )}
       </div>
     </div>
   );

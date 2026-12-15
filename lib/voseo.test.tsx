@@ -21,6 +21,7 @@ const MESSAGE_KEYS: MessageKey[] = [
   "hero",
   "discovery",
   "session",
+  "sessionPackage",
   "setup",
   "monthly",
   "exploratory",

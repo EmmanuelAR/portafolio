@@ -1,5 +1,5 @@
 import { asesoriasUi, getAdvisory, landingWhatsappMessage, whatsappUrl } from "./asesorias";
-import { landingCopy, whatsappMessage } from "./asesoriaLanding";
+import { INSTAGRAM_WHATSAPP, landingCopy, whatsappMessage, whatsappMessageForSource } from "./asesoriaLanding";
 import { LINKS } from "./content";
 import { publicPriceHit } from "./publicPrice";
 
@@ -9,9 +9,15 @@ test("landing WhatsApp link reuses the site number and the hero message", () => 
   expect(LINKS.whatsapp).toBe("https://wa.me/50684339541");
   expect(landingWhatsappMessage("es")).toBe(MESSAGE);
   expect(whatsappUrl(MESSAGE)).toBe(`https://wa.me/50684339541?text=${encodeURIComponent(MESSAGE)}`);
-  expect(whatsappMessage("es", "discovery")).toBe("Hola, me interesa el diagnóstico Discovery.");
-  expect(whatsappMessage("es", "setup")).toBe("Hola, me interesa implementar automatizaciones en mi negocio.");
-  expect(whatsappMessage("es", "monthly")).toBe("Hola, quiero conocer más sobre el acompañamiento mensual.");
+  expect(whatsappMessage("es", "discovery")).toBe(
+    "Hola, me interesa el paquete Discovery. Quiero saber qué puedo automatizar en mi negocio."
+  );
+  expect(whatsappMessage("es", "setup")).toBe(
+    "Hola, me interesa el Business Setup. Quiero implementar automatizaciones en mi negocio."
+  );
+  expect(whatsappMessage("es", "monthly")).toBe(
+    "Hola, me interesa el Acompañamiento mensual. Quiero seguir mejorando las automatizaciones de mi negocio."
+  );
 });
 
 test("landing copy stays plural outside the bio and publishes no price", () => {
@@ -97,6 +103,44 @@ test("faq, session scope, and the payment step stay specific and publish no pric
   expect(PAYMENT_EN).not.toMatch(/\d/);
   expect(publicPriceHit(JSON.stringify({ es, en }))).toBeNull();
   expect(es.faqTitle).toBe("Preguntas frecuentes");
+  expect(es.faq.find((item) => item.question === "¿Qué herramientas usan?")?.answer).toBe(
+    "Trabajamos principalmente con Grok Bot y lo conectamos a las apps que ya usás, como WhatsApp, Gmail, Google Drive o tu calendario. Las licencias o suscripciones van aparte."
+  );
+  expect(es.faq.find((item) => item.question === "¿Sirve para cualquier negocio?")?.answer).toBe(
+    "Sirve para negocios que repiten tareas todos los días: responder consultas, agendar, dar seguimiento u ordenar información. En la llamada de 15 minutos te decimos si tiene sentido para el tuyo."
+  );
+  expect(en.faq.find((item) => item.question === "What tools do you use?")?.answer).toBe(
+    "We mainly work with Grok Bot and connect it to the apps you already use, such as WhatsApp, Gmail, Google Drive, or your calendar. Licenses or subscriptions are separate."
+  );
+  expect(en.faq.find((item) => item.question === "Does it work for any business?")?.answer).toBe(
+    "It works for businesses that repeat tasks every day: answering inquiries, scheduling, following up, or organizing information. On the 15-minute call we tell you whether it makes sense for yours."
+  );
+  expect(es.faq.filter((item) => item.question === "¿Sirve para cualquier negocio?")).toHaveLength(1);
+  expect(es.packages.map((pack) => pack.cta)).toEqual([
+    "Quiero un diagnóstico",
+    "Quiero automatizar mi negocio",
+    "Quiero implementarlo completo",
+    "Quiero acompañamiento",
+  ]);
+  expect(es.packages.find((pack) => pack.id === "session")).toMatchObject({
+    recommended: true,
+    message: "sessionPackage",
+  });
+  expect(es.recommended).toBe("Recomendado para empezar");
+  expect(publicPriceHit(es.packages.map((pack) => pack.forWhom).join(" "))).toBeNull();
+});
+
+test("instagram visits change general whatsapp messages and leave package cards alone", () => {
+  const source = "instagram";
+  for (const key of ["hero", "session", "exploratory", "clinicas", "tiendas", "servicios"] as const) {
+    expect(whatsappMessageForSource("es", key, source)).toBe(INSTAGRAM_WHATSAPP.es);
+    expect(whatsappMessageForSource("en", key, source)).toBe(INSTAGRAM_WHATSAPP.en);
+  }
+  for (const key of ["discovery", "sessionPackage", "setup", "monthly"] as const) {
+    expect(whatsappMessageForSource("es", key, source)).toBe(whatsappMessage("es", key));
+  }
+  expect(whatsappMessageForSource("es", "hero", "google")).toBe(whatsappMessage("es", "hero"));
+  expect(whatsappMessageForSource("es", "hero")).toBe(whatsappMessage("es", "hero"));
 });
 
 test("english back link says consulting, not advisories", () => {

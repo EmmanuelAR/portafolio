@@ -16,7 +16,7 @@ function WhatsAppButton({ href, label }: { href: string; label: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="btn btn-primary w-full"
+      className="btn btn-cta w-full"
       onClick={() => trackMeta("Contact")}
     >
       {label}
@@ -86,7 +86,7 @@ function DetailInner({
 
   if (isLanding) {
     return (
-      <div className="min-h-dvh bg-paper text-ink">
+      <div className="asesorias min-h-dvh bg-paper text-ink">
         <SiteChrome />
         {showBackLink ? (
           <div className="shell pt-28 sm:pt-32">
@@ -106,7 +106,7 @@ function DetailInner({
   const wa = whatsappUrl(copy.whatsappMessage);
 
   return (
-    <div className="min-h-dvh bg-paper text-ink">
+    <div className="asesorias min-h-dvh bg-paper text-ink">
       <SiteChrome />
       <main className="shell pb-24 pt-28 sm:pb-32 sm:pt-32">
         {showBackLink ? (
@@ -158,7 +158,7 @@ function DetailInner({
           <div className="w-full max-w-sm">
             <WhatsAppButton href={wa} label={copy.whatsappCta} />
           </div>
-          <ul className="mt-10 max-w-[52ch] space-y-3 text-sm leading-relaxed text-ink/45">
+          <ul className="mt-10 max-w-[52ch] space-y-3 text-sm leading-relaxed text-quiet">
             {copy.disclaimers.map((line) => (
               <li key={line}>{line}</li>
             ))}
@@ -166,7 +166,7 @@ function DetailInner({
           <Link
             href="/material"
             rel="nofollow"
-            className="mt-6 inline-block text-sm text-ink/45 underline underline-offset-4 transition-colors hover:text-ink"
+            className="mt-4 inline-flex min-h-11 min-w-11 items-center text-sm text-quiet underline underline-offset-4"
           >
             Material
           </Link>
