@@ -1,7 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import Clinicas from "@/app/asesorias/clinicas/page";
-import Servicios from "@/app/asesorias/servicios/page";
-import Tiendas from "@/app/asesorias/tiendas/page";
 import AdvisoryDetail from "@/components/asesorias/AdvisoryDetail";
 import { faqPageJsonLd, nicheJsonLd, serviceJsonLd } from "@/lib/advisorySchema";
 import { getAdvisory } from "@/lib/asesorias";
@@ -53,20 +50,13 @@ test("advisory copy, metadata, schema, and whatsapp messages stay in voseo", () 
   expect(tuteoHit(spanishBundles())).toBeNull();
 });
 
-test("the rendered advisory pages do not use tú or usted", async () => {
+test("the rendered advisory landing does not use tú or usted", () => {
   window.history.pushState({}, "", "/asesorias");
-  const landing = render(<AdvisoryDetail advisory={getAdvisory("el-empleado-que-no-se-cansa")!} lang="es" />);
+  render(<AdvisoryDetail advisory={getAdvisory("el-empleado-que-no-se-cansa")!} lang="es" />);
   expect(screen.getByRole("heading", { level: 2, name: "Quién está detrás" })).toBeInTheDocument();
   expect(tuteoHit(document.body.textContent ?? "")).toBeNull();
-  landing.unmount();
-
-  for (const Page of [Clinicas, Tiendas, Servicios]) {
-    const view = render(await Page({ searchParams: Promise.resolve({}) }));
-    expect(tuteoHit(document.body.textContent ?? "")).toBeNull();
-    const schema = [...document.querySelectorAll('script[type="application/ld+json"]')]
-      .map((node) => node.innerHTML)
-      .join("\n");
-    expect(tuteoHit(schema)).toBeNull();
-    view.unmount();
+  for (const id of NICHE_IDS) {
+    expect(tuteoHit(JSON.stringify(nicheCopy("es", id)))).toBeNull();
+    expect(tuteoHit(JSON.stringify(nicheJsonLd(id, "es")))).toBeNull();
   }
 });

@@ -45,11 +45,13 @@ GitHub green scale stays the only other color, confined to the contribution grid
 
 ## Do not
 
+Superseded where they conflict by `2026-12-15-marcador-interactivo.md`.
+
 - No cards with shadows, no gradients, no border radius above 4px.
 - No uppercase display text (mono labels are the only uppercase).
 - No terminal affordances (`>_`, `// heading`, `[ button ]`, blinking cursor).
 - No dark mode, no 3D/WebGL, no smooth-scroll library, no heavy custom cursor.
-- No photo in the hero; the avatar is the face of the brand.
+- No photo in the portfolio hero; the avatar is the face of the brand.
 
 ## Layout
 

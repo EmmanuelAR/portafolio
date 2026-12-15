@@ -47,6 +47,10 @@ const GENERAL_WHATSAPP_KEYS = new Set<MessageKey>([
   "servicios",
 ]);
 
+export function isGeneralMessage(key: MessageKey): boolean {
+  return GENERAL_WHATSAPP_KEYS.has(key);
+}
+
 export const INSTAGRAM_WHATSAPP = {
   es: "Hola Emmanuel, vi tu contenido en Instagram y quiero que revisés mi negocio para ver qué le automatizarías.",
   en: "Hi Emmanuel, I saw your content on Instagram and I want you to review my business to see what you would automate for it.",
@@ -122,10 +126,22 @@ const copy = {
     heroVideoTitle: "Video de Emmanuel Agüero sobre automatización para negocios",
     problemsTitle: "¿Cuánto tiempo se te va en tareas que podrían hacerse solas?",
     problems: [
-      "Respondés lo mismo por WhatsApp todos los días.",
-      "Perdés clientes por no responder a tiempo.",
-      "Llevás citas, pagos y seguimientos a mano.",
-      "Pasás más tiempo administrando que creciendo.",
+      {
+        text: "Respondés lo mismo por WhatsApp todos los días.",
+        message: "respondo lo mismo por WhatsApp todos los días",
+      },
+      {
+        text: "Perdés clientes por no responder a tiempo.",
+        message: "pierdo clientes por no responder a tiempo",
+      },
+      {
+        text: "Llevás citas, pagos y seguimientos a mano.",
+        message: "llevo citas, pagos y seguimientos a mano",
+      },
+      {
+        text: "Pasás más tiempo administrando que creciendo.",
+        message: "paso más tiempo administrando que creciendo",
+      },
     ],
     problemsClose: "Si te identificás con alguna, esta asesoría es para vos.",
     demosTitle: "Lo que se puede automatizar",
@@ -265,10 +281,22 @@ const copy = {
     heroVideoTitle: "Video of Emmanuel Agüero about business automation",
     problemsTitle: "How much of your time goes to tasks that could run on their own?",
     problems: [
-      "You answer the same things on WhatsApp every day.",
-      "You lose customers by not replying in time.",
-      "You handle appointments, payments, and follow-ups by hand.",
-      "You spend more time administering than growing.",
+      {
+        text: "You answer the same things on WhatsApp every day.",
+        message: "I answer the same things on WhatsApp every day",
+      },
+      {
+        text: "You lose customers by not replying in time.",
+        message: "I lose customers by not replying in time",
+      },
+      {
+        text: "You handle appointments, payments, and follow-ups by hand.",
+        message: "I handle appointments, payments, and follow-ups by hand",
+      },
+      {
+        text: "You spend more time administering than growing.",
+        message: "I spend more time administering than growing",
+      },
     ],
     problemsClose: "If you recognize any of these, this advisory is for you.",
     demosTitle: "What can be automated",

@@ -9,6 +9,7 @@
   --color-paper: #ffffff;
   --color-hl-blue: rgba(74, 144, 226, 0.5);
   --color-hl-red: rgba(226, 74, 77, 0.5);
+  --color-hl-you: rgba(236, 109, 37, 0.45);
   --color-accent: #ec6d25;
 
   --tracking-brand: -0.04em;
@@ -71,12 +72,18 @@ body {
   color: var(--color-ink);
 }
 
-/* Marker highlight — the brand's signature. Animatable via background-size. */
+/* Irregular highlighter strokes. Still drawn by animating background-size. */
+:root {
+  --marker-blue: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%234a90e2%22%20fill-opacity%3D%220.55%22%20d%3D%22M0%203.4C7%201.2%2013%204.8%2022%203.1C31%201.3%2037%204.9%2047%202.9C57%201.1%2064%204.6%2075%203C85%201.5%2093%204.4%20103%202.7C111%201.5%20116%203.3%20120%202.5V13.1C113%2014.9%20105%2012.1%2095%2013.7C85%2015.1%2077%2012.3%2067%2013.9C57%2015.3%2049%2012.5%2039%2014.1C29%2015.3%2019%2012.7%2011%2014.3C7%2014.8%203%2013.7%200%2013.5Z%22%2F%3E%3C%2Fsvg%3E");
+  --marker-red: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23e24a4d%22%20fill-opacity%3D%220.5%22%20d%3D%22M0%203.4C7%201.2%2013%204.8%2022%203.1C31%201.3%2037%204.9%2047%202.9C57%201.1%2064%204.6%2075%203C85%201.5%2093%204.4%20103%202.7C111%201.5%20116%203.3%20120%202.5V13.1C113%2014.9%20105%2012.1%2095%2013.7C85%2015.1%2077%2012.3%2067%2013.9C57%2015.3%2049%2012.5%2039%2014.1C29%2015.3%2019%2012.7%2011%2014.3C7%2014.8%203%2013.7%200%2013.5Z%22%2F%3E%3C%2Fsvg%3E");
+  --marker-you: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23ec6d25%22%20fill-opacity%3D%220.45%22%20d%3D%22M0%203.4C7%201.2%2013%204.8%2022%203.1C31%201.3%2037%204.9%2047%202.9C57%201.1%2064%204.6%2075%203C85%201.5%2093%204.4%20103%202.7C111%201.5%20116%203.3%20120%202.5V13.1C113%2014.9%20105%2012.1%2095%2013.7C85%2015.1%2077%2012.3%2067%2013.9C57%2015.3%2049%2012.5%2039%2014.1C29%2015.3%2019%2012.7%2011%2014.3C7%2014.8%203%2013.7%200%2013.5Z%22%2F%3E%3C%2Fsvg%3E");
+  --marker-cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23ec6d25%22%20d%3D%22M3%2021%208%203l5%208%208-2-8%2012z%22%2F%3E%3C%2Fsvg%3E");
+}
+
 .hl {
-  --hl: var(--color-hl-blue);
   background-color: transparent;
   color: inherit;
-  background-image: linear-gradient(var(--hl), var(--hl));
+  background-image: var(--marker-blue);
   background-repeat: no-repeat;
   background-size: 100% 100%;
   background-position: 0 0;
@@ -87,13 +94,90 @@ body {
   box-decoration-break: clone;
 }
 .hl-red {
-  --hl: var(--color-hl-red);
+  background-image: var(--marker-red);
+}
+.hl-you {
+  background-image: var(--marker-you);
 }
 .hl-accent {
   color: var(--color-accent);
   background-image: none;
   padding-inline: 0;
   margin-inline: 0;
+}
+
+/* Visitor marks. The stroke draws in when aria-pressed flips. */
+.markable {
+  appearance: none;
+  border: 0;
+  background-color: transparent;
+  background-image: var(--marker-you);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0% 100%;
+  padding: 0.12em 0.08em;
+  margin-inline: -0.08em;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: inherit;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.2s ease;
+}
+.markable[aria-pressed="true"] {
+  background-size: 100% 100%;
+}
+@media (pointer: fine) {
+  .markable {
+    cursor: var(--marker-cursor) 3 21, pointer;
+  }
+}
+
+.hub-mark {
+  background-image: var(--marker-blue);
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 0% 42%;
+  transition: background-size 0.35s ease;
+}
+.hub-path:hover .hub-mark,
+.hub-path:focus-visible .hub-mark {
+  background-size: 100% 42%;
+}
+
+.face-in {
+  animation: face-in 0.25s ease;
+}
+@keyframes face-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* FAQ answers stay open without JS and collapse once the js class is set. */
+.js .faq-panel {
+  display: none;
+}
+.js .faq-panel.is-open {
+  display: block;
+}
+
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: marker-out 0.28s ease both;
+}
+::view-transition-new(root) {
+  animation: marker-wipe 0.45s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+@keyframes marker-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes marker-out {
+  to { opacity: 0; }
 }
 /* When JS is present, marks start collapsed and get drawn in by GSAP. */
 .js .hl[data-draw] {
@@ -155,6 +239,16 @@ body {
   }
   .js .hl[data-draw] {
     background-size: 100% 100%;
+  }
+  .markable,
+  .hub-mark,
+  .face-in {
+    transition: none;
+    animation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }
 

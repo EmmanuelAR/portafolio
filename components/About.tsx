@@ -16,7 +16,7 @@ export default function About() {
       </p>
       <div className="mt-8 max-w-[52ch] space-y-5 text-lg leading-[1.5] text-ink/80 sm:mt-10">
         {rest.map((p, i) => (
-          <p key={i} data-reveal>
+          <p key={i} data-reveal data-face={p.includes("==esc:") ? "tired" : undefined}>
             <Marked text={p} />
           </p>
         ))}

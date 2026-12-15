@@ -5,6 +5,8 @@ import { useLang } from "@/lib/i18n";
 import { content } from "@/lib/content";
 import Section from "./Section";
 import { Metrics } from "./Stat";
+import StoryLanes from "./StoryLanes";
+import { Markable } from "./marker/Markable";
 
 export default function Experience() {
   const { lang } = useLang();
@@ -14,6 +16,7 @@ export default function Experience() {
       <p data-reveal className="mb-10 max-w-[24ch] text-title font-medium tracking-tight-brand text-balance sm:mb-12">
         {c.experience.intro}
       </p>
+      <StoryLanes jobs={c.experience.jobs.map((job) => ({ org: job.org, start: job.start }))} />
       <ol>
         {c.experience.jobs.map((job, i) => (
             <li
@@ -30,14 +33,15 @@ export default function Experience() {
                     </span>
                   )}
                   <h3 className="text-lg font-medium tracking-tight-brand sm:text-xl">
-                    {job.url ? (
-                      <a href={job.url} target="_blank" rel="noopener" className="link-grow">
-                        {job.org}
-                      </a>
-                    ) : (
-                      job.org
-                    )}
+                    <Markable id={`topic-${job.topic}`} label={job.topic} group="topic">
+                      {job.org}
+                    </Markable>
                   </h3>
+                  {job.url ? (
+                    <a href={job.url} target="_blank" rel="noopener" className="link-grow mono-label inline-flex min-h-11 items-center">
+                      ↗
+                    </a>
+                  ) : null}
                 </div>
                 <p className="mt-1 text-[15px] text-ink/55">{job.role}</p>
                 {job.stats && <Metrics items={job.stats} className="mt-2" />}

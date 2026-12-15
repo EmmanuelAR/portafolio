@@ -1,8 +1,10 @@
 "use client";
 
+import { useCallback, useEffect, useState } from "react";
 import { LanguageProvider, type Lang } from "@/lib/i18n";
 import type { ContributionData } from "@/lib/github";
-import Loader from "./Loader";
+import { MarksProvider, useMarks } from "./marker/MarksProvider";
+import Loader, { INTRO_KEY } from "./Loader";
 import Nav from "./Nav";
 import Hero from "./Hero";
 import Now from "./Now";
@@ -16,18 +18,53 @@ import Footer from "./Footer";
 import CVModal from "./CVModal";
 import MotionRoot from "./MotionRoot";
 
-export default function Home({
-  contributions,
-  lang,
-}: {
-  contributions: ContributionData;
-  lang?: Lang;
-}) {
+function restartBlocked(): boolean {
+  if (document.querySelector('[role="dialog"]')) return true;
+  const menu = document.querySelector('[aria-controls="mobile-nav"]');
+  return menu instanceof HTMLElement && menu.getAttribute("aria-expanded") === "true";
+}
+
+function HomeInner({ contributions }: { contributions: ContributionData }) {
+  const { clear } = useMarks();
+  const [epoch, setEpoch] = useState(0);
+
+  const restart = useCallback(() => {
+    clear();
+    try {
+      sessionStorage.removeItem(INTRO_KEY);
+    } catch {
+      /* private mode */
+    }
+    document.documentElement.classList.add("intro");
+    window.scrollTo({ top: 0, behavior: "auto" });
+    setEpoch((value) => value + 1);
+  }, [clear]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (restartBlocked()) return;
+      restart();
+    };
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element) || !target.closest("[data-restart]")) return;
+      event.preventDefault();
+      restart();
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+    };
+  }, [restart]);
+
   return (
-    <LanguageProvider initialLang={lang}>
-      <Loader />
+    <>
       <CVModal />
-      <div id="top">
+      <div id="top" key={epoch}>
+        <Loader />
         <Nav />
         <MotionRoot>
           <main>
@@ -43,6 +80,22 @@ export default function Home({
           <Footer />
         </MotionRoot>
       </div>
+    </>
+  );
+}
+
+export default function Home({
+  contributions,
+  lang,
+}: {
+  contributions: ContributionData;
+  lang?: Lang;
+}) {
+  return (
+    <LanguageProvider initialLang={lang}>
+      <MarksProvider scope="portfolio" face="calm">
+        <HomeInner contributions={contributions} />
+      </MarksProvider>
     </LanguageProvider>
   );
 }

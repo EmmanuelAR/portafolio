@@ -6,6 +6,7 @@ import { content, LINKS, TOP_LANGUAGES } from "@/lib/content";
 import type { ContributionData } from "@/lib/github";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import Section from "./Section";
+import CountUp from "./CountUp";
 
 const LEVELS = ["rgba(0,0,0,0.06)", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
 
@@ -39,7 +40,7 @@ export default function GitHubGrid({ data }: { data: ContributionData }) {
     <Section index="04" label={c.github.heading}>
       <div data-reveal className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
         <p className="text-title font-medium tracking-tight-brand">
-          {nf.format(data.total)}
+          <CountUp value={data.total} text={nf.format(data.total)} />
           <span className="ml-3 text-lead text-ink/50">{c.github.contributions}</span>
         </p>
         <a

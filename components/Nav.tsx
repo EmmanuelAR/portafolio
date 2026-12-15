@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useLang, useLinkWithLang } from "@/lib/i18n";
 import { content, BRAND } from "@/lib/content";
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap";
-import { AVATARS } from "./Avatar";
+import { FaceLive, MarkCount } from "./brand/FaceLive";
 import HeaderLinks from "./HeaderLinks";
 import LanguageSwitch from "./LanguageSwitch";
 
@@ -97,10 +96,9 @@ export default function Nav() {
     >
       <div className="shell flex items-center justify-between pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
         <Link href={linkWithLang("/")} aria-label={`${BRAND} — home`} className="flex min-h-11 items-center gap-2.5" onClick={close}>
-          <span className="relative block h-7 w-7">
-            <Image src={AVATARS.logo} alt={BRAND} fill unoptimized className="object-contain" priority />
-          </span>
+          <FaceLive priority />
           <span className="text-[17px] font-medium tracking-brand">{BRAND}</span>
+          <MarkCount />
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-6">
