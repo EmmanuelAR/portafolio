@@ -223,8 +223,7 @@ export const landingCopy: Record<Lang, LandingCopy> = {
   es: {
     valueProp: "Estudio tu negocio y te digo qué automatizar",
     grokBot: GROK_BOT_ES,
-    promise:
-      "Diagnóstico previo, una sesión de 90 minutos y 7 días de dudas por WhatsApp. Si querés seguir, hay seguimiento mensual aparte.",
+    promise: "Diagnóstico previo, una sesión de 90 minutos y 7 días de dudas por WhatsApp.",
     stepsHeading: "Cómo funciona",
     steps: [
       "Diagnóstico previo de lo que te quita tiempo.",
@@ -297,13 +296,18 @@ export const landingCopy: Record<Lang, LandingCopy> = {
         answer:
           "Tenés 7 días después de la sesión para escribirme cualquier duda por WhatsApp. Si querés seguir, hay seguimiento mensual aparte.",
       },
+      {
+        question: "¿Y después de los 7 días?",
+        answer:
+          "Si querés seguir, hay seguimiento mensual aparte. Escribime y te paso el detalle.",
+      },
     ],
   },
   en: {
     valueProp: "I study your business and tell you what to automate",
     grokBot: GROK_BOT_EN,
     promise:
-      "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp. If you want to continue, monthly follow-up is separate.",
+      "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp.",
     stepsHeading: "How it works",
     steps: [
       "A prior diagnosis of what takes your time.",
@@ -375,6 +379,11 @@ export const landingCopy: Record<Lang, LandingCopy> = {
         question: "What if I get stuck afterward?",
         answer:
           "You have 7 days after the session to message me any question on WhatsApp. If you want to continue, monthly follow-up is separate.",
+      },
+      {
+        question: "What about after the 7 days?",
+        answer:
+          "If you want to continue, monthly follow-up is separate. Message me and I'll send you the details.",
       },
     ],
   },

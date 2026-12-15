@@ -27,13 +27,13 @@ test("landing promise is a 90-minute session plus seven days of questions", () =
     "7 días de dudas por WhatsApp.",
   ]);
   expect(landingCopy.es.promise).toBe(
-    "Diagnóstico previo, una sesión de 90 minutos y 7 días de dudas por WhatsApp. Si querés seguir, hay seguimiento mensual aparte."
+    "Diagnóstico previo, una sesión de 90 minutos y 7 días de dudas por WhatsApp."
   );
   expect(en.duration).toBe("About 90 minutes");
   expect(en.deliverables).toContain("Your first tasks running");
   expect(en.about[1]).toContain("your first tasks running");
   expect(landingCopy.en.promise).toBe(
-    "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp. If you want to continue, monthly follow-up is separate."
+    "A diagnosis beforehand, a 90-minute session, and 7 days of questions on WhatsApp."
   );
   const blob = JSON.stringify({ es, en, landing: landingCopy, ui: asesoriasUi });
   expect(blob).not.toMatch(/pain points|por vida|horas que se necesiten|as many hours|lifetime support|base de cada bot|base de tus bots|base of each bot/i);
@@ -130,6 +130,10 @@ test("landing FAQ has six questions with the session account copy", () => {
       answer:
         "Tenés 7 días después de la sesión para escribirme cualquier duda por WhatsApp. Si querés seguir, hay seguimiento mensual aparte.",
     },
+    {
+      question: "¿Y después de los 7 días?",
+      answer: "Si querés seguir, hay seguimiento mensual aparte. Escribime y te paso el detalle.",
+    },
   ]);
   expect(landingCopy.en.faq).toEqual([
     {
@@ -157,6 +161,11 @@ test("landing FAQ has six questions with the session account copy", () => {
       question: "What if I get stuck afterward?",
       answer:
         "You have 7 days after the session to message me any question on WhatsApp. If you want to continue, monthly follow-up is separate.",
+    },
+    {
+      question: "What about after the 7 days?",
+      answer:
+        "If you want to continue, monthly follow-up is separate. Message me and I'll send you the details.",
     },
   ]);
 });

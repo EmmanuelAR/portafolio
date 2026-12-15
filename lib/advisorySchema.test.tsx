@@ -50,7 +50,7 @@ test("faq page json-ld copies the visible questions for each language", () => {
       "@context": "https://schema.org",
       "@type": "FAQPage",
     });
-    expect(data?.mainEntity).toHaveLength(6);
+    expect(data?.mainEntity).toHaveLength(7);
     expect(data?.mainEntity).toEqual(
       landingCopy[lang].faq.map((item) => ({
         "@type": "Question",
@@ -69,7 +69,7 @@ test("landing scripts embed parseable json-ld for the active language", () => {
   const parsed = [...scripts].map((node) => JSON.parse(node.innerHTML));
   expect(parsed.map((block) => block["@type"])).toEqual(["Service", "FAQPage"]);
   expect(parsed[0].name).toBe("The employee who never gets tired");
-  expect(parsed[1].mainEntity).toHaveLength(6);
+  expect(parsed[1].mainEntity).toHaveLength(7);
   expect(parsed[1].mainEntity[2].name).toBe("Is the Grok Bot subscription included?");
   expect(parsed[1].mainEntity[2].acceptedAnswer.text).toBe(
     "No, it's paid separately, directly to the tool."

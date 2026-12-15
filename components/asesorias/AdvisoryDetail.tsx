@@ -276,7 +276,9 @@ function DetailInner({
           {isLanding ? landing.promise : copy.tagline}
         </p>
         {isLanding ? (
-          <p className="mt-4 max-w-[52ch] text-lead text-ink/80 text-balance">{landing.grokBot}</p>
+          <p className="mt-2 max-w-[52ch] text-lg leading-tight text-ink/80 text-balance sm:text-2xl">
+            {landing.grokBot}
+          </p>
         ) : null}
 
         <div className="mt-5 w-full max-w-sm">
