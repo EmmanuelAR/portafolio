@@ -165,6 +165,55 @@ function Block({
   );
 }
 
+function StepList({ steps }: { steps: string[] }) {
+  return (
+    <ol className="grid list-none grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+      {steps.map((step, index) => (
+        <li
+          key={step}
+          className="flex min-w-0 gap-4 rounded-[4px] border border-ink/10 p-5 sm:p-6"
+        >
+          <span aria-hidden className="mono-label w-6 shrink-0 tabular-nums">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <p className="min-w-0 text-lg leading-snug text-ink/80">{step}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function IndustryGrid({
+  note,
+  industries,
+}: {
+  note: string;
+  industries: { name: string; tasks: string[] }[];
+}) {
+  return (
+    <div className="min-w-0">
+      <p className="max-w-[42ch] text-base leading-snug text-ink/70 sm:text-lg">{note}</p>
+      <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+        {industries.map((industry) => (
+          <li key={industry.name} className="min-w-0 rounded-[4px] border border-ink/10 p-5 sm:p-6">
+            <h3 className="text-lg font-medium tracking-tight-brand text-balance sm:text-xl">
+              {industry.name}
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-base leading-snug text-ink/75">
+              {industry.tasks.map((task) => (
+                <li key={task} className="flex min-w-0 gap-3">
+                  <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink/40" />
+                  <span className="min-w-0">{task}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function BulletList({ items, loose = false }: { items: string[]; loose?: boolean }) {
   return (
     <ul
@@ -215,10 +264,15 @@ function DetailInner({
         ) : null}
 
         <p className={`mono-label ${showBackLink ? "mt-5 sm:mt-8" : ""}`}>{copy.serviceLabel}</p>
-        <h1 className="mt-3 max-w-[16ch] text-display font-medium tracking-brand text-balance sm:mt-4">
-          {copy.title}
+        {isLanding ? (
+          <p className="mt-3 text-xl font-medium tracking-brand text-balance sm:text-2xl">
+            {copy.title}
+          </p>
+        ) : null}
+        <h1 className="mt-3 max-w-[18ch] text-display font-medium tracking-brand text-balance sm:mt-4">
+          {isLanding ? landing.valueProp : copy.title}
         </h1>
-        <p className="mt-3 max-w-[36ch] text-lead text-ink/80 text-balance sm:mt-4">
+        <p className="mt-4 max-w-[36ch] text-lead text-ink/80 text-balance">
           {isLanding ? landing.promise : copy.tagline}
         </p>
 
@@ -228,8 +282,26 @@ function DetailInner({
 
         {isLanding && <InstagramReel lang={lang} />}
 
+        {isLanding && (
+          <Block index="00" label={landing.stepsHeading}>
+            <StepList steps={landing.steps} />
+          </Block>
+        )}
+
+        {isLanding && (
+          <Block index="01" label={landing.industriesHeading}>
+            <IndustryGrid note={landing.industriesNote} industries={landing.industries} />
+          </Block>
+        )}
+
+        {isLanding && (
+          <div className="mt-10 w-full max-w-sm sm:mt-12">
+            <WhatsAppButton href={wa} label={copy.whatsappCta} />
+          </div>
+        )}
+
         <Block
-          index="00"
+          index={isLanding ? "02" : "00"}
           label={copy.hookLabel}
           className="mt-12 border-t border-ink/10 pt-12 sm:mt-16 sm:pt-16"
         >
@@ -241,22 +313,22 @@ function DetailInner({
           </div>
         </Block>
 
-        <Block index="01" label={copy.aboutHeading}>
+        <Block index={isLanding ? "03" : "01"} label={copy.aboutHeading}>
           <BulletList items={copy.about} />
         </Block>
 
-        <Block index="02" label={copy.deliverablesHeading}>
+        <Block index={isLanding ? "04" : "02"} label={copy.deliverablesHeading}>
           <BulletList items={copy.deliverables} loose />
         </Block>
 
         {isLanding && (
-          <Block index="03" label={landing.examplesHeading}>
+          <Block index="05" label={landing.examplesHeading}>
             <BulletList items={landing.examples} />
           </Block>
         )}
 
         {isLanding && (
-          <Block index="04" label={landing.bioHeading}>
+          <Block index="06" label={landing.bioHeading}>
             <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
               <div className="relative h-40 w-40 shrink-0 overflow-hidden rounded-[4px] sm:h-48 sm:w-48">
                 <Image
@@ -272,7 +344,7 @@ function DetailInner({
           </Block>
         )}
 
-        <Block index={isLanding ? "05" : "03"} label={copy.logisticsHeading}>
+        <Block index={isLanding ? "07" : "03"} label={copy.logisticsHeading}>
           <dl className="grid gap-6 sm:grid-cols-3">
             <div>
               <dt className="mono-label">{copy.durationLabel}</dt>
@@ -290,7 +362,7 @@ function DetailInner({
         </Block>
 
         {isLanding && (
-          <Block index="06" label={landing.faqHeading}>
+          <Block index="08" label={landing.faqHeading}>
             <div className="max-w-[48ch] divide-y divide-ink/10 border-y border-ink/10">
               {landing.faq.map((item) => (
                 <details key={item.question} className="group py-4">
