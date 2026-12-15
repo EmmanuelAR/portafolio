@@ -202,51 +202,85 @@ body {
   outline-offset: 3px;
 }
 
-/* Asesorías: alternating bands, one CTA accent, small text at 4.5:1+. */
+/* Asesorías palette. Swap these tokens to recolor the landing. */
 .asesorias {
-  --asesoria-muted: #3a3a3a;
-  --asesoria-line: #767676;
-  --asesoria-cta: #25d366;
-  --asesoria-cta-ink: #04210e;
+  --asesoria-ink: #0a0a0a;
+  --asesoria-secondary: #444444;
+  --asesoria-paper: #ffffff;
+  --asesoria-mist: #f7f7f8;
+  --asesoria-line: #e4e4e7;
+  --asesoria-cta: #a4c7f1;
+  --asesoria-cta-hover: #8fb6e6;
+  --asesoria-cta-ink: #0a0a0a;
+  --asesoria-on-dark: #ffffff;
+  --asesoria-secondary-on-dark: #f2f2f2;
+  color: var(--asesoria-ink);
+  background: var(--asesoria-paper);
+  font-weight: 400;
+}
+.asesorias :is(h1, h2) {
+  font-weight: 600;
+}
+.asesorias :is(h3, h4) {
+  font-weight: 500;
 }
 .asesorias .mono-label {
   font-size: 0.8125rem;
   line-height: 1.35;
-  color: var(--asesoria-muted);
+  font-weight: 400;
+  color: var(--asesoria-secondary);
 }
-.asesorias .text-quiet {
-  color: var(--asesoria-muted);
+.asesorias .text-quiet,
+.asesorias .text-secondary {
+  color: var(--asesoria-secondary);
 }
 .asesorias .band-paper {
-  background: #fff;
-  color: #000;
+  background: var(--asesoria-paper);
+  color: var(--asesoria-ink);
 }
 .asesorias .band-mist {
-  background: #f7f7f8;
-  color: #000;
+  background: var(--asesoria-mist);
+  color: var(--asesoria-ink);
 }
 .asesorias main > section + section {
-  border-top: 1px solid #e4e4e7;
+  border-top: 1px solid var(--asesoria-line);
 }
 .asesorias .band-ink {
   background: #000;
-  color: #fff;
-  border-top-color: #e4e4e7;
+  color: var(--asesoria-on-dark);
+  border-top-color: var(--asesoria-line);
 }
 .asesorias .band-ink .mono-label,
-.asesorias .band-ink .text-quiet {
-  color: #f2f2f2;
+.asesorias .band-ink .text-quiet,
+.asesorias .band-ink .text-secondary {
+  color: var(--asesoria-secondary-on-dark);
 }
 .asesorias .btn-cta {
   background: var(--asesoria-cta);
   color: var(--asesoria-cta-ink);
-  border: 1px solid var(--asesoria-cta-ink);
+  border: 1px solid var(--asesoria-cta);
 }
 .asesorias .btn-cta:hover {
-  background: #1ebd5a;
+  background: var(--asesoria-cta-hover);
+  border-color: var(--asesoria-cta-hover);
   color: var(--asesoria-cta-ink);
 }
-.asesorias .band-ink :focus-visible {
+.asesorias .btn-secondary {
+  background: transparent;
+  color: var(--asesoria-ink);
+  border: 1px solid var(--asesoria-secondary);
+}
+.asesorias .btn-secondary:hover {
+  background: transparent;
+  color: var(--asesoria-ink);
+  border-color: var(--asesoria-ink);
+}
+.asesorias .btn-cta:focus-visible,
+.asesorias .btn-secondary:focus-visible {
+  outline: 2px solid var(--asesoria-ink);
+  outline-offset: 3px;
+}
+.asesorias .band-ink .btn-cta:focus-visible {
   outline-color: #fff;
 }
 .asesorias section[id] {
@@ -291,6 +325,6 @@ body {
     left: 4.75rem;
     right: -2rem;
     height: 2px;
-    background: var(--asesoria-line);
+    background: var(--asesoria-secondary);
   }
 }

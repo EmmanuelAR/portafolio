@@ -90,7 +90,7 @@ function Band({
 
 function SectionTitle({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <h2 className={`max-w-[16ch] text-3xl font-medium tracking-tight-brand text-balance sm:text-5xl ${className}`}>
+    <h2 className={`max-w-[16ch] text-3xl font-semibold tracking-tight-brand text-balance sm:text-5xl ${className}`}>
       {children}
     </h2>
   );
@@ -123,7 +123,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
             <p className="mono-label order-1 max-w-[36ch] lg:order-1">{copy.kicker}</p>
             <h1
               ref={headlineRef}
-              className="order-2 mt-5 max-w-[16ch] text-[2rem] font-medium leading-[1.12] tracking-brand text-balance sm:text-6xl lg:order-2"
+              className="order-2 mt-5 max-w-[16ch] text-[2rem] font-semibold leading-[1.12] tracking-brand text-balance sm:text-6xl lg:order-2"
             >
               {HEADLINE_A[lang]}
             </h1>
@@ -137,7 +137,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
               />
             </div>
             <div className="order-5 mt-8 max-w-[42ch] lg:order-3 lg:mt-6">
-              <p className="text-lg leading-relaxed text-ink/80">{copy.subtitle}</p>
+              <p className="text-lg leading-relaxed text-secondary">{copy.subtitle}</p>
               <p className="mt-4 text-sm leading-relaxed text-quiet">{copy.support}</p>
             </div>
             <div className="order-6 mt-8 max-w-sm lg:order-5 lg:mt-3 lg:max-w-none">
@@ -168,7 +168,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
           {copy.problems.map((item, index) => (
             <li key={item} className="max-w-[28ch]">
               <span className="mono-label">{index + 1}</span>
-              <p className="mt-3 text-lg leading-relaxed text-ink/80">{item}</p>
+              <p className="mt-3 text-lg leading-relaxed text-secondary">{item}</p>
             </li>
           ))}
         </ol>
@@ -177,7 +177,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
 
       <Band id="demos" tone="paper">
         <SectionTitle>{copy.demosTitle}</SectionTitle>
-        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink/75">{copy.demosIntro}</p>
+        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-secondary">{copy.demosIntro}</p>
         <div className="mt-10 grid gap-4 sm:mt-14 lg:grid-cols-3 lg:gap-8">
           {copy.demos.map((demo) => (
             <Link
@@ -195,12 +195,12 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
             >
               <p className="mono-label">{copy.illustrative}</p>
               <h3 className="mt-4 text-xl font-medium tracking-tight-brand">{demo.name}</h3>
-              <p className="mt-4 text-base leading-relaxed text-ink/80">
-                <span className="font-medium text-ink">{lang === "en" ? "Problem" : "Problema"}. </span>
+              <p className="mt-4 text-base leading-relaxed text-secondary">
+                <span className="font-medium">{lang === "en" ? "Problem" : "Problema"}. </span>
                 {demo.problem}
               </p>
-              <p className="mt-3 text-base leading-relaxed text-ink/80">
-                <span className="font-medium text-ink">{lang === "en" ? "Solution" : "Solución"}. </span>
+              <p className="mt-3 text-base leading-relaxed text-secondary">
+                <span className="font-medium">{lang === "en" ? "Solution" : "Solución"}. </span>
                 {demo.solution}
               </p>
             </Link>
@@ -213,13 +213,13 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
 
       <Band id="sobre-emmanuel" tone="mist">
         <SectionTitle>{copy.aboutTitle}</SectionTitle>
-        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink/75">{copy.aboutLead}</p>
+        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-secondary">{copy.aboutLead}</p>
         <div className="mt-10 grid items-center gap-8 lg:grid-cols-[minmax(14rem,20rem)_minmax(0,1fr)] lg:gap-16">
           <div className="mx-auto w-full max-w-xs lg:mx-0 lg:max-w-none">
             <EmmanuelPhoto sizes="(min-width: 1024px) 320px, 280px" />
           </div>
           <div className="min-w-0">
-            <p className="max-w-[46ch] text-lg leading-relaxed text-ink/80">{copy.bio}</p>
+            <p className="max-w-[46ch] text-lg leading-relaxed text-secondary">{copy.bio}</p>
             <blockquote className="mt-6 max-w-[42ch] text-lg leading-relaxed text-ink">“{copy.quote}”</blockquote>
           </div>
         </div>
@@ -239,7 +239,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
               ) : (
                 <p className="py-2.5 font-medium leading-6">{project.name}</p>
               )}
-              <p className="-mt-1 font-normal leading-relaxed text-ink/75">{project.line}</p>
+              <p className="-mt-1 font-normal leading-relaxed text-secondary">{project.line}</p>
             </li>
           ))}
         </ul>
@@ -247,7 +247,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
 
       <Band id="paquetes" tone="paper">
         <SectionTitle>{copy.packagesTitle}</SectionTitle>
-        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink/75">{copy.packagesNote}</p>
+        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-secondary">{copy.packagesNote}</p>
         <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
           {copy.packages.map((pack) => {
             const featured = "recommended" in pack && pack.recommended;
@@ -255,8 +255,8 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
               <article key={pack.id} className={`pkg-card flex h-full flex-col${featured ? " is-featured" : ""}`}>
                 {featured ? <p className="pkg-badge">{copy.recommended}</p> : null}
                 <h3 className="text-xl font-medium tracking-tight-brand">{pack.name}</h3>
-                <p className="mt-3 text-base leading-relaxed text-ink/80">
-                  <span className="font-medium text-ink">{copy.forWhomLabel}: </span>
+                <p className="mt-3 text-base leading-relaxed text-secondary">
+                  <span className="font-medium">{copy.forWhomLabel}: </span>
                   {pack.forWhom}
                 </p>
                 <div className="mt-auto pt-8">
@@ -279,13 +279,13 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
         <div className="lg:grid lg:grid-cols-[minmax(14rem,22rem)_minmax(0,1fr)] lg:items-start lg:gap-x-16 xl:gap-x-24">
           <div>
             <SectionTitle>{copy.sessionTitle}</SectionTitle>
-            <p className="mt-5 max-w-[32ch] text-lg leading-relaxed text-ink/75">{copy.sessionIntro}</p>
+            <p className="mt-5 max-w-[32ch] text-lg leading-relaxed text-secondary">{copy.sessionIntro}</p>
           </div>
           <div className="mt-10 lg:mt-0">
             <div className="grid gap-12 sm:grid-cols-2 sm:gap-10">
               <div>
                 <h3 className="text-lg font-medium">{copy.includesHeading}</h3>
-                <ul className="mt-4 max-w-[42ch] space-y-3 text-base leading-relaxed text-ink/80">
+                <ul className="mt-4 max-w-[42ch] space-y-3 text-base leading-relaxed text-secondary">
                   {copy.includes.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -293,7 +293,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
               </div>
               <div>
                 <h3 className="text-lg font-medium">{copy.excludesHeading}</h3>
-                <ul className="mt-4 max-w-[42ch] space-y-3 text-base leading-relaxed text-ink/80">
+                <ul className="mt-4 max-w-[42ch] space-y-3 text-base leading-relaxed text-secondary">
                   {copy.excludes.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -319,10 +319,10 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
 
       <Band id="grok" tone="mist">
         <SectionTitle>{copy.grokTitle}</SectionTitle>
-        <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-ink/80">{copy.grokBody}</p>
+        <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-secondary">{copy.grokBody}</p>
         <ul className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-10">
           {copy.grokPoints.map((point) => (
-            <li key={point} className="max-w-[28ch] text-lg leading-relaxed text-ink/80">
+            <li key={point} className="max-w-[28ch] text-lg leading-relaxed text-secondary">
               {point}
             </li>
           ))}
@@ -390,13 +390,13 @@ export function StartSection({
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-4 text-lg font-medium">{step.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-ink/75">{step.body}</p>
+                <p className="mt-2 text-base leading-relaxed text-secondary">{step.body}</p>
               </li>
             ))}
           </ol>
           <div className="mt-12 max-w-[46ch]">
             <p className="text-lg leading-relaxed">{copy.startPrompt}</p>
-            <p className="mt-2 text-base leading-relaxed text-ink/75">{copy.startCall}</p>
+            <p className="mt-2 text-base leading-relaxed text-secondary">{copy.startCall}</p>
           </div>
           <div className="mt-8">
             <Wa
@@ -421,7 +421,7 @@ export function FaqList({ items }: { items: LandingCopy["faq"] }) {
       {items.map((item) => (
         <div key={item.question} className="max-w-[42ch]">
           <h3 className="text-lg font-medium leading-snug">{item.question}</h3>
-          <p className="mt-3 text-base leading-relaxed text-ink/75">{item.answer}</p>
+          <p className="mt-3 text-base leading-relaxed text-secondary">{item.answer}</p>
         </div>
       ))}
     </div>

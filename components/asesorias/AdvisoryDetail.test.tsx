@@ -5,6 +5,7 @@ import { routeAdvisories } from "@/lib/advisoryRouting";
 import { whatsappUrl } from "@/lib/asesorias";
 import {
   CASE_ENTRIES,
+  HERO_VIDEO_POSTER,
   HERO_VIDEO_URL,
   INSTAGRAM_WHATSAPP,
   SHOW_CASES,
@@ -209,6 +210,9 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
   expect(document.getElementById("hero")).toContainElement(reel);
   expect(reel).toHaveAttribute("href", INSTAGRAM_POST);
   expect(reel.parentElement?.className).toContain("aspect-[9/16]");
+  const poster = document.querySelector("#hero img[alt='']");
+  expect(decodeURIComponent(poster?.getAttribute("src") ?? "")).toContain(HERO_VIDEO_POSTER.src);
+  expect(poster).toHaveAttribute("alt", "");
   expect(screen.queryByRole("img", { name: /Miniatura del reel/ })).not.toBeInTheDocument();
   expect(screen.getByText("Lo dejamos listo para que trabaje por vos.")).toBeInTheDocument();
   expect(screen.getByText("Responde mensajes por vos a cualquier hora.")).toBeInTheDocument();

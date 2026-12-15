@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { HERO_VIDEO_URL } from "@/lib/asesoriaLanding";
+import { HERO_VIDEO_POSTER, HERO_VIDEO_URL } from "@/lib/asesoriaLanding";
 import HeroVideo from "./HeroVideo";
 
 const REEL = "https://www.instagram.com/reel/Df3oZighBw8/";
@@ -24,4 +24,7 @@ test("the hero reel reserves a 9:16 box and waits for a click before the iframe"
   const poster = screen.getByRole("link", { name: "Ver el reel en Instagram" });
   expect(poster).toHaveAttribute("href", REEL);
   expect(poster.parentElement?.className).toContain("aspect-[9/16]");
+  expect(decodeURIComponent(poster.querySelector("img")?.getAttribute("src") ?? "")).toContain(
+    HERO_VIDEO_POSTER.src
+  );
 });

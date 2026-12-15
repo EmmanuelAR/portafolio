@@ -50,7 +50,7 @@ function NicheInner({ id }: { id: NicheId }) {
             </Link>
             <div className="mt-16 max-w-[42ch] sm:mt-24">
               <p className="mono-label">{copy.kicker}</p>
-              <h1 className="mt-4 text-3xl font-medium leading-tight tracking-brand text-balance sm:text-5xl">
+              <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-brand text-balance sm:text-5xl">
                 {copy.h1}
               </h1>
               <a
@@ -71,12 +71,12 @@ function NicheInner({ id }: { id: NicheId }) {
             </div>
             <article className="mt-14 max-w-[36ch]">
               <p className="mono-label">{landing.illustrative}</p>
-              <p className="mt-4 text-base leading-relaxed text-ink/80">
-                <span className="font-medium text-ink">{lang === "en" ? "Problem" : "Problema"}. </span>
+              <p className="mt-4 text-base leading-relaxed text-secondary">
+                <span className="font-medium">{lang === "en" ? "Problem" : "Problema"}. </span>
                 {copy.problem}
               </p>
-              <p className="mt-3 text-base leading-relaxed text-ink/80">
-                <span className="font-medium text-ink">{lang === "en" ? "Solution" : "Solución"}. </span>
+              <p className="mt-3 text-base leading-relaxed text-secondary">
+                <span className="font-medium">{lang === "en" ? "Solution" : "Solución"}. </span>
                 {copy.solution}
               </p>
             </article>
@@ -91,7 +91,7 @@ function NicheInner({ id }: { id: NicheId }) {
         <section id="faq" className="band-paper">
           <div className="shell py-20 sm:py-32 lg:py-40">
             <div className="lg:grid lg:grid-cols-[minmax(14rem,22rem)_minmax(0,1fr)] lg:items-start lg:gap-x-16 xl:gap-x-24">
-              <h2 className="max-w-[16ch] text-3xl font-medium tracking-tight-brand sm:text-5xl">{landing.faqTitle}</h2>
+              <h2 className="max-w-[16ch] text-3xl font-semibold tracking-tight-brand sm:text-5xl">{landing.faqTitle}</h2>
               <div className="mt-10 lg:mt-0">
                 <FaqList items={landing.faq} />
               </div>
