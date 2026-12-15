@@ -36,6 +36,21 @@ function NicheInner({ id }: { id: NicheId }) {
         <div className="mt-16 max-w-[42ch] sm:mt-24">
           <p className="mono-label">{copy.kicker}</p>
           <h1 className="mt-4 text-3xl font-medium leading-tight tracking-brand text-balance sm:text-5xl">{copy.h1}</h1>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary mt-8"
+            onClick={() =>
+              trackAdvisory(
+                "cta_click",
+                { button_id: `hero_${id}`, package: "", location: `hero_${id}`, type: "whatsapp" },
+                { contact: true }
+              )
+            }
+          >
+            {landing.primaryCta}
+          </a>
         </div>
         <article className="mt-14 max-w-[36ch]">
           <p className="mono-label">{landing.illustrative}</p>

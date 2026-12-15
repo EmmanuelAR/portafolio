@@ -58,20 +58,29 @@ export function serviceJsonLd(
   );
 }
 
-export function faqPageJsonLd(slug: string, lang: Lang) {
-  if (slug !== LANDING_SLUG) return null;
+function faqPage(lang: Lang) {
   return {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
+    "@type": "FAQPage" as const,
     mainEntity: landingCopy(lang).faq.map((item) => ({
-      "@type": "Question",
+      "@type": "Question" as const,
       name: item.question,
       acceptedAnswer: {
-        "@type": "Answer",
+        "@type": "Answer" as const,
         text: item.answer,
       },
     })),
   };
+}
+
+export function faqPageJsonLd(slug: string, lang: Lang) {
+  if (slug !== LANDING_SLUG) return null;
+  return faqPage(lang);
+}
+
+/** Same questions the niche page renders from `landingCopy`. */
+export function nicheFaqJsonLd(lang: Lang) {
+  return faqPage(lang);
 }
 
 export function nicheJsonLd(id: NicheId, lang: Lang) {

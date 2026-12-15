@@ -62,7 +62,9 @@ test("the rendered advisory pages do not use tú or usted", async () => {
   for (const Page of [Clinicas, Tiendas, Servicios]) {
     const view = render(await Page({ searchParams: Promise.resolve({}) }));
     expect(tuteoHit(document.body.textContent ?? "")).toBeNull();
-    const schema = document.querySelector('script[type="application/ld+json"]')?.innerHTML ?? "";
+    const schema = [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .map((node) => node.innerHTML)
+      .join("\n");
     expect(tuteoHit(schema)).toBeNull();
     view.unmount();
   }

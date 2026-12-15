@@ -32,13 +32,21 @@ test("service url follows the public path for one service and for several", () =
 test("faq page json-ld copies the visible questions and has no price", () => {
   for (const lang of ["es", "en"] as const) {
     const data = faqPageJsonLd(SLUG, lang);
+    const visible = landingCopy(lang).faq;
     expect(data?.mainEntity).toEqual(
-      landingCopy(lang).faq.map((item) => ({
+      visible.map((item) => ({
         "@type": "Question",
         name: item.question,
         acceptedAnswer: { "@type": "Answer", text: item.answer },
       }))
     );
+    const duration = lang === "es" ? "¿Cuánto tarda una implementación?" : "How long does an implementation take?";
+    const bring = visible.find((item) =>
+      lang === "es" ? item.question === "¿Qué tengo que traer?" : item.question === "What should I bring?"
+    );
+    expect(data?.mainEntity.some((item) => item.name === duration)).toBe(true);
+    expect(bring?.answer).not.toMatch(/formulario|filled in/i);
+    expect(bring?.answer).toMatch(lang === "es" ? /Nada de contraseñas/ : /No passwords/);
     expect(publicPriceHit(JSON.stringify(data))).toBeNull();
   }
   expect(faqPageJsonLd("otra", "es")).toBeNull();

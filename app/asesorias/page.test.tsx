@@ -28,6 +28,11 @@ test("a single service renders the commercial landing on /asesorias", async () =
   expect(screen.queryByRole("heading", { name: /Tu negocio necesita un empleado más/ })).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Escribime por WhatsApp" })).not.toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 3, name: "¿Cuánto cuesta?" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 3, name: "¿Cuánto tarda una implementación?" })).toBeInTheDocument();
+  expect(screen.getByText("Recomendaciones y próximos pasos.")).toBeInTheDocument();
+  expect(
+    screen.getByText("El consumo de API y las licencias de herramientas van aparte.")
+  ).toBeInTheDocument();
   expect(screen.getByText("Escribinos por WhatsApp y te pasamos el detalle según tu negocio.")).toBeInTheDocument();
   expect(
     screen.getByText("Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa.")
@@ -37,6 +42,17 @@ test("a single service renders the commercial landing on /asesorias", async () =
   const scripts = document.querySelectorAll('script[type="application/ld+json"]');
   const blocks = [...scripts].map((node) => JSON.parse(node.innerHTML));
   expect(blocks.map((block) => block["@type"])).toEqual(["ProfessionalService", "FAQPage"]);
+  const visibleFaq = [...document.querySelectorAll("#faq h3")].map((node) => ({
+    question: node.textContent,
+    answer: node.nextElementSibling?.textContent,
+  }));
+  expect(blocks[1].mainEntity).toEqual(
+    visibleFaq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    }))
+  );
   expect(JSON.stringify(blocks)).not.toMatch(/offers|price|priceRange|aggregateRating|review/i);
   expect(publicPriceHit(document.body.textContent ?? "")).toBeNull();
   expect(publicPriceHit(JSON.stringify(blocks))).toBeNull();

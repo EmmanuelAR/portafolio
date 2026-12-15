@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import NicheView from "@/components/asesorias/landing/NicheView";
-import { nicheJsonLd } from "@/lib/advisorySchema";
+import { nicheFaqJsonLd, nicheJsonLd } from "@/lib/advisorySchema";
 import { nicheCopy, type NicheId } from "@/lib/asesoriaLanding";
 import { NAME } from "@/lib/content";
 import { langFromSearchParams, localizedPageMeta, type PageSearchParams } from "@/lib/meta";
@@ -37,10 +37,12 @@ export async function nicheMetadata(id: NicheId, searchParams: PageSearchParams)
 
 export async function NichePage({ id, searchParams }: { id: NicheId; searchParams: PageSearchParams }) {
   const lang = langFromSearchParams(await searchParams);
-  const data = nicheJsonLd(id, lang);
+  const service = nicheJsonLd(id, lang);
+  const faq = nicheFaqJsonLd(lang);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
       <NicheView id={id} lang={lang} />
     </>
   );
