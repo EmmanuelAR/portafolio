@@ -73,7 +73,7 @@ export const asesoriasUi: Record<Lang, AsesoriasUiCopy> = {
     painClosing:
       "Mientras hacés todo a mano, otros negocios con menos talento que el tuyo ya están creciendo con IA.",
     solutionText:
-      "En la asesoría «El empleado que no se cansa» (unos 90 minutos) hacemos juntos un diagnóstico de tu negocio, elegimos la tarea que más te pesa y la dejamos funcionando en vivo con Grok Bot. Te vas con los prompts listos, un plan para tus próximas 3 tareas y 7 días para escribirme tus dudas. Redes, plata e inventario son ejemplos de lo que podemos atacar; cada sesión arranca por lo que más te frena.",
+      "En la asesoría «El empleado que no se cansa» hay un diagnóstico previo: revisamos los pain points del negocio y qué se puede optimizar con Grok Bot, para no llegar desde cero. La sesión es personalizada, con las horas que se necesiten: te explico la herramienta, te doy un norte y creamos la base de cada bot para que el equipo siga solo. El soporte queda de por vida. Redes, plata e inventario son ejemplos de lo que podemos atacar; cada sesión arranca por lo que más te frena.",
     ctaButton: "Quiero mi empleado que no se cansa",
   },
   en: {
@@ -95,7 +95,7 @@ export const asesoriasUi: Record<Lang, AsesoriasUiCopy> = {
     painClosing:
       "While you do everything by hand, other businesses with less talent than yours are already growing with AI.",
     solutionText:
-      "In the advisory «The employee who never gets tired» (about 90 minutes) we do a diagnosis of your business together, choose the task that weighs on you most, and get it running live with Grok Bot. You leave with ready prompts, a plan for your next 3 tasks, and 7 days to message me your questions. Social media, finances, and inventory are examples of what we can tackle; each session starts with what's slowing you down most.",
+      "The advisory «The employee who never gets tired» starts with a diagnosis: we review the business pain points and what can be optimized with Grok Bot, so we don't start from zero. The session is tailored and takes as many hours as it needs: I explain the tool, give you a direction, and we build the base of each bot so the team can continue on its own. Support stays for life. Social media, finances, and inventory are examples of what we can tackle; each session starts with what's slowing you down most.",
     ctaButton: "I want my employee who never gets tired",
   },
 };
@@ -107,32 +107,31 @@ const empleadoQueNoSeCansa: Advisory = {
     metaTitle: "Automatizá tu negocio con IA: asesoría en Costa Rica · Emmanuel Agüero",
     tagline: "Asesoría de automatización para emprendedores",
     metaDescription:
-      "¿Seguís respondiendo mensajes, cotizaciones y recordatorios a mano? En 90 minutos dejamos tu primera tarea automatizada con Grok Bot.",
+      "¿Seguís respondiendo mensajes, cotizaciones y recordatorios a mano? Diagnóstico previo, sesión con las horas que se necesiten y soporte de por vida con Grok Bot.",
     hookShort:
       "¿Seguís respondiendo los mismos mensajes, cotizaciones y recordatorios a mano?",
     hookLabel: "El problema",
     hookTitle:
       "¿Seguís respondiendo los mismos mensajes, cotizaciones y recordatorios a mano?",
     hookBody:
-      "Cada hora que se te va en tareas repetitivas es una hora que no le dedicás a vender ni a crecer. En 90 minutos dejamos funcionando tu primera tarea automatizada para que la haga Grok Bot, no vos.",
+      "Cada hora que se te va en tareas repetitivas es una hora que no le dedicás a vender ni a crecer. Con diagnóstico previo y las horas que se necesiten, creamos la base de cada bot para que lo haga Grok Bot, no vos.",
     serviceLabel: "Servicio",
     aboutHeading: "De qué trata",
     about: [
-      "Diagnóstico de tu negocio",
-      "Configuración y automatización en vivo de una tarea real",
-      "Mapa de otras tareas que podés delegar",
-      "Tiempo para tus preguntas",
+      "Diagnóstico previo: antes de la sesión revisamos los pain points del negocio y qué se puede optimizar con Grok Bot, para no llegar desde cero.",
+      "Sesión personalizada, con las horas que se necesiten: te explico la herramienta, te doy un norte y creamos la base de cada bot para que el equipo siga solo.",
+      "Soporte de Emmanuel de por vida.",
     ],
     deliverablesHeading: "Qué te vas a llevar",
     deliverables: [
-      "Estrategia clara y tu tarea principal funcionando en Grok Bot, lista para ir refinándola (el refinamiento es parte normal del proceso)",
-      "Prompts prehechos para tu negocio, listos para copiar y adaptar",
-      "Lista de 3 tareas siguientes por automatizar, con orden y pasos",
-      "Disponibilidad de 7 días para resolver tus dudas",
+      "El diagnóstico de los pain points y de lo que se puede optimizar con Grok Bot",
+      "Un norte claro de la herramienta",
+      "La base de cada bot, para que el equipo siga solo",
+      "Soporte de Emmanuel de por vida",
     ],
     logisticsHeading: "Detalle",
     durationLabel: "Duración",
-    duration: "90 minutos (aprox.)",
+    duration: "Las horas que se necesiten",
     scheduleLabel: "Horario",
     schedule: "A coordinar",
     paymentLabel: "Pago",
@@ -148,33 +147,32 @@ const empleadoQueNoSeCansa: Advisory = {
   },
   en: {
     title: "The employee who never gets tired",
-    metaTitle: "Automate your business with AI: 90-min session · Emmanuel Agüero",
+    metaTitle: "Automate your business with AI: advisory in Costa Rica · Emmanuel Agüero",
     tagline: "Automation advisory for founders",
     metaDescription:
-      "Still answering messages, quotes, and reminders by hand? In 90 minutes we set up your first automated task with Grok Bot.",
+      "Still answering messages, quotes, and reminders by hand? A prior diagnosis, a session that takes as long as it needs, and lifetime support with Grok Bot.",
     hookShort: "Still answering the same messages, quotes, and reminders by hand?",
     hookLabel: "The problem",
     hookTitle: "Still answering the same messages, quotes, and reminders by hand?",
     hookBody:
-      "Every hour spent on repetitive tasks is an hour you're not selling or growing. In 90 minutes we set up your first automated task so Grok Bot does it, not you.",
+      "Every hour spent on repetitive tasks is an hour you're not selling or growing. With a prior diagnosis and as many hours as it takes, we build the base of each bot so Grok Bot does it, not you.",
     serviceLabel: "Service",
     aboutHeading: "What it's about",
     about: [
-      "A diagnosis of your business",
-      "Live setup and automation of one real task",
-      "A map of other tasks you can hand off",
-      "Time for your questions",
+      "Prior diagnosis: before the session we review the business pain points and what can be optimized with Grok Bot, so we don't start from zero.",
+      "A tailored session, for as many hours as it takes: I explain the tool, give you a direction, and we build the base of each bot so the team can continue on its own.",
+      "Lifetime support from Emmanuel.",
     ],
     deliverablesHeading: "What you leave with",
     deliverables: [
-      "A clear strategy and your main task running in Grok Bot, ready to refine (refinement is a normal part of the process)",
-      "Ready-made prompts for your business, ready to copy and adapt",
-      "A list of the next 3 tasks to automate, with order and steps",
-      "7 days of availability to answer your questions",
+      "A diagnosis of the pain points and what can be optimized with Grok Bot",
+      "A clear direction for the tool",
+      "The base of each bot, so the team can continue on its own",
+      "Lifetime support from Emmanuel",
     ],
     logisticsHeading: "Details",
     durationLabel: "Duration",
-    duration: "About 90 minutes",
+    duration: "As many hours as it takes",
     scheduleLabel: "Schedule",
     schedule: "To be coordinated",
     paymentLabel: "Payment",
@@ -209,7 +207,7 @@ export interface LandingCopy {
 export const landingCopy: Record<Lang, LandingCopy> = {
   es: {
     promise:
-      "En unos 90 minutos salís con tu primera tarea funcionando en Grok Bot, y 7 días para dudas mientras la afinamos.",
+      "Diagnóstico previo, una sesión con las horas que se necesiten y soporte de Emmanuel de por vida.",
     examplesHeading: "Ejemplos de tareas",
     examples: [
       "Contestar precios y horarios por WhatsApp",
@@ -237,7 +235,7 @@ export const landingCopy: Record<Lang, LandingCopy> = {
   },
   en: {
     promise:
-      "In about 90 minutes you leave with your first task running in Grok Bot, and 7 days for questions while we tune it.",
+      "A diagnosis beforehand, a session that takes as long as it needs, and lifetime support from Emmanuel.",
     examplesHeading: "Example tasks",
     examples: [
       "Answer prices and hours on WhatsApp",

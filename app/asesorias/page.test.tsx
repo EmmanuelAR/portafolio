@@ -94,7 +94,7 @@ test("/asesorias metadata is the landing title, description, canonical, and og i
     "Automatizá tu negocio con IA: asesoría en Costa Rica · Emmanuel Agüero"
   );
   expect(advisory.en.metaTitle).toBe(
-    "Automate your business with AI: 90-min session · Emmanuel Agüero"
+    "Automate your business with AI: advisory in Costa Rica · Emmanuel Agüero"
   );
   expect(es.title).toEqual({ absolute: advisory.es.metaTitle });
   expect(es.description).toBe(advisory.es.metaDescription);

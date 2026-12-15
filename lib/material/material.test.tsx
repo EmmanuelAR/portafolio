@@ -380,4 +380,15 @@ test("the deck copy stays on the ten slides and avoids forbidden brand language"
   expect(source).not.toMatch(/SpaceX(?!SI)/i);
   expect(source).not.toMatch(/oficial/i);
   expect(source).not.toMatch(/\$\s?\d/);
+
+  const advisory = slides.find((slide) => slide.kind === "advisory");
+  expect(advisory).toMatchObject({
+    items: [
+      "Diagnóstico previo: sus pain points y qué optimizar con Grok Bot, para no llegar desde cero",
+      "Sesión personalizada, con las horas que se necesiten",
+      "Explicamos la herramienta, damos un norte y creamos la base de cada bot para que el equipo siga solo",
+      "Soporte de Emmanuel de por vida",
+    ],
+  });
+  expect(JSON.stringify(slides)).not.toMatch(/90 minutos|7 días/);
 });

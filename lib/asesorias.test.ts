@@ -16,21 +16,27 @@ test("landing WhatsApp link reuses the site number and the funnel message", () =
   );
 });
 
-test("landing promise uses the same 90 minutes and 7 days as Detalle", () => {
+test("landing promise matches the open session and lifetime support", () => {
   const es = getAdvisory("el-empleado-que-no-se-cansa")!.es;
   const en = getAdvisory("el-empleado-que-no-se-cansa")!.en;
-  expect(es.duration).toContain("90");
-  expect(es.deliverables.some((item) => item.includes("7 días"))).toBe(true);
-  expect(es.about).toContain("Tiempo para tus preguntas");
-  expect(es.about).not.toContain("Preguntas");
+  expect(es.duration).toBe("Las horas que se necesiten");
+  expect(es.deliverables).toContain("Soporte de Emmanuel de por vida");
+  expect(es.about).toEqual([
+    "Diagnóstico previo: antes de la sesión revisamos los pain points del negocio y qué se puede optimizar con Grok Bot, para no llegar desde cero.",
+    "Sesión personalizada, con las horas que se necesiten: te explico la herramienta, te doy un norte y creamos la base de cada bot para que el equipo siga solo.",
+    "Soporte de Emmanuel de por vida.",
+  ]);
   expect(landingCopy.es.promise).toBe(
-    "En unos 90 minutos salís con tu primera tarea funcionando en Grok Bot, y 7 días para dudas mientras la afinamos."
+    "Diagnóstico previo, una sesión con las horas que se necesiten y soporte de Emmanuel de por vida."
   );
-  expect(en.duration).toContain("90");
-  expect(en.deliverables.some((item) => item.includes("7 days"))).toBe(true);
-  expect(en.about).toContain("Time for your questions");
-  expect(landingCopy.en.promise).toContain("90");
-  expect(landingCopy.en.promise).toContain("7 days");
+  expect(en.duration).toBe("As many hours as it takes");
+  expect(en.deliverables).toContain("Lifetime support from Emmanuel");
+  expect(en.about[1]).toContain("as many hours as it takes");
+  expect(landingCopy.en.promise).toBe(
+    "A diagnosis beforehand, a session that takes as long as it needs, and lifetime support from Emmanuel."
+  );
+  const blob = JSON.stringify({ es, en, landing: landingCopy, ui: asesoriasUi });
+  expect(blob).not.toMatch(/90 minutos|90 minutes|90-min|7 días|7 days/);
 });
 
 test("catalog prefill stays the longer advisory message", () => {

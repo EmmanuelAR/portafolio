@@ -78,7 +78,7 @@ test("spanish landing shows the promise, video, and only the WhatsApp CTA", () =
 
   const title = screen.getByRole("heading", { level: 1, name: "El empleado que no se cansa" });
   const promise = screen.getByText(
-    "En unos 90 minutos salís con tu primera tarea funcionando en Grok Bot, y 7 días para dudas mientras la afinamos."
+    "Diagnóstico previo, una sesión con las horas que se necesiten y soporte de Emmanuel de por vida."
   );
   expect(document.querySelector("video")).toBeNull();
   const quote = document.querySelector("blockquote.instagram-media");
@@ -142,8 +142,14 @@ test("spanish landing shows the promise, video, and only the WhatsApp CTA", () =
   follows(ctas[1], disclaimer);
 
   expect(screen.queryByText("Asesoría de automatización para emprendedores")).not.toBeInTheDocument();
-  expect(screen.getByText("Tiempo para tus preguntas")).toBeInTheDocument();
-  expect(screen.queryByText("Preguntas")).not.toBeInTheDocument();
+  expect(
+    screen.getByText(
+      "Diagnóstico previo: antes de la sesión revisamos los pain points del negocio y qué se puede optimizar con Grok Bot, para no llegar desde cero."
+    )
+  ).toBeInTheDocument();
+  expect(screen.getByText("Soporte de Emmanuel de por vida.")).toBeInTheDocument();
+  expect(screen.getByText("Las horas que se necesiten")).toBeInTheDocument();
+  expect(screen.queryByText(/90 minutos|7 días/)).not.toBeInTheDocument();
   expect(screen.getByText("Contestar precios y horarios por WhatsApp")).toBeInTheDocument();
   expect(screen.getByText("Recordatorios de citas")).toBeInTheDocument();
   expect(screen.getByText("Publicar en redes")).toBeInTheDocument();
@@ -205,7 +211,7 @@ test("english keeps the same WhatsApp link and the translated landing", () => {
   );
   expect(
     screen.getByText(
-      "In about 90 minutes you leave with your first task running in Grok Bot, and 7 days for questions while we tune it."
+      "A diagnosis beforehand, a session that takes as long as it needs, and lifetime support from Emmanuel."
     )
   ).toBeInTheDocument();
   const ctas = screen.getAllByRole("link", { name: "Message me on WhatsApp" });
@@ -217,8 +223,9 @@ test("english keeps the same WhatsApp link and the translated landing", () => {
   expect(screen.queryByText(/advisories/i)).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Escribime por WhatsApp" })).not.toBeInTheDocument();
   expect(screen.queryByText("Asesoría de automatización para emprendedores")).not.toBeInTheDocument();
-  expect(screen.getByText("Time for your questions")).toBeInTheDocument();
-  expect(screen.queryByText("Q&A")).not.toBeInTheDocument();
+  expect(screen.getByText("Lifetime support from Emmanuel.")).toBeInTheDocument();
+  expect(screen.getByText("As many hours as it takes")).toBeInTheDocument();
+  expect(screen.queryByText(/90 minutes|7 days/)).not.toBeInTheDocument();
   expect(screen.getByText("Example tasks")).toBeInTheDocument();
   expect(screen.getByText("Answer prices and hours on WhatsApp")).toBeInTheDocument();
   expect(screen.getByText("Appointment reminders")).toBeInTheDocument();

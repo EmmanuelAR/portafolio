@@ -12,13 +12,13 @@ const serviceCopy = {
     name: "El empleado que no se cansa",
     serviceType: "Asesoría de automatización con inteligencia artificial",
     description:
-      "Sesión de asesoría de aproximadamente 90 minutos para emprendedores: diagnóstico del negocio, una tarea automatizada en vivo con Grok Bot, prompts listos para copiar, las 3 tareas siguientes por automatizar, y 7 días de disponibilidad para resolver dudas.",
+      "Asesoría para emprendedores: diagnóstico previo de los pain points y de lo que se puede optimizar con Grok Bot, sesión personalizada con las horas que se necesiten para explicar la herramienta, dar un norte y crear la base de cada bot, y soporte de Emmanuel de por vida.",
   },
   en: {
     name: "The employee who never gets tired",
     serviceType: "AI automation advisory",
     description:
-      "About a 90-minute advisory session for entrepreneurs: business diagnosis, one task automated live with Grok Bot, ready-to-copy prompts, the next 3 tasks to automate, and 7 days of availability for questions.",
+      "Advisory for entrepreneurs: a prior diagnosis of the pain points and what can be optimized with Grok Bot, a tailored session for as many hours as it takes to explain the tool, set a direction, and build the base of each bot, and lifetime support from Emmanuel.",
   },
 } as const;
 
