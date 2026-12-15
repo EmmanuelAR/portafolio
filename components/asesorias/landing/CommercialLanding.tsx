@@ -284,6 +284,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
             </ul>
           </div>
         </div>
+        <p className="mt-8 max-w-[52ch] text-sm leading-relaxed text-ink/60">{copy.sessionNote}</p>
         <div className="mt-12">
           <Wa
             href={href("session")}

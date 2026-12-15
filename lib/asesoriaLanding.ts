@@ -200,15 +200,17 @@ const copy = {
       "Sesión de 90 minutos para priorizar.",
       "Primera automatización guiada, si el alcance lo permite.",
       `7 días de acompañamiento por WhatsApp, ${SUPPORT_HOURS.es}.`,
+      "Recomendaciones y próximos pasos.",
     ],
-    excludes: [
-      "Licencias ni suscripciones externas.",
-      "La implementación completa: eso es el Business Setup.",
-    ],
+    excludes: ["La implementación completa: eso es el Business Setup."],
+    sessionNote: "El consumo de API y las licencias de herramientas van aparte.",
     startTitle: "Cómo empezar",
     start: [
       { title: "Escribinos", body: "Por WhatsApp, contanos de tu negocio." },
-      { title: "Pago y diagnóstico", body: "Te pasamos los detalles y el diagnóstico por WhatsApp." },
+      {
+        title: "Pago y diagnóstico",
+        body: "El pago es por SINPE Móvil o transferencia bancaria. Te pasamos los detalles y el diagnóstico por WhatsApp.",
+      },
       { title: "Sesión de 90 minutos", body: "Priorizamos y trabajamos la primera automatización." },
       { title: "7 días de acompañamiento", body: `Por WhatsApp, ${SUPPORT_HOURS.es}.` },
     ],
@@ -336,12 +338,17 @@ const copy = {
       "A 90-minute session to prioritize.",
       "A guided first automation, if the scope allows it.",
       `7 days of WhatsApp accompaniment, ${SUPPORT_HOURS.en}.`,
+      "Recommendations and next steps.",
     ],
-    excludes: ["External licenses or subscriptions.", "The full implementation: that is Business Setup."],
+    excludes: ["The full implementation: that is Business Setup."],
+    sessionNote: "API usage and tool licenses are separate.",
     startTitle: "How to start",
     start: [
       { title: "Write to us", body: "On WhatsApp, tell us about your business." },
-      { title: "Payment and diagnosis", body: "We send you the details and the diagnosis on WhatsApp." },
+      {
+        title: "Payment and diagnosis",
+        body: "Payment is by SINPE Móvil or bank transfer. We send you the details and the diagnosis on WhatsApp.",
+      },
       { title: "90-minute session", body: "We prioritize and work on the first automation." },
       { title: "7 days of accompaniment", body: `On WhatsApp, ${SUPPORT_HOURS.en}.` },
     ],
@@ -381,7 +388,25 @@ const faq = {
     },
     {
       question: "¿Qué tengo que traer?",
-      answer: "El formulario lleno y tus cuentas abiertas. Nada de contraseñas.",
+      answer:
+        "Un ejemplo de tu proceso actual, las herramientas que usás con las cuentas abiertas y el principal problema. Nada de contraseñas.",
+    },
+    {
+      question: "¿Puedo contratar solo una sesión?",
+      answer: "Sí. La Business Automation Session se contrata sola.",
+    },
+    {
+      question: "¿Qué pasa después de los 7 días?",
+      answer: "Podés seguir con el Acompañamiento mensual, o con Business Setup si querés la implementación completa.",
+    },
+    {
+      question: "¿Puedo contratar soporte mensual?",
+      answer: "Sí, con el Acompañamiento mensual. Te pasamos el detalle por WhatsApp.",
+    },
+    {
+      question: "¿Cuánto tarda una implementación?",
+      answer:
+        "La sesión es de 90 minutos y salís con una primera automatización guiada, si el alcance lo permite. Un Business Setup depende del alcance; te damos el tiempo en el diagnóstico.",
     },
     {
       question: "¿Cuánto cuesta?",
@@ -407,7 +432,26 @@ const faq = {
     },
     {
       question: "What should I bring?",
-      answer: "The form filled in and your accounts open. No passwords.",
+      answer:
+        "An example of your current process, the tools you use with the accounts open, and the main problem. No passwords.",
+    },
+    {
+      question: "Can I book just one session?",
+      answer: "Yes. The Business Automation Session is booked on its own.",
+    },
+    {
+      question: "What happens after the 7 days?",
+      answer:
+        "You can continue with the monthly accompaniment, or with Business Setup if you want the full implementation.",
+    },
+    {
+      question: "Can I get monthly support?",
+      answer: "Yes, with the monthly accompaniment. We send you the details on WhatsApp.",
+    },
+    {
+      question: "How long does an implementation take?",
+      answer:
+        "The session is 90 minutes and you leave with a guided first automation, if the scope allows it. A Business Setup depends on the scope; we give you the timing in the diagnosis.",
     },
     {
       question: "How much does it cost?",

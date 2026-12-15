@@ -131,7 +131,7 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   expect(calls.map((node) => node.closest("section")?.id)).toEqual(["como-empezar", "cta-final"]);
   expect(whatsappMessage("es", "exploratory")).toBe(EXPLORATORY);
   expect(document.getElementById("como-empezar")).toHaveTextContent(
-    "Te pasamos los detalles y el diagnóstico por WhatsApp."
+    "El pago es por SINPE Móvil o transferencia bancaria. Te pasamos los detalles y el diagnóstico por WhatsApp."
   );
   expect(document.body.innerHTML).not.toContain("docs.google.com");
   expect(document.body.innerHTML).not.toContain("DIAGNOSTIC_FORM");
@@ -152,7 +152,24 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
   expect(screen.getAllByText(new RegExp(SUPPORT_HOURS.es)).length).toBeGreaterThan(0);
   expect(screen.getByRole("heading", { level: 2, name: "La Business Automation Session" })).toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 2, name: "Cómo empezar" })).toBeInTheDocument();
-  expect(screen.getByText("Te pasamos los detalles y el diagnóstico por WhatsApp.")).toBeInTheDocument();
+  expect(
+    screen.getByText(
+      "El pago es por SINPE Móvil o transferencia bancaria. Te pasamos los detalles y el diagnóstico por WhatsApp."
+    )
+  ).toBeInTheDocument();
+  const session = document.getElementById("sesion");
+  expect(session).toHaveTextContent("Recomendaciones y próximos pasos.");
+  expect(session).toHaveTextContent("El consumo de API y las licencias de herramientas van aparte.");
+  expect(session?.textContent?.match(/licencia/gi)).toHaveLength(1);
+  const faq = document.getElementById("faq");
+  expect(faq).toHaveTextContent(
+    "Un ejemplo de tu proceso actual, las herramientas que usás con las cuentas abiertas y el principal problema. Nada de contraseñas."
+  );
+  expect(faq).not.toHaveTextContent("formulario lleno");
+  expect(faq).toHaveTextContent("Sí. La Business Automation Session se contrata sola.");
+  expect(faq).toHaveTextContent(
+    "La sesión es de 90 minutos y salís con una primera automatización guiada, si el alcance lo permite."
+  );
   expect(screen.queryByText(/próximamente|placeholder|secuencia por grabar/i)).not.toBeInTheDocument();
   expect(document.querySelectorAll("blockquote.instagram-media")).toHaveLength(1);
   expect(document.body.innerHTML).not.toContain("docs.google.com");
@@ -217,6 +234,17 @@ test("english keeps the same structure and the translated messages", () => {
   expect(screen.getAllByRole("link", { name: "Book an exploratory call · 15 min" })[1].closest("section")?.id).toBe(
     "cta-final"
   );
+  expect(
+    screen.getByText(
+      "Payment is by SINPE Móvil or bank transfer. We send you the details and the diagnosis on WhatsApp."
+    )
+  ).toBeInTheDocument();
+  expect(document.getElementById("sesion")).toHaveTextContent("Recommendations and next steps.");
+  expect(document.getElementById("sesion")).toHaveTextContent("API usage and tool licenses are separate.");
+  expect(document.getElementById("faq")).toHaveTextContent(
+    "The session is 90 minutes and you leave with a guided first automation, if the scope allows it."
+  );
+  expect(document.getElementById("faq")).not.toHaveTextContent("form filled");
   expect(screen.queryByRole("link", { name: "Escribime por WhatsApp" })).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Message me on WhatsApp" })).not.toBeInTheDocument();
   const without = (document.body.textContent ?? "").replace(
