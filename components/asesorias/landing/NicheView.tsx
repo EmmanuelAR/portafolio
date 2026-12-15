@@ -5,14 +5,9 @@ import Link from "next/link";
 import { LanguageProvider, useLang, useLinkWithLang } from "@/lib/i18n";
 import { whatsappUrl } from "@/lib/asesorias";
 import { captureUtm, trackAdvisory } from "@/lib/asesoriaAnalytics";
-import {
-  DEMO_MEDIA_SRC,
-  nicheCopy,
-  whatsappMessage,
-  type NicheId,
-} from "@/lib/asesoriaLanding";
+import { landingCopy, nicheCopy, whatsappMessage, type NicheId } from "@/lib/asesoriaLanding";
 import SiteChrome from "../../SiteChrome";
-import MediaSlot from "./MediaSlot";
+import { FaqList, StartSection } from "./CommercialLanding";
 
 const DISCLAIMER = {
   es: "Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa.",
@@ -23,8 +18,8 @@ function NicheInner({ id }: { id: NicheId }) {
   const { lang } = useLang();
   const linkWithLang = useLinkWithLang();
   const copy = nicheCopy(lang, id);
+  const landing = landingCopy(lang);
   const href = whatsappUrl(whatsappMessage(lang, id));
-  const cta = lang === "en" ? "I want to automate my business" : "Quiero automatizar mi negocio";
   const back = lang === "en" ? "All advisory sections" : "Todas las secciones";
 
   useEffect(() => {
@@ -34,37 +29,43 @@ function NicheInner({ id }: { id: NicheId }) {
   return (
     <div className="min-h-dvh bg-paper text-ink">
       <SiteChrome />
-      <main className="shell overflow-x-clip pb-24 pt-28 sm:pb-32 sm:pt-32">
+      <main className="shell overflow-x-clip pb-16 pt-28 sm:pb-24 sm:pt-36">
         <Link href={linkWithLang("/asesorias")} className="mono-label text-ink/55 underline underline-offset-4">
           ← {back}
         </Link>
-        <p className="mono-label mt-6">{copy.kicker}</p>
-        <h1 className="mt-3 max-w-[18ch] text-3xl font-medium leading-tight tracking-brand text-balance sm:text-5xl">
-          {copy.h1}
-        </h1>
-        <p className="mt-4 max-w-[48ch] text-lg leading-snug text-ink/80">{copy.body}</p>
-        <p className="mono-label mt-6">{lang === "en" ? "Illustrative example" : "Ejemplo ilustrativo"}</p>
-        <div className="mt-4 max-w-xl">
-          <MediaSlot
-            src={DEMO_MEDIA_SRC[id]}
-            label={lang === "en" ? "Sequence to be recorded. There are no real captures yet." : "Secuencia por grabar. Todavía no hay capturas reales."}
-            kind="sequence"
-          />
+        <div className="mt-16 max-w-[42ch] sm:mt-24">
+          <p className="mono-label">{copy.kicker}</p>
+          <h1 className="mt-4 text-3xl font-medium leading-tight tracking-brand text-balance sm:text-5xl">{copy.h1}</h1>
         </div>
-        <ul className="mt-6 max-w-[46ch] space-y-3 text-lg leading-snug text-ink/80">
-          {copy.points.map((point) => (
-            <li key={point} className="flex gap-3">
-              <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink/40" />
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-6 w-full max-w-sm">
+        <article className="mt-14 max-w-[36ch]">
+          <p className="mono-label">{landing.illustrative}</p>
+          <p className="mt-4 text-base leading-relaxed text-ink/80">
+            <span className="font-medium text-ink">{lang === "en" ? "Problem" : "Problema"}. </span>
+            {copy.problem}
+          </p>
+          <p className="mt-3 text-base leading-relaxed text-ink/80">
+            <span className="font-medium text-ink">{lang === "en" ? "Solution" : "Solución"}. </span>
+            {copy.solution}
+          </p>
+        </article>
+        <StartSection
+          copy={landing}
+          primaryHref={href}
+          exploratoryHref={whatsappUrl(whatsappMessage(lang, "exploratory"))}
+          location={id}
+        />
+        <section id="faq" className="py-16 sm:py-24">
+          <h2 className="max-w-[18ch] text-3xl font-medium tracking-tight-brand sm:text-5xl">{landing.faqTitle}</h2>
+          <div className="mt-10">
+            <FaqList items={landing.faq} />
+          </div>
+        </section>
+        <div className="pb-8">
           <a
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary w-full"
+            className="btn btn-primary"
             onClick={() =>
               trackAdvisory(
                 "cta_click",
@@ -73,15 +74,11 @@ function NicheInner({ id }: { id: NicheId }) {
               )
             }
           >
-            {cta}
+            {landing.primaryCta}
           </a>
         </div>
-        <p className="mt-10 max-w-[52ch] text-sm leading-relaxed text-ink/45">{DISCLAIMER[lang]}</p>
-        <Link
-          href="/material"
-          rel="nofollow"
-          className="mt-6 inline-block text-sm text-ink/45 underline underline-offset-4"
-        >
+        <p className="mt-16 max-w-[65ch] text-sm leading-relaxed text-ink/45">{DISCLAIMER[lang]}</p>
+        <Link href="/material" rel="nofollow" className="mt-6 inline-block text-sm text-ink/45 underline underline-offset-4">
           Material
         </Link>
       </main>

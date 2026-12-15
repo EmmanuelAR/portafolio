@@ -1,4 +1,4 @@
-import { CASE_ENTRIES, SHOW_CASES, landingCopy } from "@/lib/asesoriaLanding";
+import { CASE_ENTRIES, SHOW_CASES } from "@/lib/asesoriaLanding";
 import type { Lang } from "@/lib/i18n";
 
 /**
@@ -13,11 +13,10 @@ export default function CasesSection({
   enabled?: boolean;
 }) {
   if (!enabled) return null;
-  const copy = landingCopy(lang);
   return (
     <section id="casos" aria-labelledby="casos-title">
       <h2 id="casos-title" className="text-2xl font-medium tracking-tight-brand text-balance">
-        {copy.casesTitle}
+        {lang === "en" ? "Results" : "Resultados"}
       </h2>
       <ul className="mt-6 grid gap-4">
         {CASE_ENTRIES.map((entry) => (

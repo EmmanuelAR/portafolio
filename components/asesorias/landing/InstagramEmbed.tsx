@@ -11,15 +11,17 @@ declare global {
   }
 }
 
-/** Same Instagram embed the demos reel uses. embed.js upgrades the blockquote after it scrolls into view. */
+/** Instagram embed. embed.js loads only after the block scrolls into view. The 9:16 box holds the space. */
 export default function InstagramEmbed({
   permalink,
   label,
   poster,
+  className = "mx-auto w-full max-w-[380px]",
 }: {
   permalink: string;
   label: string;
   poster?: { src: string; alt: string; width: number; height: number };
+  className?: string;
 }) {
   const slotRef = useRef<HTMLDivElement>(null);
 
@@ -58,10 +60,10 @@ export default function InstagramEmbed({
   }, [permalink]);
 
   return (
-    <div ref={slotRef} className="@container mx-auto w-full max-w-[540px]">
-      <div className={poster ? "flex min-h-[calc(100cqw*16/9)] w-full items-center justify-center" : undefined}>
+    <div ref={slotRef} className={className}>
+      <div className="relative aspect-[9/16] w-full overflow-hidden [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:!h-full [&_iframe]:!w-full">
         <blockquote
-          className="instagram-media w-full not-italic"
+          className="instagram-media absolute inset-0 h-full w-full not-italic"
           data-instgrm-permalink={permalink}
           data-instgrm-version="14"
         >

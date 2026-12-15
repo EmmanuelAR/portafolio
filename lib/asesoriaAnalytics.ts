@@ -4,7 +4,7 @@ const UTM_KEY = "asesorias-utm";
 const UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign"] as const;
 const AB_COOKIE = "asesoria_headline";
 
-export type AdvisoryEvent = "section_view" | "cta_click" | "calculator_use";
+export type AdvisoryEvent = "section_view" | "cta_click";
 
 /** Headline experiment stays off until NEXT_PUBLIC_ASESORIA_AB=1. Production keeps variant A. */
 export function headlineAbEnabled(): boolean {

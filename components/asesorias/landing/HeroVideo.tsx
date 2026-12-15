@@ -1,8 +1,7 @@
-import { HERO_VIDEO_URL } from "@/lib/asesoriaLanding";
-import EmmanuelPhoto from "./EmmanuelPhoto";
+import { HERO_VIDEO_POSTER, HERO_VIDEO_URL } from "@/lib/asesoriaLanding";
 import InstagramEmbed from "./InstagramEmbed";
 
-/** Hero media. An Instagram URL replaces the photo; an empty URL keeps the photo. */
+/** The hero reel. An empty URL renders nothing: no photo and no placeholder box. */
 export default function HeroVideo({
   url = HERO_VIDEO_URL,
   label,
@@ -10,17 +9,13 @@ export default function HeroVideo({
   url?: string;
   label: string;
 }) {
-  if (!url) {
-    return (
-      <div className="mt-8 max-w-sm">
-        <EmmanuelPhoto priority sizes="(min-width: 640px) 384px, 100vw" />
-      </div>
-    );
-  }
-
+  if (!url) return null;
   return (
-    <div className="mt-8">
-      <InstagramEmbed permalink={url} label={label} />
-    </div>
+    <InstagramEmbed
+      permalink={url}
+      label={label}
+      poster={HERO_VIDEO_POSTER}
+      className="w-full max-w-[380px] lg:max-w-none"
+    />
   );
 }

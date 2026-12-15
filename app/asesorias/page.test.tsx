@@ -27,10 +27,8 @@ test("a single service renders the commercial landing on /asesorias", async () =
   ).toBeInTheDocument();
   expect(screen.queryByRole("heading", { name: /Tu negocio necesita un empleado más/ })).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Escribime por WhatsApp" })).not.toBeInTheDocument();
-  expect(screen.getByText("¿Cuánto cuesta?")).toBeInTheDocument();
-  expect(
-    screen.getByText("Escribinos por WhatsApp y te pasamos el detalle según tu negocio.")
-  ).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 3, name: "¿Cuánto cuesta?" })).toBeInTheDocument();
+  expect(screen.getByText("Escribinos por WhatsApp y te pasamos el detalle según tu negocio.")).toBeInTheDocument();
   expect(
     screen.getByText("Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa.")
   ).toBeInTheDocument();

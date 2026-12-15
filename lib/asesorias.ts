@@ -108,7 +108,7 @@ const empleadoQueNoSeCansa: Advisory = {
     metaTitle: "Automatización de negocios con IA en Costa Rica · Emmanuel Agüero",
     tagline: "Asesoría de automatización para emprendedores",
     metaDescription:
-      "Te ayudamos a automatizar tareas repetitivas y mejorar la atención a tus clientes. Consultoría e implementación de inteligencia artificial para pymes en Costa Rica.",
+      "Automatizamos mensajes, seguimiento y tareas repetitivas con IA. Asesoría personalizada, implementación guiada y 7 días de acompañamiento en Costa Rica.",
     hookShort:
       "¿Seguís respondiendo los mismos mensajes, cotizaciones y recordatorios a mano?",
     hookLabel: "El problema",
@@ -150,7 +150,7 @@ const empleadoQueNoSeCansa: Advisory = {
     metaTitle: "Business automation with AI in Costa Rica · Emmanuel Agüero",
     tagline: "Automation advisory for founders",
     metaDescription:
-      "We help you automate repetitive tasks and improve how you look after your customers. AI consulting and implementation for small businesses in Costa Rica.",
+      "We automate messages, follow-up, and repetitive tasks with AI. Personal advisory, guided implementation, and 7 days of accompaniment in Costa Rica.",
     hookShort: "Still answering the same messages, quotes, and reminders by hand?",
     hookLabel: "The problem",
     hookTitle: "Still answering the same messages, quotes, and reminders by hand?",

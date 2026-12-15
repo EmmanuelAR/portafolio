@@ -19,14 +19,18 @@ test("each business page has its own example, whatsapp message, disclaimer, and 
     const view = render(await Page({ searchParams: Promise.resolve({}) }));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByText("Ejemplo ilustrativo")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Quiero automatizar mi negocio" })).toHaveAttribute(
-      "href",
-      whatsappUrl(whatsappMessage("es", id))
-    );
+    const ctas = screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" });
+    expect(ctas.length).toBeGreaterThan(0);
+    for (const cta of ctas) {
+      expect(cta).toHaveAttribute("href", whatsappUrl(whatsappMessage("es", id)));
+    }
     expect(
       screen.getByText("Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa.")
     ).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Agendar una llamada exploratoria" })).not.toBeInTheDocument();
+    expect(screen.getByText("Te pasamos los detalles y el diagnóstico por WhatsApp.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "¿Cuánto cuesta?" })).toBeInTheDocument();
+    expect(document.body.innerHTML).not.toContain("docs.google.com");
+    expect(screen.queryByText(/próximamente|placeholder|secuencia por grabar/i)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Material" })).toHaveAttribute("rel", "nofollow");
     const text = document.body.textContent ?? "";
     expect(publicPriceHit(text)).toBeNull();

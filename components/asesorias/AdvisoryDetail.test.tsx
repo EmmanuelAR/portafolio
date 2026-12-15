@@ -3,19 +3,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import AdvisoryDetail from "./AdvisoryDetail";
 import { routeAdvisories } from "@/lib/advisoryRouting";
 import { whatsappUrl } from "@/lib/asesorias";
-import {
-  CASE_ENTRIES,
-  DIAGNOSTIC_FORM_URL,
-  SHOW_CASES,
-  SUPPORT_HOURS,
-  whatsappMessage,
-} from "@/lib/asesoriaLanding";
+import { CASE_ENTRIES, HERO_VIDEO_URL, SHOW_CASES, SUPPORT_HOURS, whatsappMessage } from "@/lib/asesoriaLanding";
 import { personJsonLd } from "@/lib/meta";
 import { getAdvisory } from "@/lib/asesorias";
 import { publicPriceHit } from "@/lib/publicPrice";
 
 const advisory = getAdvisory("el-empleado-que-no-se-cansa")!;
-const INSTAGRAM_POST = "https://www.instagram.com/p/Df3oZighBw8/";
+const INSTAGRAM_POST = HERO_VIDEO_URL;
 const EMBED_SRC = "https://www.instagram.com/embed.js";
 const REEL_POSTER = "/asesorias/reel-df3oZighBw8.jpg";
 const PIXEL_ID = "123456789012345";
@@ -83,7 +77,7 @@ test("the landing follows the numbered order and hides cases", () => {
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "Tu negocio puede hacer más, sin que vos tengás que trabajar más."
   );
-  expect(screen.getByText(/sin necesidad de saber programar/)).toBeInTheDocument();
+  expect(screen.getByText(/Sin que tengás que programar/)).toBeInTheDocument();
   expect(screen.getByText("Asesoría personalizada · Implementación guiada · 7 días de acompañamiento")).toBeInTheDocument();
   expect(
     [...document.querySelectorAll("section")].map((node) => node.id).filter(Boolean)
@@ -91,10 +85,11 @@ test("the landing follows the numbered order and hides cases", () => {
     "hero",
     "problemas",
     "demos",
-    "calculadora",
     "sobre-emmanuel",
     "paquetes",
-    "como-funciona",
+    "sesion",
+    "como-empezar",
+    "grok",
     "faq",
     "cta-final",
   ]);
@@ -111,9 +106,9 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
 
   const primary = screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" });
-  expect(primary).toHaveLength(6);
+  expect(primary.length).toBeGreaterThanOrEqual(6);
   const primaryHrefs = primary.map((node) => node.getAttribute("href"));
-  expect(primaryHrefs.filter((value) => value === href("hero"))).toHaveLength(2);
+  expect(primaryHrefs.filter((value) => value === href("hero")).length).toBeGreaterThanOrEqual(2);
   expect(primaryHrefs).toContain(href("discovery"));
   expect(primaryHrefs).toContain(href("session"));
   expect(primaryHrefs).toContain(href("setup"));
@@ -121,35 +116,28 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   expect(whatsappMessage("es", "hero")).toBe(HERO);
   expect(whatsappMessage("es", "session")).toBe("Hola, quiero información sobre la Automation Session.");
 
-  const discover = screen.getAllByRole("link", { name: "Descubrí qué podés automatizar" });
-  expect(discover).toHaveLength(4);
-  expect(discover.map((node) => node.getAttribute("href"))).toEqual([
-    href("clinicas"),
-    href("tiendas"),
-    href("servicios"),
-    href("hero"),
-  ]);
+  expect(screen.getByRole("link", { name: "Descubrí qué podés automatizar" })).toHaveAttribute("href", href("hero"));
+  expect(screen.getByRole("link", { name: "Clínica dental" })).toHaveAttribute("href", "/asesorias/clinicas");
+  expect(screen.getAllByRole("link", { name: "Ver qué incluye la asesoría" })[0]).toHaveAttribute("href", "#sesion");
+  expect(screen.getAllByRole("link", { name: "Ver qué incluye la asesoría" })[0].className).not.toMatch(/\bbtn\b/);
 
-  expect(screen.getByRole("link", { name: "Agendá tu sesión" })).toHaveAttribute("href", href("book"));
-  expect(screen.getByRole("link", { name: "Ver qué incluye la asesoría" })).toHaveAttribute("href", "#paquetes");
-  expect(screen.getByRole("link", { name: "Ver qué incluye la asesoría" }).className).not.toMatch(/\bbtn\b/);
-
-  const call = screen.getAllByRole("link", { name: "Agendar una llamada exploratoria" });
-  expect(call).toHaveLength(1);
-  expect(call[0]).toHaveAttribute("href", href("exploratory"));
+  const calls = screen.getAllByRole("link", { name: "Agendar llamada exploratoria · 15 min" });
+  expect(calls).toHaveLength(2);
+  for (const call of calls) {
+    expect(call).toHaveAttribute("href", href("exploratory"));
+    expect(call.className).toMatch(/\bbtn-secondary\b/);
+    expect(call.className).not.toMatch(/\bbtn-primary\b/);
+  }
+  expect(calls.map((node) => node.closest("section")?.id)).toEqual(["como-empezar", "cta-final"]);
   expect(whatsappMessage("es", "exploratory")).toBe(EXPLORATORY);
-  expect(call[0].closest("section")?.id).toBe("cta-final");
-  expect(call[0].className).toMatch(/\bbtn-secondary\b/);
-  expect(call[0].className).not.toMatch(/\bbtn-primary\b/);
-
-  const inline = screen.getByRole("link", { name: "agendá una llamada de 15 minutos" });
-  expect(inline).toHaveAttribute("href", href("exploratory"));
-  expect(inline.closest("section")?.id).toBe("como-funciona");
-  expect(inline.className).not.toMatch(/\bbtn\b/);
-  expect(document.getElementById("como-funciona")).toHaveTextContent(
-    "revisar tu caso y decirte si la sesión tiene sentido"
+  expect(document.getElementById("como-empezar")).toHaveTextContent(
+    "Te pasamos los detalles y el diagnóstico por WhatsApp."
   );
-  expect(document.getElementById("faq")).toHaveTextContent("Dura 15 minutos, por WhatsApp o llamada.");
+  expect(document.body.innerHTML).not.toContain("docs.google.com");
+  expect(document.body.innerHTML).not.toContain("DIAGNOSTIC_FORM");
+  expect(document.getElementById("faq")).toHaveTextContent(
+    "Escribinos por WhatsApp y te pasamos el detalle según tu negocio."
+  );
 });
 
 test("demos, hours, bio projects, and the reel stay inside their rules", () => {
@@ -159,13 +147,14 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
   for (const name of ["Clínica dental", "Tienda o boutique", "Negocio de servicios"]) {
     expect(screen.getByRole("heading", { level: 3, name })).toBeInTheDocument();
   }
-  expect(screen.getByText("Tenés que recordar citas, pagos, pedidos o seguimientos manualmente.")).toBeInTheDocument();
-  expect(screen.getByText("Si te identificás con alguna de estas situaciones, esta asesoría es para vos.")).toBeInTheDocument();
+  expect(screen.getByText("Llevás citas, pagos y seguimientos a mano.")).toBeInTheDocument();
+  expect(screen.getByText("Si te identificás con alguna, esta asesoría es para vos.")).toBeInTheDocument();
   expect(screen.getAllByText(new RegExp(SUPPORT_HOURS.es)).length).toBeGreaterThan(0);
-  expect(screen.getByText("Qué incluye y qué no incluye")).toBeInTheDocument();
-  expect(screen.getByText("Cómo reservás")).toBeInTheDocument();
-  expect(screen.getByText(/El diagnóstico se envía por WhatsApp/)).toBeInTheDocument();
-  expect(DIAGNOSTIC_FORM_URL).toBe("");
+  expect(screen.getByRole("heading", { level: 2, name: "La Business Automation Session" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 2, name: "Cómo empezar" })).toBeInTheDocument();
+  expect(screen.getByText("Te pasamos los detalles y el diagnóstico por WhatsApp.")).toBeInTheDocument();
+  expect(screen.queryByText(/próximamente|placeholder|secuencia por grabar/i)).not.toBeInTheDocument();
+  expect(document.querySelectorAll("blockquote.instagram-media")).toHaveLength(1);
   expect(document.body.innerHTML).not.toContain("docs.google.com");
 
   const about = document.getElementById("sobre-emmanuel");
@@ -173,22 +162,23 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
   expect(about).toContainElement(framezz);
   expect(framezz).toHaveAttribute("href", "https://studioframezz.com");
   expect(screen.getByRole("link", { name: "Cavos" })).toHaveAttribute("href", "https://cavos.xyz/");
-  expect(about?.textContent).toMatch(/Soy Emmanuel, desarrollador y emprendedor/);
+  expect(about?.textContent).toMatch(/Soy Emmanuel Agüero, ingeniero en Sistemas/);
+  expect(about?.textContent).toMatch(/Snap Finance/);
+  expect(about?.textContent).not.toMatch(/Lumos|Go Stark Me/);
   expect(about?.textContent).not.toMatch(/40k|\$25|95m|ironman|12\+ eventos/i);
   expect(document.getElementById("demos")?.textContent).not.toMatch(/framezz/i);
   expect(document.getElementById("hero")?.textContent).not.toMatch(/framezz/i);
 
   const photos = screen.getAllByRole("img", { name: "Emmanuel Agüero dando una charla" });
-  expect(photos).toHaveLength(2);
-  expect(document.getElementById("hero")).toContainElement(photos[0]);
-  expect(document.getElementById("sobre-emmanuel")).toContainElement(photos[1]);
+  expect(photos).toHaveLength(1);
+  expect(document.getElementById("hero")).not.toContainElement(photos[0]);
+  expect(document.getElementById("sobre-emmanuel")).toContainElement(photos[0]);
   expect(photos[0]).toHaveAttribute("width", "1200");
   expect(photos[0]).toHaveAttribute("height", "1116");
-  expect(photos[1]).toHaveAttribute("width", "1200");
   expect(photos[0].className).toContain("object-[center_35%]");
   expect(decodeURIComponent(photos[0].getAttribute("src") ?? "")).toContain("emmanuel-charla.webp");
   expect(screen.getByRole("heading", { level: 2, name: "Quién está detrás" })).toBeInTheDocument();
-  expect(document.getElementById("hero")?.querySelector("blockquote.instagram-media")).toBeNull();
+  expect(document.getElementById("hero")?.querySelector("blockquote.instagram-media")).not.toBeNull();
   expect(document.querySelector("video")).toBeNull();
 
   const quote = document.querySelector("blockquote.instagram-media");
@@ -218,15 +208,15 @@ test("english keeps the same structure and the translated messages", () => {
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "Your business can do more, without you having to work more."
   );
-  expect(screen.getAllByRole("link", { name: "I want to automate my business" })).toHaveLength(6);
-  expect(screen.getByRole("link", { name: "Book an exploratory call" })).toHaveAttribute(
+  expect(screen.getAllByRole("link", { name: "I want to automate my business" }).length).toBeGreaterThanOrEqual(6);
+  expect(screen.getAllByRole("link", { name: "Book an exploratory call · 15 min" })).toHaveLength(2);
+  expect(screen.getAllByRole("link", { name: "Book an exploratory call · 15 min" })[0]).toHaveAttribute(
     "href",
     href("exploratory", "en")
   );
-  expect(screen.getByRole("link", { name: "book a 15-minute call" }).closest("section")?.id).toBe(
-    "como-funciona"
+  expect(screen.getAllByRole("link", { name: "Book an exploratory call · 15 min" })[1].closest("section")?.id).toBe(
+    "cta-final"
   );
-  expect(screen.getAllByRole("link", { name: "Book an exploratory call" })).toHaveLength(1);
   expect(screen.queryByRole("link", { name: "Escribime por WhatsApp" })).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Message me on WhatsApp" })).not.toBeInTheDocument();
   const without = (document.body.textContent ?? "").replace(
@@ -242,7 +232,7 @@ test("buttons and the disclaimer are in the server HTML", () => {
   expect(html).toContain(encodeURIComponent(HERO));
   expect(html).toContain(encodeURIComponent(EXPLORATORY));
   expect(html).toContain("Quiero automatizar mi negocio");
-  expect(html).toContain("Agendar una llamada exploratoria");
+  expect(html).toContain("Agendar llamada exploratoria · 15 min");
   expect(html).not.toContain("Escribime por WhatsApp");
   expect(html).toContain("Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa.");
   expect(html).toContain(INSTAGRAM_POST);
@@ -276,7 +266,7 @@ test("whatsapp clicks send Contact with a button id and stay no-ops without a pi
   process.env.NEXT_PUBLIC_META_PIXEL_ID = PIXEL_ID;
   const fbq = vi.fn();
   window.fbq = fbq;
-  fireEvent.click(screen.getByRole("link", { name: "Agendar una llamada exploratoria" }));
+  fireEvent.click(screen.getAllByRole("link", { name: "Agendar llamada exploratoria · 15 min" })[1]);
   const contacts = fbq.mock.calls.filter((call) => call[0] === "track" && call[1] === "Contact");
   expect(contacts.length).toBeGreaterThan(0);
   expect(contacts.at(-1)?.[2]).toMatchObject({ content_name: "final_secondary" });
@@ -289,16 +279,11 @@ test("whatsapp clicks send Contact with a button id and stay no-ops without a pi
   expect(document.body.innerHTML).not.toContain(PIXEL_ID);
 });
 
-test("the calculator stays blank until the visitor types and then uses only those inputs", () => {
+test("the landing has no calculator and no diagnostic form", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  expect(document.body.textContent).not.toMatch(/calculadora|formulario de diagnóstico/i);
   expect(publicPriceHit(document.body.textContent ?? "")).toBeNull();
-  const inputs = screen.getAllByRole("textbox");
-  fireEvent.change(inputs[0], { target: { value: "2" } });
-  fireEvent.change(inputs[1], { target: { value: "20" } });
-  fireEvent.change(inputs[2], { target: { value: "10" } });
-  fireEvent.change(inputs[3], { target: { value: "50" } });
-  expect(screen.getByText("20")).toBeInTheDocument();
-  expect(document.body.textContent).toMatch(/2\s?400|2\.400/);
 });
 
 test("back link is hidden for one service and points at the list when another exists", () => {

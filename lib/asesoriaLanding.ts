@@ -8,26 +8,17 @@ export const EMMANUEL_PHOTO = {
   height: 1116,
 } as const;
 
-/**
- * Instagram post or reel for the hero. Empty until the URL arrives.
- * While it is empty the hero shows the talk photo instead of a broken video.
- */
-export const HERO_VIDEO_URL = "";
+/** Instagram reel shown once, in the hero. No query string. */
+export const HERO_VIDEO_URL = "https://www.instagram.com/reel/Df3oZighBw8/";
 
-/** Empty until each example has a real Grok Bot recording or screenshot sequence. */
-export const DEMO_MEDIA_SRC = {
-  clinicas: "",
-  tiendas: "",
-  servicios: "",
+export const HERO_VIDEO_POSTER = {
+  src: "/asesorias/reel-df3oZighBw8.jpg",
+  alt: "Miniatura del reel: Emmanuel dice «Vos no tenés un negocio. Tenés un trabajo.»",
+  width: 720,
+  height: 1280,
 } as const;
 
-/**
- * Public URL of the diagnostic form. Empty until the form exists.
- * The page does not link it; the diagnosis is sent on WhatsApp.
- */
-export const DIAGNOSTIC_FORM_URL = "";
-
-/** Cases stay hidden until Wilson Barbershop and Cerebox authorize publication. */
+/** Cases stay in code and off the page until Wilson Barbershop and Cerebox authorize publication. */
 export const SHOW_CASES = false;
 
 export const CASE_ENTRIES = [
@@ -105,527 +96,292 @@ export const HEADLINE_B = {
 const copy = {
   es: {
     kicker: "Automatización e inteligencia artificial para negocios",
-    sections: {
-      hero: "Hero",
-      problems: "Problemas",
-      demos: "Demos",
-      calculator: "Calculadora",
-      about: "Sobre mí",
-      packages: "Paquetes",
-      how: "Cómo funciona",
-      faq: "Preguntas",
-      final: "Siguiente paso",
-    },
-    subtitle:
-      "Automatizá tareas repetitivas, mejorá la atención a tus clientes y recuperá tiempo para hacer crecer tu negocio. Te ayudamos a identificar e implementar soluciones de inteligencia artificial adaptadas a tu empresa, sin necesidad de saber programar.",
+    subtitle: "Automatizamos mensajes, seguimiento y tareas repetitivas con IA. Sin que tengás que programar.",
     primaryCta: "Quiero automatizar mi negocio",
     includedLink: "Ver qué incluye la asesoría",
     discoverCta: "Descubrí qué podés automatizar",
     support: "Asesoría personalizada · Implementación guiada · 7 días de acompañamiento",
-    heroVideoLabel: "Ver el video en Instagram",
-    sequencePending: "Secuencia por grabar. Todavía no hay capturas reales.",
-    illustrative: "Ejemplo ilustrativo",
-    problemsTitle: "¿Cuánto tiempo de tu día se va en tareas que podrían hacerse solas?",
+    heroVideoLabel: "Ver el reel en Instagram",
+    problemsTitle: "¿Cuánto tiempo se te va en tareas que podrían hacerse solas?",
     problems: [
-      "Respondés las mismas preguntas por WhatsApp todos los días.",
-      "Perdés potenciales clientes por no responder a tiempo.",
-      "Tenés que recordar citas, pagos, pedidos o seguimientos manualmente.",
-      "Pasás más tiempo administrando tu negocio que haciéndolo crecer.",
-      "Sabés que la IA puede ayudarte, pero no sabés por dónde empezar.",
+      "Respondés lo mismo por WhatsApp todos los días.",
+      "Perdés clientes por no responder a tiempo.",
+      "Llevás citas, pagos y seguimientos a mano.",
+      "Pasás más tiempo administrando que creciendo.",
     ],
-    problemsClose: "Si te identificás con alguna de estas situaciones, esta asesoría es para vos.",
-    demosTitle: "Descubrí lo que la inteligencia artificial puede hacer por tu negocio.",
-    reelLabel: "Ver el reel en Instagram",
-    labels: {
-      problem: "Problema",
-      steps: "Qué pasa paso a paso",
-      expected: "Resultado esperado",
-      needs: "Qué necesita",
-    },
+    problemsClose: "Si te identificás con alguna, esta asesoría es para vos.",
+    demosTitle: "Lo que se puede automatizar",
+    demosIntro: "Ejemplos ilustrativos, no son casos de clientes.",
+    illustrative: "Ejemplo ilustrativo",
     pageLink: {
-      clinicas: "Ver la página para clínicas en Costa Rica",
-      tiendas: "Ver la página para tiendas en Costa Rica",
-      servicios: "Ver la página para negocios de servicios en Costa Rica",
+      clinicas: "Ver la página para clínicas",
+      tiendas: "Ver la página para tiendas",
+      servicios: "Ver la página para servicios",
     },
     demos: [
       {
         id: "clinicas" as const,
         name: "Clínica dental",
-        problem:
-          "Un cliente pregunta por WhatsApp si hay citas y la respuesta espera a que alguien esté libre.",
-        steps: [
-          "El asistente responde los horarios según las reglas del negocio.",
-          "El cliente elige un espacio.",
-          "Recibe una confirmación o las instrucciones.",
-        ],
-        expected:
-          "La consulta de citas sigue las reglas del negocio. Una persona entra cuando la regla lo pide.",
-        needs: "Las reglas de horarios y qué debe confirmar una persona.",
-        chat: [
-          ["Cliente", "Hola, ¿hay citas mañana?"],
-          ["Asistente", "Mañana hay espacio a las 10 y a las 3. ¿Cuál te sirve?"],
-          ["Cliente", "A las 10."],
-          ["Asistente", "Queda anotada. Te escribimos si hay un cambio."],
-        ],
+        problem: "Preguntan por WhatsApp si hay citas, a toda hora.",
+        solution: "El asistente responde horarios y confirma la cita.",
       },
       {
         id: "tiendas" as const,
         name: "Tienda o boutique",
-        problem: "Se repiten preguntas de productos, tallas, disponibilidad y entregas.",
-        steps: [
-          "El asistente contesta lo que ya está definido.",
-          "Guarda los datos de quien está interesado.",
-          "Pasa la conversación a una persona cuando hace falta.",
-        ],
-        expected:
-          "Las preguntas repetidas siguen un mismo camino y una persona entra solo cuando hace falta.",
-        needs: "La información de productos que ya usan y la regla de cuándo pasa a una persona.",
-        chat: [] as [string, string][],
+        problem: "Las mismas preguntas de tallas, precios y entregas.",
+        solution: "Responde con el catálogo y anota a los interesados.",
       },
       {
         id: "servicios" as const,
         name: "Negocio de servicios",
-        problem: "Las citas, el seguimiento de una cotización y las consultas viven en chats sueltos.",
-        steps: [
-          "Sale un recordatorio de la cita.",
-          "Hay un seguimiento después de la cotización.",
-          "Las consultas se clasifican.",
-        ],
-        expected: "Esos tres pasos dejan de depender de la memoria.",
-        needs: "Cómo agendan hoy y qué consultas quieren separar.",
-        chat: [] as [string, string][],
+        problem: "Citas que se olvidan y cotizaciones sin seguimiento.",
+        solution: "Manda recordatorios y da seguimiento a cada cotización.",
       },
     ],
-    calculatorTitle: "Estimá el valor del tiempo que podrías recuperar",
-    calculatorNote:
-      "Estimación ilustrativa del valor del tiempo recuperado. El resultado real depende del proceso, la calidad de la implementación y los costos de herramientas.",
-    fields: {
-      dailyHours: "Horas diarias en tareas repetitivas",
-      daysPerMonth: "Días trabajados al mes",
-      hourlyValue: "Valor estimado de una hora",
-      recoverablePercent: "Porcentaje que se puede recuperar",
-    },
-    outputs: {
-      hours: "Horas recuperadas al mes",
-      month: "Valor estimado al mes",
-      year: "Proyección al año",
-    },
-    placeholder: "—",
     aboutTitle: "Quién está detrás",
     aboutLead: "Detrás de cada automatización hay alguien que entiende la tecnología y los negocios.",
-    bio: "Soy Emmanuel, desarrollador y emprendedor. Me gusta construir soluciones tecnológicas que resuelvan problemas reales. Soy ingeniero en Sistemas de la Universidad Nacional.",
-    quote:
-      "Mi objetivo no es recomendarte herramientas por moda. Es ayudarte a identificar qué procesos de tu negocio pueden mejorar y cómo implementar soluciones tecnológicas que realmente aporten valor.",
-    projectsTitle: "Proyectos en los que participé",
+    bio: "Soy Emmanuel Agüero, ingeniero en Sistemas (UNA) y desarrollador.",
+    quote: "Mi objetivo es ayudarte a mejorar los procesos de tu negocio con soluciones que realmente aporten valor.",
+    projectsTitle: "Proyectos reales",
     projects: [
       {
         name: "Studio Framezz",
         href: "https://studioframezz.com",
-        problem: "En un evento deportivo cuesta encontrar las fotos de cada persona.",
-        contribution: "Construí Studio Framezz, un proyecto de fotografía de eventos deportivos.",
+        line: "Cofundador. Desarrollé la plataforma para vender fotos de eventos y deportes.",
+      },
+      {
+        name: "Snap Finance",
+        href: "",
+        line: "Software Development Engineer III.",
       },
       {
         name: "Cavos",
         href: "https://cavos.xyz/",
-        problem: "Abrir una wallet no debería empezar por una frase semilla.",
-        contribution:
-          "Cofundé Cavos para que una app pueda abrir una wallet con una cuenta de Google o Apple.",
-      },
-      {
-        name: "Lumos",
-        href: "",
-        problem: "Quien maneja liquidez necesita ver una estimación antes de mover una posición.",
-        contribution: "Construí Lumos, un gestor de liquidez para estimaciones y simulaciones.",
-      },
-      {
-        name: "Go Stark Me",
-        href: "",
-        problem: "Recaudar en Starknet no debería exigir una clase de wallets.",
-        contribution: "Construí Go Stark Me para recaudar sin esa clase.",
+        line: "Cofundador.",
       },
     ],
-    casesTitle: "Resultados que van más allá de la tecnología.",
-    packagesTitle: "Elegí cómo empezar",
+    packagesTitle: "Nuestros paquetes",
+    packagesNote: "El precio depende del alcance. Te pasamos el detalle por WhatsApp.",
+    packageLabel: "Paquete",
     recommended: "Recomendado",
-    bookCta: "Agendá tu sesión",
-    reserveTitle: "Cómo reservás",
-    reserve: [
-      "Escribís por WhatsApp con el tipo de negocio y el problema.",
-      "Te respondemos con el proceso y la forma de pago.",
-      "Preparás la sesión con un diagnóstico previo. El diagnóstico se envía por WhatsApp.",
-    ],
-    includesTitle: "Qué incluye y qué no incluye",
-    includesHeading: "Qué incluye",
-    excludesHeading: "Qué no incluye",
-    includes: [
-      "Diagnóstico previo.",
-      "Sesión de 90 minutos.",
-      "Priorización de oportunidades.",
-      "Implementación guiada de una primera automatización si el alcance y las herramientas lo permiten.",
-      "Recomendaciones y próximos pasos.",
-      `7 días de acompañamiento por WhatsApp ${SUPPORT_HOURS.es}, con el alcance que se acuerde.`,
-    ],
-    excludes: [
-      "Licencias, suscripciones de terceros y consumo de API, salvo que se indique.",
-      "La implementación técnica completa. Eso es Business Setup y se cotiza aparte.",
-      "Un alcance distinto del que se acuerde.",
-    ],
-    fitTitle: "Qué negocios encajan",
-    fit: "No necesariamente cualquiera. Primero revisamos el proceso y te decimos si tiene sentido.",
-    prepareTitle: "Qué preparar",
-    prepare: "Un ejemplo del proceso actual, las herramientas que usás y el principal problema.",
     packages: [
       {
         id: "discovery" as const,
         name: "Discovery",
+        line: "Diagnóstico y plan de acción priorizado.",
         message: "discovery" as const,
-        items: [
-          "Diagnóstico inicial.",
-          "Oportunidades.",
-          "Recomendaciones de herramientas.",
-          "Priorización y plan de acción.",
-        ],
       },
       {
         id: "session" as const,
         name: "Business Automation Session",
+        line: "Sesión de 90 minutos, primera automatización guiada y 7 días de acompañamiento.",
         message: "session" as const,
         recommended: true,
-        items: [
-          "Diagnóstico previo.",
-          "Sesión personalizada de 90 minutos.",
-          "Priorización de oportunidades.",
-          "Implementación guiada de una primera automatización si el alcance y las herramientas lo permiten.",
-          "Recomendaciones y próximos pasos.",
-          `7 días de acompañamiento por WhatsApp ${SUPPORT_HOURS.es}.`,
-        ],
       },
       {
         id: "setup" as const,
         name: "Business Setup",
+        line: "Implementación técnica completa, según complejidad.",
         message: "setup" as const,
-        items: [
-          "Análisis de procesos.",
-          "Diseño, configuración e implementación acordadas.",
-          "Pruebas, capacitación básica, documentación y entrega.",
-          "El alcance depende de la complejidad.",
-        ],
       },
       {
         id: "monthly" as const,
         name: "Acompañamiento mensual",
+        line: "Optimización, soporte y seguimiento continuo.",
         message: "monthly" as const,
-        items: [
-          "Optimización continua.",
-          "Soporte según el alcance.",
-          "Recomendaciones y seguimiento.",
-        ],
       },
     ],
-    howTitle: "Cómo funciona",
-    howNote: "El alcance depende del paquete.",
-    steps: [
-      "Analizamos tu negocio.",
-      "Diseñamos una solución.",
-      "Implementamos y optimizamos.",
+    sessionTitle: "La Business Automation Session",
+    sessionIntro: "Nuestro paquete recomendado para empezar.",
+    includesHeading: "Incluye",
+    excludesHeading: "No incluye",
+    includes: [
+      "Diagnóstico previo de tu negocio.",
+      "Sesión de 90 minutos para priorizar.",
+      "Primera automatización guiada, si el alcance lo permite.",
+      `7 días de acompañamiento por WhatsApp, ${SUPPORT_HOURS.es}.`,
     ],
-    exploratoryLead: "Si no sabés por dónde empezar,",
-    exploratoryLink: "agendá una llamada de 15 minutos",
-    exploratoryTail: "sin costo.",
-    exploratoryDetail:
-      "El objetivo es revisar tu caso y decirte si la sesión tiene sentido. Dura 15 minutos, por WhatsApp o llamada.",
-    exploratoryCta: "Agendar una llamada exploratoria",
+    excludes: [
+      "Licencias ni suscripciones externas.",
+      "La implementación completa: eso es el Business Setup.",
+    ],
+    startTitle: "Cómo empezar",
+    start: [
+      { title: "Escribinos", body: "Por WhatsApp, contanos de tu negocio." },
+      { title: "Pago y diagnóstico", body: "Te pasamos los detalles y el diagnóstico por WhatsApp." },
+      { title: "Sesión de 90 minutos", body: "Priorizamos y trabajamos la primera automatización." },
+      { title: "7 días de acompañamiento", body: `Por WhatsApp, ${SUPPORT_HOURS.es}.` },
+    ],
+    startPrompt: "¿Todavía no sabés qué paquete te conviene?",
+    startCall: "Agendemos una llamada exploratoria de 15 minutos, sin costo, por WhatsApp.",
+    exploratoryCta: "Agendar llamada exploratoria · 15 min",
+    exploratoryNote: "Sin costo. Se agenda por WhatsApp.",
+    grokTitle: "Una de nuestras herramientas: Grok Bot",
+    grokBody:
+      "Grok Bot es un asistente con inteligencia artificial que contesta mensajes, manda recordatorios y hace tareas repetidas por vos.",
+    grokPoints: [
+      "Una tarea clara.",
+      "Las apps que vos le conectás (Gmail, calendario, Drive…).",
+      "Una computadora propia en la nube.",
+    ],
+    grokDisclaimer: "Contenido independiente, sin afiliación ni respaldo de Grok Bot.",
     faqTitle: "Preguntas frecuentes",
+    finalKicker: "¿Arrancamos?",
     finalTitle: "Tu negocio no necesita más trabajo manual. Necesita mejores procesos.",
-    finalBody: "Contanos cómo funciona tu negocio y descubramos qué podemos automatizar.",
+    finalBody: "Contanos cómo funciona y vemos qué podemos automatizar.",
   },
   en: {
     kicker: "Automation and artificial intelligence for businesses",
-    sections: {
-      hero: "Hero",
-      problems: "Problems",
-      demos: "Demos",
-      calculator: "Calculator",
-      about: "About me",
-      packages: "Packages",
-      how: "How it works",
-      faq: "Questions",
-      final: "Next step",
-    },
-    subtitle:
-      "Automate repetitive tasks, improve how you look after your customers, and get time back to grow your business. We help you identify and implement artificial-intelligence solutions adapted to your company, without needing to know how to code.",
+    subtitle: "We automate messages, follow-up, and repetitive tasks with AI. Without you having to code.",
     primaryCta: "I want to automate my business",
-    includedLink: "See what's included in the advisory",
-    discoverCta: "Discover what you can automate",
+    includedLink: "See what's included",
+    discoverCta: "See what you can automate",
     support: "Personal advisory · Guided implementation · 7 days of accompaniment",
-    heroVideoLabel: "Watch the video on Instagram",
-    sequencePending: "Sequence to be recorded. There are no real captures yet.",
-    illustrative: "Illustrative example",
-    problemsTitle: "How much of your day goes to tasks that could run on their own?",
+    heroVideoLabel: "Watch the reel on Instagram",
+    problemsTitle: "How much of your time goes to tasks that could run on their own?",
     problems: [
-      "You answer the same questions on WhatsApp every day.",
-      "You lose potential customers by not replying in time.",
-      "You have to remember appointments, payments, orders, or follow-ups by hand.",
-      "You spend more time administering your business than growing it.",
-      "You know AI can help, but you don't know where to start.",
+      "You answer the same things on WhatsApp every day.",
+      "You lose customers by not replying in time.",
+      "You handle appointments, payments, and follow-ups by hand.",
+      "You spend more time administering than growing.",
     ],
-    problemsClose: "If you recognize any of these situations, this advisory is for you.",
-    demosTitle: "See what artificial intelligence can do for your business.",
-    reelLabel: "Watch the reel on Instagram",
-    labels: {
-      problem: "Problem",
-      steps: "What happens step by step",
-      expected: "Expected result",
-      needs: "What it needs",
-    },
+    problemsClose: "If you recognize any of these, this advisory is for you.",
+    demosTitle: "What can be automated",
+    demosIntro: "Illustrative examples, not client cases.",
+    illustrative: "Illustrative example",
     pageLink: {
-      clinicas: "See the page for clinics in Costa Rica",
-      tiendas: "See the page for shops in Costa Rica",
-      servicios: "See the page for service businesses in Costa Rica",
+      clinicas: "See the page for clinics",
+      tiendas: "See the page for shops",
+      servicios: "See the page for services",
     },
     demos: [
       {
         id: "clinicas" as const,
         name: "Dental clinic",
-        problem: "A customer asks on WhatsApp whether there are appointments, and the answer waits until someone is free.",
-        steps: [
-          "The assistant answers the hours according to the business rules.",
-          "The customer picks a slot.",
-          "They receive a confirmation or the instructions.",
-        ],
-        expected:
-          "The appointment question follows the rules you define. A person steps in when the rule asks for it.",
-        needs: "The rules for hours and what a person must confirm.",
-        chat: [
-          ["Customer", "Hi, are there appointments tomorrow?"],
-          ["Assistant", "Tomorrow there is space at 10 and at 3. Which works for you?"],
-          ["Customer", "At 10."],
-          ["Assistant", "It's noted. We'll write if anything changes."],
-        ],
+        problem: "People ask on WhatsApp, at any hour, whether there are appointments.",
+        solution: "The assistant answers the hours and confirms the appointment.",
       },
       {
         id: "tiendas" as const,
         name: "Shop or boutique",
-        problem: "Questions about products, sizes, availability, and delivery repeat.",
-        steps: [
-          "The assistant answers what is already defined.",
-          "It saves the details of the person who is interested.",
-          "It hands the conversation to a person when needed.",
-        ],
-        expected: "Repeated questions follow one path, and a person steps in only when needed.",
-        needs: "The product information you already use and the rule for when it goes to a person.",
-        chat: [] as [string, string][],
+        problem: "The same questions about sizes, prices, and delivery.",
+        solution: "It answers from the catalog and notes who is interested.",
       },
       {
         id: "servicios" as const,
         name: "Service business",
-        problem: "Appointments, follow-up after a quote, and questions live in separate chats.",
-        steps: [
-          "An appointment reminder goes out.",
-          "There is a follow-up after the quote.",
-          "Questions get classified.",
-        ],
-        expected: "Those three steps no longer depend on memory.",
-        needs: "How you book today and which questions you want to separate.",
-        chat: [] as [string, string][],
+        problem: "Appointments get forgotten and quotes get no follow-up.",
+        solution: "It sends reminders and follows up on each quote.",
       },
     ],
-    calculatorTitle: "Estimate the value of the time you could get back",
-    calculatorNote:
-      "Illustrative estimate of the value of the time recovered. The real result depends on the process, the quality of the implementation, and tool costs.",
-    fields: {
-      dailyHours: "Daily hours on repetitive tasks",
-      daysPerMonth: "Days worked per month",
-      hourlyValue: "Estimated value of one hour",
-      recoverablePercent: "Percent that can be recovered",
-    },
-    outputs: {
-      hours: "Hours recovered per month",
-      month: "Estimated value per month",
-      year: "Annual projection",
-    },
-    placeholder: "—",
     aboutTitle: "Who's behind this",
     aboutLead: "Behind every automation is someone who understands the technology and the business.",
-    bio: "I'm Emmanuel, a developer and entrepreneur. I like building technology that solves real problems. I'm a systems engineer from the Universidad Nacional.",
-    quote:
-      "My goal is not to recommend tools because they are in fashion. It is to help you identify which processes in your business can improve and how to implement technology that actually adds value.",
-    projectsTitle: "Projects I took part in",
+    bio: "I'm Emmanuel Agüero, a systems engineer (UNA) and a developer.",
+    quote: "My goal is to help you improve your business processes with solutions that actually add value.",
+    projectsTitle: "Real projects",
     projects: [
       {
         name: "Studio Framezz",
         href: "https://studioframezz.com",
-        problem: "At a sports event it is hard to find each person's photos.",
-        contribution: "I built Studio Framezz, a project for sports-event photography.",
+        line: "Co-founder. I built the platform to sell photos from events and sports.",
+      },
+      {
+        name: "Snap Finance",
+        href: "",
+        line: "Software Development Engineer III.",
       },
       {
         name: "Cavos",
         href: "https://cavos.xyz/",
-        problem: "Opening a wallet should not start with a seed phrase.",
-        contribution: "I co-founded Cavos so an app can open a wallet with a Google or Apple account.",
-      },
-      {
-        name: "Lumos",
-        href: "",
-        problem: "Someone managing liquidity needs an estimate before moving a position.",
-        contribution: "I built Lumos, a liquidity manager for estimates and simulations.",
-      },
-      {
-        name: "Go Stark Me",
-        href: "",
-        problem: "Raising funds on Starknet should not require a lesson on wallets.",
-        contribution: "I built Go Stark Me so fundraising does not start with that lesson.",
+        line: "Co-founder.",
       },
     ],
-    casesTitle: "Results that go beyond the technology.",
-    packagesTitle: "Choose where to start",
+    packagesTitle: "Our packages",
+    packagesNote: "The price depends on the scope. We send you the details on WhatsApp.",
+    packageLabel: "Package",
     recommended: "Recommended",
-    bookCta: "Book your session",
-    reserveTitle: "How you book",
-    reserve: [
-      "You write on WhatsApp with the type of business and the problem.",
-      "We reply with the process and how to pay.",
-      "You prepare the session with a prior diagnosis. The diagnosis is sent on WhatsApp.",
-    ],
-    includesTitle: "What's included and what isn't",
-    includesHeading: "What's included",
-    excludesHeading: "What isn't included",
-    includes: [
-      "A prior diagnosis.",
-      "A 90-minute session.",
-      "Prioritization of opportunities.",
-      "Guided implementation of a first automation if the scope and the tools allow it.",
-      "Recommendations and next steps.",
-      `7 days of WhatsApp accompaniment ${SUPPORT_HOURS.en}, within the agreed scope.`,
-    ],
-    excludes: [
-      "Licenses, third-party subscriptions, and API usage, unless stated.",
-      "The full technical implementation. That is Business Setup and is quoted separately.",
-      "A scope different from the one that was agreed.",
-    ],
-    fitTitle: "Which businesses fit",
-    fit: "Not necessarily every business. We review the process first and tell you whether it makes sense.",
-    prepareTitle: "What to prepare",
-    prepare: "An example of the current process, the tools you use, and the main problem.",
     packages: [
       {
         id: "discovery" as const,
         name: "Discovery",
+        line: "A diagnosis and a prioritized action plan.",
         message: "discovery" as const,
-        items: ["Initial diagnosis.", "Opportunities.", "Tool recommendations.", "Prioritization and an action plan."],
       },
       {
         id: "session" as const,
         name: "Business Automation Session",
+        line: "A 90-minute session, a guided first automation, and 7 days of accompaniment.",
         message: "session" as const,
         recommended: true,
-        items: [
-          "A prior diagnosis.",
-          "A personalized 90-minute session.",
-          "Prioritization of opportunities.",
-          "Guided implementation of a first automation if the scope and the tools allow it.",
-          "Recommendations and next steps.",
-          `7 days of WhatsApp accompaniment ${SUPPORT_HOURS.en}.`,
-        ],
       },
       {
         id: "setup" as const,
         name: "Business Setup",
+        line: "Full technical implementation, depending on complexity.",
         message: "setup" as const,
-        items: [
-          "Process analysis.",
-          "Agreed design, configuration, and implementation.",
-          "Tests, basic training, documentation, and handoff.",
-          "The scope depends on the complexity.",
-        ],
       },
       {
         id: "monthly" as const,
         name: "Monthly accompaniment",
+        line: "Optimization, support, and ongoing follow-up.",
         message: "monthly" as const,
-        items: ["Ongoing optimization.", "Support within the scope.", "Recommendations and follow-up."],
       },
     ],
-    howTitle: "How it works",
-    howNote: "The scope depends on the package.",
-    steps: ["We analyze your business.", "We design a solution.", "We implement and improve it."],
-    exploratoryLead: "If you don't know where to start,",
-    exploratoryLink: "book a 15-minute call",
-    exploratoryTail: "at no cost.",
-    exploratoryDetail:
-      "The goal is to review your case and tell you whether the session makes sense. It lasts 15 minutes, on WhatsApp or a call.",
-    exploratoryCta: "Book an exploratory call",
+    sessionTitle: "The Business Automation Session",
+    sessionIntro: "Our recommended package to start.",
+    includesHeading: "Includes",
+    excludesHeading: "Does not include",
+    includes: [
+      "A prior diagnosis of your business.",
+      "A 90-minute session to prioritize.",
+      "A guided first automation, if the scope allows it.",
+      `7 days of WhatsApp accompaniment, ${SUPPORT_HOURS.en}.`,
+    ],
+    excludes: ["External licenses or subscriptions.", "The full implementation: that is Business Setup."],
+    startTitle: "How to start",
+    start: [
+      { title: "Write to us", body: "On WhatsApp, tell us about your business." },
+      { title: "Payment and diagnosis", body: "We send you the details and the diagnosis on WhatsApp." },
+      { title: "90-minute session", body: "We prioritize and work on the first automation." },
+      { title: "7 days of accompaniment", body: `On WhatsApp, ${SUPPORT_HOURS.en}.` },
+    ],
+    startPrompt: "Not sure which package fits yet?",
+    startCall: "Let's book a 15-minute exploratory call, at no cost, on WhatsApp.",
+    exploratoryCta: "Book an exploratory call · 15 min",
+    exploratoryNote: "At no cost. It is booked on WhatsApp.",
+    grokTitle: "One of our tools: Grok Bot",
+    grokBody:
+      "Grok Bot is an AI assistant that answers messages, sends reminders, and does repetitive tasks for you.",
+    grokPoints: ["One clear task.", "The apps you connect (Gmail, calendar, Drive…).", "Its own computer in the cloud."],
+    grokDisclaimer: "Independent content, with no affiliation or endorsement from Grok Bot.",
     faqTitle: "Common questions",
+    finalKicker: "Shall we start?",
     finalTitle: "Your business doesn't need more manual work. It needs better processes.",
-    finalBody: "Tell us how your business works and let's see what we can automate.",
+    finalBody: "Tell us how it works and we'll see what we can automate.",
   },
 } as const;
 
 const faq = {
   es: [
     {
-      question: "¿Necesito saber de IA o programar?",
-      answer:
-        "No. No hace falta saber de inteligencia artificial para empezar. Algunas implementaciones pueden requerir apoyo técnico.",
-    },
-    {
       question: "¿Necesito saber programar?",
-      answer: "No. Algunas implementaciones pueden requerir apoyo técnico.",
-    },
-    {
-      question: "¿Qué negocios pueden beneficiarse?",
-      answer:
-        "Pymes, emprendedores y profesionales independientes en Costa Rica. No es para cualquier caso: primero revisamos el proceso.",
+      answer: "No. Si algo requiere apoyo técnico, te lo decimos antes.",
     },
     {
       question: "¿Sirve para cualquier negocio?",
-      answer: "No necesariamente. Primero revisamos el proceso y te decimos si tiene sentido.",
+      answer: "Primero revisamos tu proceso y te decimos si tiene sentido.",
     },
     {
-      question: "¿Qué herramientas usan?",
-      answer:
-        "Depende del proceso. Grok Bot y Cursor son recursos para construir, no el producto. Grok Bot es un asistente con inteligencia artificial que contesta mensajes, manda recordatorios y hace tareas repetidas. No prometemos una herramienta específica.",
+      question: "¿Me van a dejar algo funcionando?",
+      answer: "Sí, una primera automatización guiada, si el alcance lo permite.",
     },
     {
-      question: "¿Debo pagar suscripciones adicionales?",
-      answer:
-        "Las licencias, suscripciones de terceros y el consumo de API no están incluidos, salvo que se indique.",
+      question: "¿Hay costos adicionales?",
+      answer: "Licencias o suscripciones externas van aparte. Te avisamos antes.",
     },
     {
-      question: "¿La asesoría incluye implementación?",
-      answer:
-        "Depende del paquete. La Business Automation Session incluye una implementación guiada de una primera automatización si el alcance y las herramientas lo permiten. La implementación técnica completa es Business Setup.",
-    },
-    {
-      question: "¿Me van a dejar una automatización funcionando?",
-      answer:
-        "La sesión incluye una implementación guiada de una primera automatización si el alcance y las herramientas lo permiten. La implementación completa es Business Setup. No es una garantía de ahorro.",
-    },
-    {
-      question: "¿Cuánto tarda una implementación?",
-      answer: "Depende del proceso y del paquete. No prometemos un plazo fijo.",
-    },
-    {
-      question: "¿Puedo contratar solo una asesoría?",
-      answer: "Sí. Podés empezar por Discovery o por la Business Automation Session, sin el acompañamiento mensual.",
-    },
-    {
-      question: "¿Qué pasa después de los 7 días?",
-      answer: `El acompañamiento de esos 7 días es por WhatsApp, ${SUPPORT_HOURS.es}. Si querés seguir, el acompañamiento mensual es un paquete aparte. Escribinos y te contamos el detalle.`,
-    },
-    {
-      question: "¿Puedo contratar soporte mensual?",
-      answer:
-        "Sí. El acompañamiento mensual es un paquete aparte: optimización, soporte según el alcance, recomendaciones y seguimiento.",
-    },
-    {
-      question: "¿Qué tengo que preparar?",
-      answer: "Un ejemplo del proceso actual, las herramientas que usás y el principal problema.",
-    },
-    {
-      question: "¿Para qué es la llamada de 15 minutos?",
-      answer:
-        "Para revisar tu caso y decirte si la sesión tiene sentido. Dura 15 minutos, por WhatsApp o llamada. No tiene costo y no es una implementación.",
+      question: "¿Qué tengo que traer?",
+      answer: "El formulario lleno y tus cuentas abiertas. Nada de contraseñas.",
     },
     {
       question: "¿Cuánto cuesta?",
@@ -634,76 +390,31 @@ const faq = {
   ],
   en: [
     {
-      question: "Do I need to know about AI or how to code?",
-      answer:
-        "No. You don't need to know about artificial intelligence to start. Some implementations can require technical support.",
-    },
-    {
       question: "Do I need to know how to code?",
-      answer: "No. Some implementations can require technical support.",
-    },
-    {
-      question: "Which businesses can benefit?",
-      answer:
-        "Small businesses, entrepreneurs, and independent professionals in Costa Rica. It is not for every case: we review the process first.",
+      answer: "No. If something needs technical support, we tell you beforehand.",
     },
     {
       question: "Does it work for any business?",
-      answer: "Not necessarily. We review the process first and tell you whether it makes sense.",
+      answer: "We review your process first and tell you whether it makes sense.",
     },
     {
-      question: "Which tools do you use?",
-      answer:
-        "It depends on the process. Grok Bot and Cursor are resources for building, not the product. Grok Bot is an AI assistant that answers messages, sends reminders, and does repetitive tasks. We don't promise a specific tool.",
+      question: "Will you leave something running?",
+      answer: "Yes, a guided first automation, if the scope allows it.",
     },
     {
-      question: "Do I have to pay extra subscriptions?",
-      answer: "Licenses, third-party subscriptions, and API usage are not included, unless stated.",
+      question: "Are there extra costs?",
+      answer: "External licenses or subscriptions are separate. We tell you beforehand.",
     },
     {
-      question: "Does the advisory include implementation?",
-      answer:
-        "It depends on the package. The Business Automation Session includes guided implementation of a first automation if the scope and the tools allow it. The full technical implementation is Business Setup.",
-    },
-    {
-      question: "Will you leave an automation running?",
-      answer:
-        "The session includes guided implementation of a first automation if the scope and the tools allow it. The full implementation is Business Setup. It is not a guarantee of savings.",
-    },
-    {
-      question: "How long does an implementation take?",
-      answer: "It depends on the process and the package. We don't promise a fixed timeline.",
-    },
-    {
-      question: "Can I hire only one advisory?",
-      answer: "Yes. You can start with Discovery or the Business Automation Session, without monthly accompaniment.",
-    },
-    {
-      question: "What happens after the 7 days?",
-      answer: `Those 7 days of accompaniment are on WhatsApp, ${SUPPORT_HOURS.en}. If you want to continue, monthly accompaniment is a separate package. Write to us and we'll tell you the details.`,
-    },
-    {
-      question: "Can I hire monthly support?",
-      answer:
-        "Yes. Monthly accompaniment is a separate package: optimization, support within the scope, recommendations, and follow-up.",
-    },
-    {
-      question: "What do I need to prepare?",
-      answer: "An example of the current process, the tools you use, and the main problem.",
-    },
-    {
-      question: "What is the 15-minute call for?",
-      answer:
-        "To review your case and tell you whether the session makes sense. It lasts 15 minutes, on WhatsApp or a call. It has no cost and it is not an implementation.",
+      question: "What should I bring?",
+      answer: "The form filled in and your accounts open. No passwords.",
     },
     {
       question: "How much does it cost?",
-      answer: "Write to us on WhatsApp and we'll send you the details for your business.",
+      answer: "Write to us on WhatsApp and we'll send the details for your business.",
     },
   ],
 } as const;
-
-export type NicheId = "clinicas" | "tiendas" | "servicios";
 
 export function landingCopy(lang: Lang) {
   return { ...copy[lang], faq: [...faq[lang]] };
@@ -711,105 +422,75 @@ export function landingCopy(lang: Lang) {
 
 export type LandingCopy = ReturnType<typeof landingCopy>;
 
+export type NicheId = "clinicas" | "tiendas" | "servicios";
+
 const niches = {
   es: {
     clinicas: {
       kicker: "Clínicas en Costa Rica",
       title: "Automatización de WhatsApp para clínicas en Costa Rica",
       description:
-        "Te ayudamos a ordenar las consultas de citas por WhatsApp en clínicas de Costa Rica. Ejemplo ilustrativo, sin prometer un resultado.",
+        "Te ayudamos a ordenar las consultas de citas por WhatsApp en clínicas de Costa Rica. Ejemplo ilustrativo.",
       metaTitle: "Automatización de WhatsApp para clínicas en Costa Rica",
       metaDescription:
-        "Consultoría de inteligencia artificial para clínicas en Costa Rica. Un ejemplo ilustrativo de citas por WhatsApp y un siguiente paso por mensaje.",
+        "Consultoría de inteligencia artificial para clínicas en Costa Rica. Un ejemplo ilustrativo de citas por WhatsApp.",
       h1: "Tu clínica puede responder las citas sin que vos estés en el chat.",
-      body: "Este ejemplo muestra un camino ilustrativo: alguien pregunta si hay citas, el asistente responde según las reglas y la persona elige. No es un cliente real ni un resultado prometido.",
-      points: [
-        "El asistente usa las reglas de horarios del negocio.",
-        "El cliente elige y recibe una confirmación o instrucciones.",
-        "Una persona entra cuando la regla lo pide.",
-      ],
+      problem: "Preguntan por WhatsApp si hay citas, a toda hora.",
+      solution: "El asistente responde horarios y confirma la cita.",
     },
     tiendas: {
       kicker: "Tiendas en Costa Rica",
       title: "Automatización de WhatsApp para tiendas en Costa Rica",
-      description:
-        "Te ayudamos a atender preguntas de productos, tallas y entregas en tiendas de Costa Rica. Ejemplo ilustrativo.",
+      description: "Te ayudamos a atender preguntas de productos, tallas y entregas en tiendas de Costa Rica.",
       metaTitle: "Automatización de WhatsApp para tiendas en Costa Rica",
       metaDescription:
-        "Implementación de IA para tiendas y pymes en Costa Rica. Un ejemplo ilustrativo de preguntas frecuentes, sin un resultado prometido.",
-      h1: "Tu tienda puede contestar lo repetido y pasar a una persona cuando hace falta.",
-      body: "Este ejemplo muestra un camino ilustrativo para una tienda o boutique: preguntas de productos, tallas, disponibilidad y entregas, datos de quien está interesado, y un paso a una persona cuando hace falta.",
-      points: [
-        "Las respuestas salen de la información que el negocio ya usa.",
-        "Se anotan los datos de quien pregunta.",
-        "Una persona sigue la conversación cuando la regla lo pide.",
-      ],
+        "Implementación de IA para tiendas y pymes en Costa Rica. Un ejemplo ilustrativo de preguntas frecuentes.",
+      h1: "Tu tienda puede contestar lo repetido y anotar a quien pregunta.",
+      problem: "Las mismas preguntas de tallas, precios y entregas.",
+      solution: "Responde con el catálogo y anota a los interesados.",
     },
     servicios: {
       kicker: "Negocios de servicios en Costa Rica",
       title: "Automatización para negocios de servicios en Costa Rica",
-      description:
-        "Te ayudamos con recordatorios, seguimiento de cotizaciones y clasificación de consultas. Ejemplo ilustrativo para negocios de servicios en Costa Rica.",
+      description: "Te ayudamos con recordatorios y seguimiento de cotizaciones en negocios de servicios.",
       metaTitle: "Automatización para negocios de servicios en Costa Rica",
       metaDescription:
-        "Consultoría de automatización para negocios de servicios en Costa Rica. Un ejemplo ilustrativo de citas, cotizaciones y consultas.",
-      h1: "Tu negocio de servicios puede recordar citas y dar seguimiento sin depender de la memoria.",
-      body: "Este ejemplo muestra un camino ilustrativo: un recordatorio de la cita, un seguimiento después de la cotización y una clasificación de las consultas. No es un cliente real.",
-      points: [
-        "El recordatorio sale según cómo agendan hoy.",
-        "La cotización sin respuesta tiene un seguimiento.",
-        "Las consultas se separan para que una persona vea las que lo necesitan.",
-      ],
+        "Consultoría de automatización para negocios de servicios en Costa Rica. Un ejemplo ilustrativo de citas y cotizaciones.",
+      h1: "Tu negocio de servicios puede recordar citas y dar seguimiento.",
+      problem: "Citas que se olvidan y cotizaciones sin seguimiento.",
+      solution: "Manda recordatorios y da seguimiento a cada cotización.",
     },
   },
   en: {
     clinicas: {
       kicker: "Clinics in Costa Rica",
       title: "WhatsApp automation for clinics in Costa Rica",
-      description:
-        "We help clinics in Costa Rica organize appointment questions on WhatsApp. An illustrative example, with no promised result.",
+      description: "We help clinics in Costa Rica handle appointment questions on WhatsApp. An illustrative example.",
       metaTitle: "WhatsApp automation for clinics in Costa Rica",
-      metaDescription:
-        "AI consulting for clinics in Costa Rica. An illustrative example of appointments on WhatsApp, and a next step by message.",
+      metaDescription: "AI consulting for clinics in Costa Rica. An illustrative example of appointments on WhatsApp.",
       h1: "Your clinic can answer appointment questions without you staying in the chat.",
-      body: "This example shows an illustrative path: someone asks if there are appointments, the assistant answers according to the rules, and the person chooses. It is not a real client or a promised result.",
-      points: [
-        "The assistant uses the hour rules you define.",
-        "The customer chooses and receives a confirmation or instructions.",
-        "A person steps in when the rule asks for it.",
-      ],
+      problem: "People ask on WhatsApp, at any hour, whether there are appointments.",
+      solution: "The assistant answers the hours and confirms the appointment.",
     },
     tiendas: {
       kicker: "Shops in Costa Rica",
       title: "WhatsApp automation for shops in Costa Rica",
-      description:
-        "We help shops in Costa Rica handle questions about products, sizes, and delivery. An illustrative example.",
+      description: "We help shops in Costa Rica handle questions about products, sizes, and delivery.",
       metaTitle: "WhatsApp automation for shops in Costa Rica",
-      metaDescription:
-        "AI implementation for shops and small businesses in Costa Rica. An illustrative example of frequent questions, with no promised result.",
-      h1: "Your shop can answer what repeats and hand off to a person when needed.",
-      body: "This example shows an illustrative path for a shop or boutique: questions about products, sizes, availability, and delivery, details from the person who is interested, and a handoff when needed.",
-      points: [
-        "Answers come from the information you already use.",
-        "The details of the person asking are saved.",
-        "A person continues the conversation when the rule asks for it.",
-      ],
+      metaDescription: "AI implementation for shops in Costa Rica. An illustrative example of frequent questions.",
+      h1: "Your shop can answer what repeats and note who is asking.",
+      problem: "The same questions about sizes, prices, and delivery.",
+      solution: "It answers from the catalog and notes who is interested.",
     },
     servicios: {
       kicker: "Service businesses in Costa Rica",
       title: "Automation for service businesses in Costa Rica",
-      description:
-        "We help with reminders, quote follow-up, and sorting questions. An illustrative example for service businesses in Costa Rica.",
+      description: "We help service businesses with reminders and quote follow-up.",
       metaTitle: "Automation for service businesses in Costa Rica",
-      metaDescription:
-        "Automation consulting for service businesses in Costa Rica. An illustrative example of appointments, quotes, and questions.",
-      h1: "Your service business can remember appointments and follow up without relying on memory.",
-      body: "This example shows an illustrative path: an appointment reminder, a follow-up after a quote, and a way to sort questions. It is not a real client.",
-      points: [
-        "The reminder follows how you book today.",
-        "A quote with no reply gets a follow-up.",
-        "Questions are separated so a person sees the ones that need them.",
-      ],
+      metaDescription: "Automation consulting for service businesses in Costa Rica. An illustrative example.",
+      h1: "Your service business can remember appointments and follow up.",
+      problem: "Appointments get forgotten and quotes get no follow-up.",
+      solution: "It sends reminders and follows up on each quote.",
     },
   },
 } as const;
