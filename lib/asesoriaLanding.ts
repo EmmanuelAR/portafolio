@@ -11,13 +11,6 @@ export const EMMANUEL_PHOTO = {
 /** Instagram reel shown once, in the hero. No query string. */
 export const HERO_VIDEO_URL = "https://www.instagram.com/reel/Df3oZighBw8/";
 
-export const HERO_VIDEO_POSTER = {
-  src: "/asesorias/reel-df3oZighBw8.jpg",
-  alt: "Miniatura del reel: Emmanuel dice «Vos no tenés un negocio. Tenés un trabajo.»",
-  width: 720,
-  height: 1280,
-} as const;
-
 /** Cases stay in code and off the page until Wilson Barbershop and Cerebox authorize publication. */
 export const SHOW_CASES = false;
 
