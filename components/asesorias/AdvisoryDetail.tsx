@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { LanguageProvider, useLang, useLinkWithLang, type Lang } from "@/lib/i18n";
@@ -16,7 +16,111 @@ import { trackMeta } from "@/lib/metaPixel";
 import SiteChrome from "../SiteChrome";
 
 const LANDING_SLUG = "el-empleado-que-no-se-cansa";
+const INSTAGRAM_POST = "https://www.instagram.com/p/Df3oZighBw8/";
+const EMBED_SRC = "https://www.instagram.com/embed.js";
+const REEL_POSTER = "/asesorias/reel-df3oZighBw8.jpg";
+const REEL_ALT =
+  "Miniatura del reel: Emmanuel dice «Vos no tenés un negocio. Tenés un trabajo.»";
 const PORTRAIT = "/asesorias/emmanuel-asesoria.jpg";
+
+declare global {
+  interface Window {
+    instgrm?: {
+      Embeds?: {
+        process?: () => void;
+      };
+    };
+  }
+}
+
+function InstagramReel({ lang }: { lang: Lang }) {
+  const slotRef = useRef<HTMLDivElement>(null);
+  const reelLabel = lang === "en" ? "Watch the reel on Instagram" : "Ver el reel en Instagram";
+
+  useEffect(() => {
+    const slot = slotRef.current;
+    if (!slot || typeof IntersectionObserver === "undefined") return;
+
+    let cancelled = false;
+    const process = () => {
+      if (cancelled) return;
+      window.instgrm?.Embeds?.process?.();
+    };
+
+    const load = () => {
+      const existing = document.querySelector<HTMLScriptElement>(`script[src="${EMBED_SRC}"]`);
+      if (existing) {
+        if (window.instgrm?.Embeds?.process) process();
+        else existing.addEventListener("load", process, { once: true });
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = EMBED_SRC;
+      script.async = true;
+      script.addEventListener("load", process, { once: true });
+      document.body.appendChild(script);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      load();
+    });
+    observer.observe(slot);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, []);
+
+  return (
+    <div ref={slotRef} className="@container mx-auto mt-8 w-full max-w-[540px]">
+      <div className="flex min-h-[calc(100cqw*16/9)] w-full items-center justify-center">
+        <blockquote
+          className="instagram-media w-full not-italic"
+          data-instgrm-permalink={INSTAGRAM_POST}
+          data-instgrm-version="14"
+        >
+          <a
+            href={INSTAGRAM_POST}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={reelLabel}
+            className="relative block overflow-hidden rounded-[4px] bg-ink no-underline"
+          >
+            <Image
+              src={REEL_POSTER}
+              alt={REEL_ALT}
+              width={720}
+              height={1280}
+              sizes="(min-width: 540px) 540px, 100vw"
+              className="aspect-[9/16] h-auto w-full object-cover"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            >
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-paper/90 text-ink">
+                <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </span>
+          </a>
+        </blockquote>
+      </div>
+      <a
+        href={INSTAGRAM_POST}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 inline-block text-sm text-ink/55 underline underline-offset-4"
+      >
+        @ear.dev
+      </a>
+    </div>
+  );
+}
 
 function WhatsAppButton({ href, label }: { href: string; label: string }) {
   return (
@@ -178,6 +282,8 @@ function DetailInner({
         <div className="mt-5 w-full max-w-sm">
           <WhatsAppButton href={wa} label={copy.whatsappCta} />
         </div>
+
+        {isLanding && <InstagramReel lang={lang} />}
 
         {isLanding ? (
           <>

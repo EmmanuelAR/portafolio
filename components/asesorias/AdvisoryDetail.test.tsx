@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import AdvisoryDetail from "./AdvisoryDetail";
 import { routeAdvisories } from "@/lib/advisoryRouting";
@@ -10,7 +10,44 @@ const WA =
   "https://wa.me/50684339541?text=Hola%2C%20vengo%20por%20El%20empleado%20que%20no%20se%20cansa";
 const WA_EN =
   "https://wa.me/50684339541?text=Hi%2C%20I'm%20here%20for%20The%20employee%20who%20never%20gets%20tired";
+const INSTAGRAM_POST = "https://www.instagram.com/p/Df3oZighBw8/";
+const EMBED_SRC = "https://www.instagram.com/embed.js";
+const REEL_POSTER = "/asesorias/reel-df3oZighBw8.jpg";
+const REEL_ALT = /Miniatura del reel/;
 const PIXEL_ID = "123456789012345";
+
+type EmbedObserver = {
+  callback: IntersectionObserverCallback;
+};
+
+function installIntersectionObserver() {
+  const observers: EmbedObserver[] = [];
+  class IO implements IntersectionObserver {
+    readonly root = null;
+    readonly rootMargin = "";
+    readonly thresholds = [];
+    constructor(readonly callback: IntersectionObserverCallback) {
+      observers.push(this);
+    }
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  }
+  vi.stubGlobal("IntersectionObserver", IO);
+  return observers;
+}
+
+function intersect(observer: EmbedObserver) {
+  act(() => {
+    observer.callback(
+      [{ isIntersecting: true } as IntersectionObserverEntry],
+      observer as unknown as IntersectionObserver
+    );
+  });
+}
 const GROK_ES =
   "Grok Bot es un asistente con inteligencia artificial que contesta mensajes, manda recordatorios y hace tareas repetidas por vos.";
 const PROMISE_ES =
@@ -38,6 +75,8 @@ beforeEach(() => {
   setNavigatorLanguage("en-US");
   delete process.env.NEXT_PUBLIC_META_PIXEL_ID;
   delete window.fbq;
+  delete window.instgrm;
+  document.querySelectorAll(`script[src="${EMBED_SRC}"]`).forEach((node) => node.remove());
   window.history.pushState({}, "", "/asesorias/el-empleado-que-no-se-cansa");
 });
 
@@ -56,7 +95,34 @@ test("spanish landing shows the short offer and three identical WhatsApp links",
   const grok = screen.getAllByText(GROK_ES)[0];
   const promise = screen.getByText(PROMISE_ES);
   expect(document.querySelector("video")).toBeNull();
-  expect(document.querySelector("blockquote")).toBeNull();
+  const quote = document.querySelector("blockquote.instagram-media");
+  expect(quote).not.toBeNull();
+  expect(document.querySelectorAll("blockquote.instagram-media")).toHaveLength(1);
+  expect(quote).toHaveAttribute("data-instgrm-permalink", INSTAGRAM_POST);
+  expect(quote).toHaveAttribute("data-instgrm-version", "14");
+  const fallback = screen.getByRole("link", { name: "@ear.dev" });
+  expect(quote!.parentElement!.parentElement).toContainElement(fallback);
+  expect(quote).not.toContainElement(fallback);
+  expect(fallback).toHaveAttribute("href", INSTAGRAM_POST);
+  expect(fallback).toHaveAttribute("target", "_blank");
+  expect(fallback).toHaveAttribute("rel", "noopener noreferrer");
+  expect(fallback.className).not.toMatch(/\bbtn\b/);
+  const reel = screen.getByRole("link", { name: "Ver el reel en Instagram" });
+  expect(quote).toContainElement(reel);
+  expect(reel).toHaveAttribute("href", INSTAGRAM_POST);
+  expect(reel).toHaveAttribute("target", "_blank");
+  expect(reel).toHaveAttribute("rel", "noopener noreferrer");
+  expect(reel.className).not.toMatch(/\bbtn\b/);
+  const poster = screen.getByRole("img", { name: REEL_ALT });
+  expect(reel).toContainElement(poster);
+  expect(decodeURIComponent(poster.getAttribute("src") ?? "")).toContain(REEL_POSTER);
+  expect(reel.querySelector("svg")).not.toBeNull();
+  const slot = quote!.parentElement;
+  expect(slot?.className).toContain("min-h-[calc(100cqw*16/9)]");
+  expect(slot?.parentElement?.className).toContain("mx-auto");
+  expect(slot?.parentElement?.className).toContain("max-w-[540px]");
+  expect(document.body.innerHTML).not.toMatch(/el-empleado-que-no-se-cansa\.(mp4|jpg)|video\/mp4/);
+  expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
 
   const ctas = screen.getAllByRole("link", { name: "Escribime por WhatsApp" });
   expect(ctas).toHaveLength(3);
@@ -78,7 +144,8 @@ test("spanish landing shows the short offer and three identical WhatsApp links",
   follows(title, grok);
   follows(grok, promise);
   follows(promise, ctas[0]);
-  follows(ctas[0], industries);
+  follows(ctas[0], quote!);
+  follows(quote!, industries);
   follows(industries, steps);
   follows(steps, ctas[1]);
   follows(ctas[1], bio);
@@ -160,6 +227,9 @@ test("the WhatsApp buttons and the disclaimer are in the server HTML", () => {
   );
   expect(html).toContain(GROK_ES);
   expect(html).toContain(PROMISE_ES);
+  expect(html).toContain(INSTAGRAM_POST);
+  expect(html).toContain("Ver el reel en Instagram");
+  expect(html).toContain("Vos no tenés un negocio");
   expect(html).not.toContain("Ejemplos de tareas");
   expect(html).not.toMatch(/pain points/i);
   expect(html).not.toMatch(/por vida/);
@@ -253,6 +323,82 @@ test("english keeps the same WhatsApp link and the translated landing", () => {
   expect(screen.getByText("What if I get stuck afterward?")).toBeInTheDocument();
   expect(screen.getByText(/not included in the session/)).toBeInTheDocument();
   expect(document.querySelector("video")).toBeNull();
+  const quote = document.querySelector("blockquote.instagram-media");
+  expect(quote).toHaveAttribute("data-instgrm-permalink", INSTAGRAM_POST);
+  const profile = screen.getByRole("link", { name: "@ear.dev" });
+  expect(quote!.parentElement!.parentElement).toContainElement(profile);
+  expect(profile).toHaveAttribute("href", INSTAGRAM_POST);
+  const reel = screen.getByRole("link", { name: "Watch the reel on Instagram" });
+  expect(quote).toContainElement(reel);
+  expect(reel).toHaveAttribute("href", INSTAGRAM_POST);
+  expect(reel).toHaveAttribute("target", "_blank");
+  expect(reel).toHaveAttribute("rel", "noopener noreferrer");
+  expect(reel.className).not.toMatch(/\bbtn\b/);
+  expect(decodeURIComponent(screen.getByRole("img", { name: REEL_ALT }).getAttribute("src") ?? "")).toContain(
+    REEL_POSTER
+  );
+  const englishCtas = screen.getAllByRole("link", { name: "Message me on WhatsApp" });
+  follows(englishCtas[0], quote!);
+  follows(quote!, screen.getByRole("heading", { name: "Examples by industry" }));
+  expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
+});
+
+test("instagram embed.js loads once when the reel scrolls into view and then processes", () => {
+  const observers = installIntersectionObserver();
+  const process = vi.fn();
+  window.instgrm = { Embeds: { process } };
+
+  const first = render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
+  expect(observers).toHaveLength(1);
+
+  act(() => {
+    observers[0].callback(
+      [{ isIntersecting: false } as IntersectionObserverEntry],
+      observers[0] as unknown as IntersectionObserver
+    );
+  });
+  expect(document.querySelector(`script[src="${EMBED_SRC}"]`)).toBeNull();
+
+  intersect(observers[0]);
+  const script = document.querySelector<HTMLScriptElement>(`script[src="${EMBED_SRC}"]`);
+  expect(script).not.toBeNull();
+  expect(script?.async).toBe(true);
+  expect(process).not.toHaveBeenCalled();
+
+  act(() => {
+    script!.dispatchEvent(new Event("load"));
+  });
+  expect(process).toHaveBeenCalledTimes(1);
+  first.unmount();
+
+  const observersBefore = observers.length;
+  render(<AdvisoryDetail advisory={advisory} lang="en" />);
+  expect(observers.length).toBeGreaterThan(observersBefore);
+  intersect(observers[observers.length - 1]);
+  expect(document.querySelectorAll(`script[src="${EMBED_SRC}"]`)).toHaveLength(1);
+  expect(process).toHaveBeenCalledTimes(2);
+  expect(document.documentElement.innerHTML).not.toContain("connect.facebook.net");
+  expect(document.body.innerHTML).not.toContain(PIXEL_ID);
+});
+
+test("reel poster stays in the blockquote after embed.js processes", () => {
+  const observers = installIntersectionObserver();
+  window.instgrm = { Embeds: { process: vi.fn() } };
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+
+  intersect(observers[0]);
+  const script = document.querySelector<HTMLScriptElement>(`script[src="${EMBED_SRC}"]`);
+  act(() => {
+    script!.dispatchEvent(new Event("load"));
+  });
+
+  const quote = document.querySelector("blockquote.instagram-media");
+  const reel = screen.getByRole("link", { name: "Ver el reel en Instagram" });
+  expect(quote).toContainElement(reel);
+  expect(screen.getByRole("img", { name: REEL_ALT })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "@ear.dev" })).toBeInTheDocument();
+  expect(document.querySelectorAll("a.btn")).toHaveLength(3);
 });
 
 test("person json-ld sameAs points instagram at ear.dev", () => {
