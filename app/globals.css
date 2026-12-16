@@ -824,6 +824,31 @@ html:not(.js) .asesorias .faq-icon {
 .asesorias .band-ink .text-secondary {
   color: var(--asesoria-secondary-on-dark);
 }
+/* Final CTA — celeste mark on black; dots stay behind copy. */
+.asesorias .final-cta .scroll-reveal-mark,
+.asesorias .final-cta .hl {
+  background-image: linear-gradient(var(--asesoria-cta), var(--asesoria-cta));
+  color: var(--asesoria-cta-ink);
+}
+.asesorias .final-cta-dots {
+  z-index: 0;
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .asesorias .final-cta [data-sr-word] {
+    opacity: 0.12;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asesorias .final-cta-dots {
+    display: none;
+  }
+  .asesorias .final-cta [data-sr-word] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
 .asesorias .btn-cta {
   background: var(--asesoria-cta);
   color: var(--asesoria-cta-ink);

@@ -8,7 +8,6 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import Link from "next/link";
 import { Accordion } from "@base-ui/react/accordion";
 import { useLang, type Lang } from "@/lib/i18n";
 import { whatsappUrl } from "@/lib/asesorias";
@@ -36,6 +35,7 @@ import ProblemsSection from "./ProblemsSection";
 import SessionSection from "./SessionSection";
 import StartSection from "./StartSection";
 import GrokSection from "./GrokSection";
+import FinalCtaSection from "./FinalCtaSection";
 import Testimonials from "./Testimonials";
 
 const CTA = "btn btn-cta w-full sm:w-auto";
@@ -237,30 +237,12 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
         </div>
       </Band>
 
-      <Band id="cta-final" tone="ink" reveal>
-        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-x-16">
-          <div>
-            <p className="mono-label">{copy.finalKicker}</p>
-            <SectionTitle className="mt-4">{copy.finalTitle}</SectionTitle>
-            <p className="mt-5 max-w-[42ch] text-lg leading-relaxed">{copy.finalBody}</p>
-          </div>
-          <div className="mt-8 lg:mt-0">
-            <Wa href={href("hero")} label={copy.primaryCta} buttonId="final_primary" location="final" className={CTA} />
-          </div>
-        </div>
-        <ul className="mt-16 max-w-[65ch] space-y-3 text-sm leading-relaxed text-quiet">
-          {disclaimers.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-        <Link
-          href="/material"
-          rel="nofollow"
-          className="mt-4 inline-flex min-h-11 min-w-11 items-center text-sm text-quiet underline underline-offset-4"
-        >
-          Material
-        </Link>
-      </Band>
+      <FinalCtaSection
+        copy={copy}
+        lang={lang}
+        disclaimers={disclaimers}
+        whatsappHref={href("hero")}
+      />
       <StickyBar href={href("hero")} label={copy.primaryCta} />
     </main>
   );
