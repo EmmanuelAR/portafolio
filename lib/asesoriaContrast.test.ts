@@ -33,6 +33,25 @@ test("asesorías color pairs clear 4.5:1", () => {
   }
 });
 
+function mixOn(inkHex: string, background: string, percent: number): string {
+  const channel = (hex: string, start: number) => parseInt(hex.slice(start, start + 2), 16);
+  const mix = (start: number) =>
+    Math.round((percent / 100) * channel(inkHex, start) + (1 - percent / 100) * channel(background, start));
+  return [1, 3, 5].map((start) => mix(start).toString(16).padStart(2, "0")).join("");
+}
+
+test("problem numbers are quieter than body text and stronger than a faint wash", () => {
+  const css = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
+  const rule = css.match(/\.problem-num \{[^}]+\}/)?.[0] ?? "";
+  expect(rule).toContain("color-mix(in srgb, var(--asesoria-ink) 40%, transparent)");
+  const mist = "#f7f7f8";
+  const ink = "#0a0a0a";
+  const number = `#${mixOn(ink, mist, 40)}`;
+  const faint = `#${mixOn(ink, mist, 18)}`;
+  expect(contrast(number, mist)).toBeGreaterThan(contrast(faint, mist));
+  expect(contrast(number, mist)).toBeLessThan(contrast("#444444", mist));
+});
+
 test("asesorías tokens use the ear.dev blue and drop the green button", () => {
   const css = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
   const block = css.slice(css.indexOf("Asesorías palette"));

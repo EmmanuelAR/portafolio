@@ -97,6 +97,27 @@ test("the landing follows the numbered order and hides cases", () => {
   expect(screen.queryByRole("link", { name: /llamada exploratoria de 15/i })).not.toBeInTheDocument();
 });
 
+test("the mobile hero puts the copy before the reel and desktop keeps two columns", () => {
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  const hero = document.getElementById("hero");
+  expect(hero?.querySelector(".mono-label")?.className).toContain("order-1");
+  const heading = screen.getByRole("heading", { level: 1 });
+  expect(heading.className).toContain("order-2");
+  const subtitle = screen.getByText(/Sin que tengás que programar/).parentElement;
+  expect(subtitle?.className).toContain("order-3");
+  expect(subtitle?.className).toContain("lg:mt-6");
+  const primary = screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" })[0];
+  expect(primary.parentElement?.className).toContain("order-4");
+  const included = screen.getByRole("link", { name: "Ver qué incluye la asesoría" });
+  expect(included.parentElement?.className).toContain("order-5");
+  expect(included.parentElement?.className).toContain("lg:mt-3");
+  const reel = hero?.querySelector("blockquote.instagram-media");
+  expect(reel?.parentElement?.parentElement?.className).toContain("order-6");
+  expect(reel?.parentElement?.parentElement?.className).toContain("lg:order-none");
+  expect(reel?.parentElement?.parentElement?.className).toContain("lg:mt-0");
+  expect(document.querySelector("main .h-24")).toBeNull();
+});
+
 test("the desktop hero gives the copy about 60% and centers it on the reel", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
   const grid = document.querySelector("#hero .grid");
@@ -450,6 +471,36 @@ test("faq answers open and close from the question button", () => {
   expect(
     screen.getByRole("link", { name: "¿Tenés otra pregunta? Escribinos por WhatsApp →" })
   ).toBeInTheDocument();
+});
+
+test("demo cards fill the mobile row, snap, and stay in sync with the chat", () => {
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  const tablist = screen.getByRole("tablist", { name: "Ejemplos" });
+  expect(tablist.className).toContain("snap-x");
+  expect(tablist.className).toContain("snap-mandatory");
+  const clinic = screen.getByRole("tab", { name: /Clínica dental/ });
+  expect(clinic.className).toContain("basis-full");
+  expect(clinic.className).toContain("snap-start");
+  expect(clinic.className).not.toContain("min-w-[17rem]");
+  expect(screen.getByText("1 / 3")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("tab", { name: /Tienda o boutique/ }));
+  expect(screen.getByText("2 / 3")).toBeInTheDocument();
+  expect(screen.getByText("Hola, ¿la talla M en negro está disponible?")).toBeInTheDocument();
+  fireEvent.keyDown(screen.getByRole("tab", { name: /Tienda o boutique/ }), { key: "ArrowRight" });
+  expect(screen.getByRole("tab", { name: /Negocio de servicios/ })).toHaveAttribute("aria-selected", "true");
+  expect(screen.getByText("3 / 3")).toBeInTheDocument();
+});
+
+test("Business Setup is a 44px touch target in both languages", () => {
+  const { unmount } = render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  const es = screen.getByRole("link", { name: "Business Setup" });
+  expect(es).toHaveAttribute("href", "#pkg-setup");
+  expect(es.className).toContain("min-h-11");
+  unmount();
+  render(<AdvisoryDetail advisory={advisory} lang="en" />);
+  const en = screen.getByRole("link", { name: "Business Setup" });
+  expect(en).toHaveAttribute("href", "#pkg-setup");
+  expect(en.className).toContain("min-h-11");
 });
 
 test("the chat example keeps the full transcript and can switch niche", () => {

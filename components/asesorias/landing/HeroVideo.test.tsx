@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { HERO_VIDEO_URL } from "@/lib/asesoriaLanding";
 import HeroVideo from "./HeroVideo";
 
@@ -66,4 +66,16 @@ test("the hero reel is the official instagram embed on the first paint", () => {
   expect(process.mock.calls.length).toBeGreaterThan(callsAfterMount);
 
   delete view.instgrm;
+});
+
+test("the instagram iframe keeps the descriptive title", async () => {
+  render(<HeroVideo label="Ver el reel en Instagram" title={TITLE} />);
+  const host = document.querySelector("blockquote.instagram-media")?.parentElement;
+  expect(host).toBeTruthy();
+  const frame = document.createElement("iframe");
+  host?.appendChild(frame);
+  await waitFor(() => expect(frame).toHaveAttribute("title", TITLE));
+  frame.title = "";
+  host?.appendChild(document.createElement("span"));
+  await waitFor(() => expect(frame).toHaveAttribute("title", TITLE));
 });

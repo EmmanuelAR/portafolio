@@ -233,7 +233,7 @@ body {
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: color-mix(in srgb, var(--asesoria-ink) 18%, transparent);
+  color: color-mix(in srgb, var(--asesoria-ink) 40%, transparent);
 }
 .problem-rule {
   display: block;
@@ -879,6 +879,23 @@ html:not(.js) .asesorias .faq-icon {
 }
 .asesorias section[id] {
   scroll-margin-top: 5.5rem;
+}
+/* On a phone, the closing button has to stay below the fixed header at the
+   end of the scroll. The notes and footer sit under it, so the section's
+   bottom padding stays short. */
+@media (max-width: 639px) {
+  .asesorias #cta-final .shell {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .asesorias #cta-final .final-cta-notes {
+    margin-top: 2rem;
+  }
+  .asesorias #cta-final .final-cta-bar {
+    margin-top: 1.5rem;
+  }
+  .asesorias #cta-final .final-cta-action {
+    scroll-margin-top: 6rem;
+  }
 }
 /* Cómo empezar — Magic UI / React Bits / Aceternity adaptations */
 .asesorias .start-steps-shell {
