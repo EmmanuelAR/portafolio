@@ -204,7 +204,7 @@ function ExcludeLine({
       {before}
       <a
         href="#pkg-setup"
-        className="inline-flex items-center gap-1 font-medium text-ink no-underline"
+        className="inline-flex min-h-11 items-center gap-1 font-medium text-ink no-underline"
         onClick={onSetupClick}
       >
         {marker}

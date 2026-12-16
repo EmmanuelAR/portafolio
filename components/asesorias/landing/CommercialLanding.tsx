@@ -148,14 +148,18 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
       <Band id="hero" tone="paper" shellClassName="pb-20 pt-[4.75rem] sm:pb-32 sm:pt-32 lg:pb-40">
         <div className="grid items-start lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center lg:gap-x-16">
           <div className="contents lg:flex lg:flex-col">
-            <p className="mono-label order-1 max-w-[36ch] lg:order-1 lg:max-w-none">{copy.kicker}</p>
+            <p className="mono-label order-1 max-w-[36ch] lg:max-w-none">{copy.kicker}</p>
             <h1
               ref={headlineRef}
-              className="order-2 mt-5 max-w-[16ch] text-[2rem] font-semibold leading-[1.12] tracking-brand text-balance sm:text-6xl lg:order-2 lg:max-w-none"
+              className="order-2 mt-5 max-w-[16ch] text-[2rem] font-semibold leading-[1.12] tracking-brand text-balance sm:text-6xl lg:max-w-none"
             >
               {HEADLINE_A[lang]}
             </h1>
-            <div className="order-3 mt-8 max-w-sm lg:order-4 lg:max-w-none">
+            <div className="order-3 mt-8 max-w-[42ch] lg:mt-6 lg:max-w-none">
+              <p className="text-lg leading-relaxed text-secondary">{copy.subtitle}</p>
+              <p className="mt-4 text-sm leading-relaxed text-quiet">{copy.support}</p>
+            </div>
+            <div className="order-4 mt-8 max-w-sm lg:max-w-none">
               <Wa
                 href={href("hero")}
                 label={copy.primaryCta}
@@ -164,11 +168,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
                 className={CTA}
               />
             </div>
-            <div className="order-5 mt-8 max-w-[42ch] lg:order-3 lg:mt-6 lg:max-w-none">
-              <p className="text-lg leading-relaxed text-secondary">{copy.subtitle}</p>
-              <p className="mt-4 text-sm leading-relaxed text-quiet">{copy.support}</p>
-            </div>
-            <div className="order-6 mt-8 max-w-sm lg:order-5 lg:mt-3 lg:max-w-none">
+            <div className="order-5 mt-8 max-w-sm lg:mt-3 lg:max-w-none">
               <a
                 href="#sesion"
                 className="btn btn-secondary w-full sm:w-auto"
@@ -184,7 +184,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
               </a>
             </div>
           </div>
-          <div className="order-4 mt-8 lg:order-none lg:mt-0">
+          <div className="order-6 mt-8 lg:order-none lg:mt-0">
             <HeroVideo label={copy.heroVideoLabel} title={copy.heroVideoTitle} />
           </div>
         </div>
@@ -259,7 +259,9 @@ function DemoPicker({ lang }: { lang: Lang }) {
   const copy = landingCopy(lang);
   const { replaceGroup } = useMarks();
   const root = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const programmaticScroll = useRef(false);
   const [active, setActive] = useState<NicheId>(() => readDemoParam() ?? "clinicas");
   const [autoplay, setAutoplay] = useState(true);
   const [inView, setInView] = useState(false);
@@ -329,6 +331,12 @@ function DemoPicker({ lang }: { lang: Lang }) {
       );
     }
   };
+  const selectRef = useRef(select);
+  const activeRef = useRef(active);
+  useEffect(() => {
+    selectRef.current = select;
+    activeRef.current = active;
+  });
 
   const onComplete = () => {
     if (!autoplay || reduced) return;
@@ -348,23 +356,82 @@ function DemoPicker({ lang }: { lang: Lang }) {
     event.preventDefault();
     const id = copy.demos[next].id;
     select(id, { track: true, fromUser: true });
-    tabRefs.current[next]?.focus();
+    tabRefs.current[next]?.focus({ preventScroll: true });
   };
+
+  useEffect(() => {
+    const node = scrollerRef.current;
+    const index = copy.demos.findIndex((demo) => demo.id === active);
+    const card = tabRefs.current[index];
+    if (!node || !card) return;
+    if (window.matchMedia("(min-width: 1024px)").matches) return;
+    const delta = card.getBoundingClientRect().left - node.getBoundingClientRect().left;
+    if (Math.abs(delta) < 2) return;
+    const reduce = window.matchMedia(REDUCED).matches;
+    programmaticScroll.current = true;
+    node.scrollTo({ left: node.scrollLeft + delta, behavior: reduce ? "auto" : "smooth" });
+    const timer = window.setTimeout(() => {
+      programmaticScroll.current = false;
+    }, reduce ? 0 : 480);
+    return () => {
+      window.clearTimeout(timer);
+      programmaticScroll.current = false;
+    };
+  }, [active, copy.demos]);
+
+  useEffect(() => {
+    const node = scrollerRef.current;
+    if (!node) return;
+    let timer = 0;
+    const sync = () => {
+      if (programmaticScroll.current) return;
+      if (window.matchMedia("(min-width: 1024px)").matches) return;
+      const origin = node.getBoundingClientRect().left;
+      let best = 0;
+      let bestDist = Number.POSITIVE_INFINITY;
+      tabRefs.current.forEach((card, index) => {
+        if (!card) return;
+        const dist = Math.abs(card.getBoundingClientRect().left - origin);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = index;
+        }
+      });
+      const demo = copy.demos[best];
+      if (!demo || demo.id === activeRef.current) return;
+      selectRef.current(demo.id, { track: false, fromUser: true });
+    };
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(sync, 80);
+    };
+    node.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      node.removeEventListener("scroll", onScroll);
+    };
+  }, [copy.demos]);
 
   const problemLabel = lang === "en" ? "Problem" : "Problema";
   const solutionLabel = lang === "en" ? "Solution" : "Solución";
   const panelId = `demo-panel-${active}`;
+  const activeIndex = Math.max(
+    0,
+    copy.demos.findIndex((demo) => demo.id === active)
+  );
 
   return (
     <div
       ref={root}
-      className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)] lg:gap-12 xl:gap-16"
+      className="mt-10 grid min-w-0 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)] lg:gap-12 xl:gap-16"
     >
-      <div
-        role="tablist"
-        aria-label={lang === "es" ? "Ejemplos" : "Examples"}
-        className="flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden"
-      >
+      <div className="min-w-0">
+        <div
+          ref={scrollerRef}
+          role="tablist"
+          aria-label={lang === "es" ? "Ejemplos" : "Examples"}
+          className="flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] lg:snap-none lg:flex-col lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden"
+        >
         {copy.demos.map((demo, index) => {
           const selected = active === demo.id;
           const tabId = `demo-tab-${demo.id}`;
@@ -380,7 +447,7 @@ function DemoPicker({ lang }: { lang: Lang }) {
               aria-selected={selected}
               aria-controls={panelId}
               tabIndex={selected ? 0 : -1}
-              className={`relative min-h-11 min-w-[17rem] shrink-0 overflow-hidden rounded-[4px] border p-5 text-left transition-colors lg:min-w-0 ${
+              className={`relative min-h-11 w-full max-w-full shrink-0 basis-full snap-start overflow-hidden rounded-[4px] border p-5 text-left transition-colors focus-visible:outline-offset-[-3px] lg:w-auto lg:max-w-none lg:basis-auto lg:snap-align-none ${
                 selected
                   ? "border-ink bg-[var(--asesoria-mist)]"
                   : "border-[var(--asesoria-line)] hover:border-ink"
@@ -409,6 +476,20 @@ function DemoPicker({ lang }: { lang: Lang }) {
           );
         })}
       </div>
+      <div className="mt-4 flex items-center justify-center gap-3 lg:hidden">
+        <div className="flex items-center gap-1.5" aria-hidden>
+          {copy.demos.map((demo) => (
+            <span
+              key={demo.id}
+              className={`block size-1.5 rounded-full ${active === demo.id ? "bg-ink" : "bg-ink/25"}`}
+            />
+          ))}
+        </div>
+        <p className="text-sm tabular-nums text-secondary" aria-live="polite">
+          {activeIndex + 1} / {copy.demos.length}
+        </p>
+      </div>
+      </div>
 
       <div
         role="tabpanel"
@@ -435,14 +516,25 @@ function DemoPicker({ lang }: { lang: Lang }) {
 
 function StickyBar({ href, label }: { href: string; label: string }) {
   const { count } = useMarks();
-  if (count === 0) return null;
+  const [covered, setCovered] = useState(false);
+
+  useEffect(() => {
+    const node = document.getElementById("cta-final");
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver((entries) => {
+      setCovered(
+        entries.some((entry) => entry.isIntersecting && entry.intersectionRect.height > 0)
+      );
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  if (count === 0 || covered) return null;
   return (
-    <>
-      <div className="h-24 sm:hidden" aria-hidden />
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-paper p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
-        <Wa href={href} label={label} buttonId="sticky_primary" location="sticky" className={CTA} />
-      </div>
-    </>
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-paper p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
+      <Wa href={href} label={label} buttonId="sticky_primary" location="sticky" className={CTA} />
+    </div>
   );
 }
 

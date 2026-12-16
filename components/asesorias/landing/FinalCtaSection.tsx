@@ -132,7 +132,10 @@ export default function FinalCtaSection({
             <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-secondary">{copy.finalBody}</p>
           </div>
 
-          <div className="mt-8 w-full sm:w-auto lg:mt-0 lg:justify-self-end">
+          <div
+            id="cta-final-action"
+            className="final-cta-action mt-8 w-full scroll-mt-28 sm:w-auto lg:mt-0 lg:justify-self-end"
+          >
             <ShimmerButton
               href={whatsappHref}
               target="_blank"
