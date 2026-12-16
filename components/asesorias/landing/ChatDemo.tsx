@@ -1,100 +1,355 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { REDUCED } from "@/lib/gsap";
-import { DEMO_REPLAY, demoScript, type DemoLine } from "@/lib/asesoriaDemo";
+import {
+  DEMO_CHAT,
+  DEMO_COMPOSER,
+  DEMO_REPLAY,
+  DEMO_STATUS,
+  demoScript,
+  demoStepCount,
+  type DemoLine,
+} from "@/lib/asesoriaDemo";
 import type { Lang } from "@/lib/i18n";
 import type { NicheId } from "@/lib/asesoriaLanding";
 
+const THEM_MS = 700;
+const TYPING_MS = 1000;
+const BOT_MS = 450;
+const CHECK_MS = 500;
+const COMPLETE_PAUSE_MS = 1600;
+
+type Props = {
+  lang: Lang;
+  id: NicheId;
+  /** Parent has scrolled the demos section into view. */
+  inView: boolean;
+  /** Bump to restart the active conversation. */
+  replayKey: number;
+  onReplay: () => void;
+  onProgress?: (ratio: number) => void;
+  onComplete?: () => void;
+};
+
 /**
- * A conversation that answers itself. Every line is in the DOM from the first
- * paint; motion only reveals it. Reduced motion shows the whole transcript.
+ * WhatsApp-style chat inside a phone frame. Lines stay in the DOM (sr-only until
+ * revealed) so the transcript remains accessible; motion only reveals them.
  */
 export default function ChatDemo({
   lang,
   id,
-}: {
-  lang: Lang;
-  id: NicheId;
-}) {
-  const lines = demoScript(lang, id);
-  const root = useRef<HTMLDivElement>(null);
+  inView,
+  replayKey,
+  onReplay,
+  onProgress,
+  onComplete,
+}: Props) {
+  const lines = useMemo(() => demoScript(lang, id), [lang, id]);
+  const chat = DEMO_CHAT[lang][id];
+  const status = DEMO_STATUS[lang];
+  const totalSteps = useMemo(() => demoStepCount(lang, id), [lang, id]);
+
+  const listRef = useRef<HTMLDivElement>(null);
+  const onProgressRef = useRef(onProgress);
+  const onCompleteRef = useRef(onComplete);
+
   const [shown, setShown] = useState(0);
-  const [play, setPlay] = useState(0);
+  const [typing, setTyping] = useState(false);
+  const [checks, setChecks] = useState(0);
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    const reduced = window.matchMedia(REDUCED).matches;
-    if (reduced) {
-      // The transcript is already in the DOM; this only unhides it.
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- matchMedia is read after hydration
-      setShown(lines.length);
+    onProgressRef.current = onProgress;
+    onCompleteRef.current = onComplete;
+  }, [onProgress, onComplete]);
+
+  useEffect(() => {
+    const mq = window.matchMedia(REDUCED);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- matchMedia after hydration
+    setReduced(mq.matches);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    onProgressRef.current?.(0);
+    if (!inView) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reset when out of view
+      setShown(0);
+      setTyping(false);
+      setChecks(0);
       return;
     }
 
-    let timer = 0;
-    let step = 0;
-    const start = () => {
-      setShown(0);
-      step = 0;
-      timer = window.setInterval(() => {
-        step += 1;
-        setShown(step);
-        if (step >= lines.length) window.clearInterval(timer);
-      }, 650);
-    };
-
-    const node = root.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      start();
-      return () => window.clearInterval(timer);
+    if (reduced) {
+      setShown(lines.length);
+      setTyping(false);
+      setChecks(lines.filter((l) => l.from === "bot").length);
+      onProgressRef.current?.(1);
+      const done = window.setTimeout(() => onCompleteRef.current?.(), COMPLETE_PAUSE_MS);
+      return () => window.clearTimeout(done);
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        start();
-      },
-      { threshold: 0.4 }
-    );
-    observer.observe(node);
-    return () => {
-      observer.disconnect();
-      window.clearInterval(timer);
+    let cancelled = false;
+    let timer = 0;
+    let step = 0;
+    let revealed = 0;
+    let blueChecks = 0;
+
+    setShown(0);
+    setTyping(false);
+    setChecks(0);
+
+    const report = () => onProgressRef.current?.(Math.min(1, step / totalSteps));
+
+    const wait = (ms: number) =>
+      new Promise<void>((resolve) => {
+        timer = window.setTimeout(resolve, ms);
+      });
+
+    const run = async () => {
+      for (let i = 0; i < lines.length; i++) {
+        if (cancelled) return;
+        const line = lines[i];
+        if (line.from === "bot") {
+          setTyping(true);
+          await wait(TYPING_MS);
+          if (cancelled) return;
+          setTyping(false);
+          step += 1;
+          report();
+          revealed += 1;
+          setShown(revealed);
+          step += 1;
+          report();
+          await wait(BOT_MS);
+          if (cancelled) return;
+          blueChecks += 1;
+          setChecks(blueChecks);
+          await wait(CHECK_MS);
+        } else {
+          await wait(THEM_MS);
+          if (cancelled) return;
+          revealed += 1;
+          setShown(revealed);
+          step += 1;
+          report();
+        }
+      }
+      if (cancelled) return;
+      onProgressRef.current?.(1);
+      await wait(COMPLETE_PAUSE_MS);
+      if (!cancelled) onCompleteRef.current?.();
     };
-  }, [lines, play]);
+
+    void run();
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [id, inView, lines, reduced, replayKey, totalSteps]);
+
+  useEffect(() => {
+    const node = listRef.current;
+    if (!node) return;
+    node.scrollTop = node.scrollHeight;
+  }, [shown, typing]);
+
+  const timeLabel = "10:24";
 
   return (
-    <div ref={root} className="mt-4 max-w-md">
-      <div className="rounded-[4px] border border-[var(--asesoria-line)] bg-[var(--asesoria-mist)] p-3 sm:p-4">
-        <ol className="grid gap-2">
-          {lines.map((line, index) => (
-            <li key={`${line.text}-${index}`} className={index < shown ? "" : "sr-only"}>
-              <Bubble line={line} />
-            </li>
-          ))}
-        </ol>
+    <div className="wa-phone mx-auto w-full max-w-[280px] sm:max-w-[300px]">
+      <div className="wa-phone-bezel">
+        <div className="wa-phone-notch" aria-hidden />
+        <div className="wa-phone-screen flex flex-col">
+          <header className="flex shrink-0 items-center gap-2.5 border-b border-black/5 bg-[#f0f2f5] px-3 pb-2.5">
+            <span
+              aria-hidden
+              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#25d366] text-[11px] font-semibold tracking-tight text-white"
+            >
+              {chat.initials}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-medium leading-tight text-[#111b21]">
+                {chat.name}
+              </p>
+              <p className="truncate text-[11px] leading-tight text-[#667781]">
+                {typing ? status.typing : status.online}
+              </p>
+            </div>
+          </header>
+
+          <div
+            ref={listRef}
+            className="wa-chat-bg relative min-h-0 flex-1 overflow-y-auto px-2.5 py-3"
+            aria-live="polite"
+            aria-relevant="additions"
+          >
+            <ol className="grid gap-1.5">
+              {lines.map((line, index) => {
+                const visible = index < shown;
+                return (
+                  <li
+                    key={`${id}-${line.text}-${index}`}
+                    className={visible ? "wa-msg-in" : "sr-only"}
+                    aria-hidden={visible ? undefined : true}
+                  >
+                    <Bubble
+                      line={line}
+                      time={timeLabel}
+                      checked={
+                        line.from === "bot" && index < shown && botOrdinal(lines, index) < checks
+                      }
+                    />
+                  </li>
+                );
+              })}
+            </ol>
+            {typing ? (
+              <div className="mt-1.5 flex justify-start" aria-hidden>
+                <TypingDots />
+              </div>
+            ) : null}
+          </div>
+
+          <div
+            className="flex shrink-0 items-center gap-1.5 bg-[#f0f2f5] px-2 py-2"
+            aria-hidden
+          >
+            <span className="flex size-8 items-center justify-center text-[#54656f]">
+              <EmojiIcon />
+            </span>
+            <span className="flex h-8 flex-1 items-center rounded-full bg-white px-3 text-[12px] text-[#667781]">
+              {DEMO_COMPOSER[lang]}
+            </span>
+            <span className="flex size-8 items-center justify-center text-[#54656f]">
+              <MicIcon />
+            </span>
+          </div>
+        </div>
       </div>
+
       <button
         type="button"
-        className="mono-label mt-3 inline-flex min-h-11 items-center"
-        onClick={() => setPlay((value) => value + 1)}
+        className="mono-label mt-4 inline-flex min-h-11 items-center gap-2"
+        onClick={onReplay}
       >
+        <ReplayIcon />
         {DEMO_REPLAY[lang]}
       </button>
     </div>
   );
 }
 
-function Bubble({ line }: { line: DemoLine }) {
+/** 0-based index among bot lines only. */
+function botOrdinal(lines: DemoLine[], index: number): number {
+  let n = 0;
+  for (let i = 0; i < index; i++) if (lines[i].from === "bot") n += 1;
+  return n;
+}
+
+function Bubble({
+  line,
+  time,
+  checked,
+}: {
+  line: DemoLine;
+  time: string;
+  checked: boolean;
+}) {
   const bot = line.from === "bot";
   return (
-    <p
-      className={`max-w-[34ch] rounded-[4px] px-3 py-2 text-[15px] leading-snug ${
-        bot ? "ml-auto bg-[var(--asesoria-cta)] text-[var(--asesoria-cta-ink)]" : "bg-white text-[var(--asesoria-ink)]"
-      }`}
+    <div className={`flex ${bot ? "justify-end" : "justify-start"}`}>
+      <div
+        className={`wa-bubble relative max-w-[88%] px-2.5 pb-1.5 pt-1.5 text-[13px] leading-snug text-[#111b21] ${
+          bot ? "wa-bubble-out bg-[#d9fdd3]" : "wa-bubble-in bg-white"
+        }`}
+      >
+        <p>{line.text}</p>
+        <span className="mt-0.5 flex items-center justify-end gap-1 text-[10px] leading-none text-[#667781]">
+          <time dateTime={time}>{time}</time>
+          {bot ? <DoubleCheck blue={checked} /> : null}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function TypingDots() {
+  return (
+    <div className="wa-bubble wa-bubble-in flex items-center gap-1 bg-white px-3 py-2.5">
+      <span className="wa-dot" />
+      <span className="wa-dot" />
+      <span className="wa-dot" />
+    </div>
+  );
+}
+
+function DoubleCheck({ blue }: { blue: boolean }) {
+  return (
+    <svg
+      width="16"
+      height="11"
+      viewBox="0 0 16 11"
+      aria-hidden
+      className={blue ? "text-[#53bdeb]" : "text-[#8696a0]"}
     >
-      {line.text}
-    </p>
+      <path
+        fill="currentColor"
+        d="M11.071.5 6.5 5.071 4.929 3.5 3.5 4.929l3 3 6-6L11.071.5Zm-3.5 0L3.07 5.071 1.5 3.5.071 4.929l3 3 6-6L7.571.5Z"
+      />
+    </svg>
+  );
+}
+
+function ReplayIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M7.5 5.5 4 9l3.5 3.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M4 9h9.5a6.5 6.5 0 1 1-1.4 12.85"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function EmojiIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="9" cy="10" r="1" fill="currentColor" />
+      <circle cx="15" cy="10" r="1" fill="currentColor" />
+      <path
+        d="M8.5 14.5c1.2 1.4 2.7 2 3.5 2s2.3-.6 3.5-2"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function MicIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M6 11a6 6 0 0 0 12 0M12 17v3"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }

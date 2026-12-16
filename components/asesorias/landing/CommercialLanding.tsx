@@ -1,7 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
+import { Accordion } from "@base-ui/react/accordion";
 import { useLang, type Lang } from "@/lib/i18n";
 import { whatsappUrl } from "@/lib/asesorias";
 import { captureUtm, headlineVariant, readUtm, trackAdvisory } from "@/lib/asesoriaAnalytics";
@@ -9,20 +17,25 @@ import {
   HEADLINE_A,
   HEADLINE_B,
   landingCopy,
-  whatsappMessage,
   type LandingCopy,
   type MessageKey,
   type NicheId,
 } from "@/lib/asesoriaLanding";
 import { visitorWhatsapp } from "@/lib/marks";
 import { titleMarkup } from "@/lib/titleMark";
-import { BUSINESSES } from "@/lib/asesoriaDemo";
+import { BUSINESSES, DEMO_ORDER } from "@/lib/asesoriaDemo";
+import { REDUCED } from "@/lib/gsap";
 import Marked from "@/components/Marked";
-import { Markable } from "@/components/marker/Markable";
 import { useMarks } from "@/components/marker/MarksProvider";
-import EmmanuelPhoto from "./EmmanuelPhoto";
+import { BlurFade } from "@/components/ui/blur-fade";
+import AboutSection from "./AboutSection";
 import HeroVideo from "./HeroVideo";
 import ChatDemo from "./ChatDemo";
+import PackagesSection from "./PackagesSection";
+import ProblemsSection from "./ProblemsSection";
+import SessionSection from "./SessionSection";
+import StartSection from "./StartSection";
+import GrokSection from "./GrokSection";
 import Testimonials from "./Testimonials";
 
 const CTA = "btn btn-cta w-full sm:w-auto";
@@ -102,7 +115,9 @@ function Band({
 
 function SectionTitle({ children, className = "" }: { children: string; className?: string }) {
   return (
-    <h2 className={`max-w-[16ch] text-3xl font-semibold tracking-tight-brand text-balance sm:text-5xl ${className}`}>
+    <h2
+      className={`max-w-[16ch] text-3xl font-semibold leading-[1.18] tracking-tight-brand text-balance sm:text-5xl sm:leading-[1.14] ${className}`}
+    >
       <Marked text={titleMarkup(children)} />
     </h2>
   );
@@ -175,24 +190,8 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
         </div>
       </Band>
 
-      <Band id="problemas" tone="mist" reveal>
-        <SectionTitle>{copy.problemsTitle}</SectionTitle>
-        <ol className="mt-10 grid list-none gap-10 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {copy.problems.map((item, index) => (
-            <li key={item.text} className="max-w-[32ch]">
-              <span className="mono-label">{index + 1}</span>
-              <Markable
-                id={`problem-${index}`}
-                label={item.message}
-                group="problem"
-                className="mt-1 block w-full items-start text-lg leading-relaxed text-secondary"
-              >
-                {item.text}
-              </Markable>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-12 max-w-[42ch] text-lg leading-relaxed text-ink">{copy.problemsClose}</p>
+      <Band id="problemas" tone="mist">
+        <ProblemsSection lang={lang} />
       </Band>
 
       <Band id="demos" tone="paper" reveal>
@@ -210,129 +209,30 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
       />
 
       <Band id="sobre-emmanuel" tone="mist" reveal>
-        <SectionTitle>{copy.aboutTitle}</SectionTitle>
-        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-secondary">{copy.aboutLead}</p>
-        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[minmax(14rem,20rem)_minmax(0,1fr)] lg:gap-16">
-          <div className="mx-auto w-full max-w-xs lg:mx-0 lg:max-w-none">
-            <EmmanuelPhoto sizes="(min-width: 1024px) 320px, 280px" />
-          </div>
-          <div className="min-w-0">
-            <p className="max-w-[46ch] text-lg leading-relaxed text-secondary">{copy.bio}</p>
-            <blockquote className="mt-6 max-w-[42ch] text-lg leading-relaxed text-ink">“{copy.quote}”</blockquote>
-          </div>
-        </div>
-        <h3 className="mt-12 text-lg font-medium">{copy.projectsTitle}</h3>
-        <ul className="mt-4 space-y-2">
-          {copy.projects.map((project) => (
-            <li key={project.name} className="max-w-[52ch]">
-              {project.href ? (
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 min-w-11 items-center font-medium no-underline"
-                >
-                  {project.name}
-                </a>
-              ) : (
-                <p className="py-2.5 font-medium leading-6">{project.name}</p>
-              )}
-              <p className="-mt-1 font-normal leading-relaxed text-secondary">{project.line}</p>
-            </li>
-          ))}
-        </ul>
+        <AboutSection copy={copy} />
       </Band>
 
-      <Band id="paquetes" tone="paper" reveal>
-        <SectionTitle>{copy.packagesTitle}</SectionTitle>
-        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-secondary">{copy.packagesNote}</p>
-        <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
-          {copy.packages.map((pack) => {
-            const featured = "recommended" in pack && pack.recommended;
-            return (
-              <article key={pack.id} className={`pkg-card flex h-full flex-col${featured ? " is-featured" : ""}`}>
-                {featured ? <p className="pkg-badge">{copy.recommended}</p> : null}
-                <h3 className="text-xl font-medium tracking-tight-brand">{pack.name}</h3>
-                <p className="mt-3 text-base leading-relaxed text-secondary">
-                  <span className="font-medium">{copy.forWhomLabel}: </span>
-                  {pack.forWhom}
-                </p>
-                <div className="mt-auto pt-8">
-                  <Wa
-                    href={whatsappUrl(whatsappMessage(lang, pack.message))}
-                    label={pack.cta}
-                    buttonId={`pkg_${pack.id}`}
-                    packageId={pack.id}
-                    location={`pkg_${pack.id}`}
-                    className={CTA}
-                  />
-                </div>
-              </article>
-            );
-          })}
-        </div>
+      <Band id="paquetes" tone="mist" reveal={false}>
+        <PackagesSection copy={copy} lang={lang} />
       </Band>
 
-      <Band id="sesion" tone="mist" reveal>
-        <div className="lg:grid lg:grid-cols-[minmax(14rem,22rem)_minmax(0,1fr)] lg:items-start lg:gap-x-16 xl:gap-x-24">
-          <div>
-            <SectionTitle>{copy.sessionTitle}</SectionTitle>
-            <p className="mt-5 max-w-[32ch] text-lg leading-relaxed text-secondary">{copy.sessionIntro}</p>
-          </div>
-          <div className="mt-10 lg:mt-0">
-            <div className="grid gap-12 sm:grid-cols-2 sm:gap-10">
-              <div>
-                <h3 className="text-lg font-medium">{copy.includesHeading}</h3>
-                <ul className="mt-4 max-w-[42ch] space-y-3 text-base leading-relaxed text-secondary">
-                  {copy.includes.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-lg font-medium">{copy.excludesHeading}</h3>
-                <ul className="mt-4 max-w-[42ch] space-y-3 text-base leading-relaxed text-secondary">
-                  {copy.excludes.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <p className="mt-8 max-w-[52ch] text-sm leading-relaxed text-quiet">{copy.sessionNote}</p>
-            <div className="mt-8">
-              <Wa
-                href={href("session")}
-                label={copy.primaryCta}
-                buttonId="session_primary"
-                packageId="session"
-                location="sesion"
-                className={CTA}
-              />
-            </div>
-          </div>
-        </div>
+      <Band id="sesion" tone="paper" reveal={false}>
+        <SessionSection copy={copy} lang={lang} ctaHref={href("session")} />
       </Band>
 
       <StartSection copy={copy} exploratoryHref={href("exploratory")} />
 
       <Band id="grok" tone="mist" reveal>
-        <SectionTitle>{copy.grokTitle}</SectionTitle>
-        <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-secondary">{copy.grokBody}</p>
-        <ul className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-10">
-          {copy.grokPoints.map((point) => (
-            <li key={point} className="max-w-[28ch] text-lg leading-relaxed text-secondary">
-              {point}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-12 max-w-[52ch] text-sm leading-relaxed text-quiet">{copy.grokDisclaimer}</p>
+        <GrokSection copy={copy} lang={lang} />
       </Band>
 
       <Band id="faq" tone="paper" reveal>
         <div className="lg:grid lg:grid-cols-[minmax(14rem,22rem)_minmax(0,1fr)] lg:items-start lg:gap-x-16 xl:gap-x-24">
-          <SectionTitle>{copy.faqTitle}</SectionTitle>
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionTitle>{copy.faqTitle}</SectionTitle>
+          </div>
           <div className="mt-10 lg:mt-0">
-            <FaqList items={copy.faq} />
+            <FaqList items={copy.faq} lang={lang} whatsappHref={href("hero")} />
           </div>
         </div>
       </Band>
@@ -375,9 +275,24 @@ function readDemoParam(): NicheId | null {
 
 function DemoPicker({ lang }: { lang: Lang }) {
   const copy = landingCopy(lang);
-  const { has, replaceGroup } = useMarks();
+  const { replaceGroup } = useMarks();
+  const root = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [active, setActive] = useState<NicheId>(() => readDemoParam() ?? "clinicas");
-  const chat = useRef<HTMLDivElement>(null);
+  const [autoplay, setAutoplay] = useState(true);
+  const [inView, setInView] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [replayKey, setReplayKey] = useState(0);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia(REDUCED);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- matchMedia after hydration
+    setReduced(mq.matches);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
 
   useEffect(() => {
     const fromUrl = readDemoParam();
@@ -385,66 +300,152 @@ function DemoPicker({ lang }: { lang: Lang }) {
     // Deep links from /asesorias/clinicas land here with ?demo=.
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read the URL after hydration
     setActive(fromUrl);
+    setAutoplay(false);
     document.getElementById("demos")?.scrollIntoView?.({ block: "start" });
   }, []);
 
-  const select = (id: NicheId, track: boolean) => {
+  useEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === "undefined") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- jsdom / no IO
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        setInView(true);
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const markBusiness = (id: NicheId) => {
     const business = BUSINESSES[lang][id];
-    setActive(id);
     replaceGroup({
       id: `business-${id}`,
       label: business.label,
       phrase: business.phrase,
       group: "business",
     });
-    if (track) {
+  };
+
+  const select = (id: NicheId, opts: { track: boolean; fromUser: boolean }) => {
+    setActive(id);
+    setProgress(0);
+    markBusiness(id);
+    if (opts.fromUser) setAutoplay(false);
+    if (opts.track) {
       trackAdvisory(
         "cta_click",
         { button_id: `demo_page_${id}`, package: "", location: "demos", type: "link" },
         { contact: false }
       );
     }
-    chat.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
   };
 
+  const onComplete = () => {
+    if (!autoplay || reduced) return;
+    const index = DEMO_ORDER.indexOf(active);
+    const next = DEMO_ORDER[(index + 1) % DEMO_ORDER.length];
+    select(next, { track: false, fromUser: false });
+  };
+
+  const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = copy.demos.length - 1;
+    let next = index;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") next = index === last ? 0 : index + 1;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = index === 0 ? last : index - 1;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    else return;
+    event.preventDefault();
+    const id = copy.demos[next].id;
+    select(id, { track: true, fromUser: true });
+    tabRefs.current[next]?.focus();
+  };
+
+  const problemLabel = lang === "en" ? "Problem" : "Problema";
+  const solutionLabel = lang === "en" ? "Solution" : "Solución";
+  const panelId = `demo-panel-${active}`;
+
   return (
-    <div className="mt-10">
+    <div
+      ref={root}
+      className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)] lg:gap-12 xl:gap-16"
+    >
       <div
-        role="group"
+        role="tablist"
         aria-label={lang === "es" ? "Ejemplos" : "Examples"}
-        className="grid gap-4 lg:grid-cols-3 lg:gap-8"
+        className="flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden"
       >
-        {copy.demos.map((demo) => {
-          const markId = `business-${demo.id}`;
+        {copy.demos.map((demo, index) => {
           const selected = active === demo.id;
+          const tabId = `demo-tab-${demo.id}`;
           return (
             <button
               key={demo.id}
+              ref={(node) => {
+                tabRefs.current[index] = node;
+              }}
               type="button"
-              aria-pressed={has(markId)}
-              aria-current={selected ? "true" : undefined}
-              className={`markable min-h-11 rounded-[4px] border p-5 text-left transition-colors ${
-                selected ? "border-ink" : "border-ink/15 hover:border-ink"
+              role="tab"
+              id={tabId}
+              aria-selected={selected}
+              aria-controls={panelId}
+              tabIndex={selected ? 0 : -1}
+              className={`relative min-h-11 min-w-[17rem] shrink-0 overflow-hidden rounded-[4px] border p-5 text-left transition-colors lg:min-w-0 ${
+                selected
+                  ? "border-ink bg-[var(--asesoria-mist)]"
+                  : "border-[var(--asesoria-line)] hover:border-ink"
               }`}
-              onClick={() => select(demo.id, true)}
+              onClick={() => select(demo.id, { track: true, fromUser: true })}
+              onKeyDown={(event) => onTabKeyDown(event, index)}
             >
               <p className="mono-label">{copy.illustrative}</p>
-              <h3 className="mt-4 text-xl font-medium tracking-tight-brand">{demo.name}</h3>
-              <p className="mt-4 text-base leading-relaxed text-secondary">
-                <span className="font-medium">{lang === "en" ? "Problem" : "Problema"}. </span>
+              <h3 className="mt-3 text-xl font-medium tracking-tight-brand sm:mt-4">{demo.name}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-secondary sm:mt-4 sm:text-base">
+                <span className="font-medium">{problemLabel}. </span>
                 {demo.problem}
               </p>
-              <p className="mt-3 text-base leading-relaxed text-secondary">
-                <span className="font-medium">{lang === "en" ? "Solution" : "Solución"}. </span>
+              <p className="mt-2 text-sm leading-relaxed text-secondary sm:mt-3 sm:text-base">
+                <span className="font-medium">{solutionLabel}. </span>
                 {demo.solution}
               </p>
+              {selected ? (
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-ink transition-[transform] duration-150 ease-linear"
+                  style={{ transform: `scaleX(${Math.max(0.02, progress)})` }}
+                />
+              ) : null}
             </button>
           );
         })}
       </div>
-      <div ref={chat} className="mt-10 max-w-md sm:mt-14">
-        <p className="mono-label">{copy.illustrative}</p>
-        <ChatDemo lang={lang} id={active} />
+
+      <div
+        role="tabpanel"
+        id={panelId}
+        aria-labelledby={`demo-tab-${active}`}
+        className="mx-auto w-full max-w-[300px] lg:mx-0 lg:justify-self-end"
+      >
+        <ChatDemo
+          lang={lang}
+          id={active}
+          inView={inView}
+          replayKey={replayKey}
+          onReplay={() => {
+            setProgress(0);
+            setReplayKey((value) => value + 1);
+          }}
+          onProgress={setProgress}
+          onComplete={onComplete}
+        />
       </div>
     </div>
   );
@@ -463,78 +464,85 @@ function StickyBar({ href, label }: { href: string; label: string }) {
   );
 }
 
-export function StartSection({
-  copy,
-  exploratoryHref,
-  location = "como_empezar",
-  tone = "paper",
+const FAQ_WHATSAPP: Record<Lang, string> = {
+  es: "¿Tenés otra pregunta? Escribinos por WhatsApp →",
+  en: "Have another question? Message us on WhatsApp →",
+};
+
+export function FaqList({
+  items,
+  lang,
+  whatsappHref,
 }: {
-  copy: LandingCopy;
-  exploratoryHref: string;
-  location?: string;
-  tone?: "paper" | "mist";
+  items: LandingCopy["faq"];
+  lang: Lang;
+  whatsappHref: string;
 }) {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia(REDUCED);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- matchMedia after hydration
+    setReduced(mq.matches);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+
   return (
-    <Band id="como-empezar" tone={tone} reveal>
-      <div className="lg:grid lg:grid-cols-[minmax(14rem,22rem)_minmax(0,1fr)] lg:items-start lg:gap-x-16 xl:gap-x-24">
-        <SectionTitle>{copy.startTitle}</SectionTitle>
-        <div className="mt-10 lg:mt-0">
-          <ol className="steps grid list-none gap-10 sm:grid-cols-2 xl:grid-cols-4 xl:gap-8">
-            {copy.start.map((step, index) => (
-              <li key={step.title} className="min-w-0">
-                <span aria-hidden className="relative z-10 inline-block pr-3 text-4xl font-medium tabular-nums leading-none sm:text-5xl">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-4 text-lg font-medium">{step.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-secondary">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-12 max-w-[46ch]">
-            <p className="text-lg leading-relaxed">{copy.startPrompt}</p>
-            <p className="mt-2 text-base leading-relaxed text-secondary">{copy.startCall}</p>
-          </div>
-          <div className="mt-8">
-            <Wa
-              href={exploratoryHref}
-              label={copy.exploratoryCta}
-              buttonId={location === "como_empezar" ? "start_exploratory" : `start_exploratory_${location}`}
-              location={location}
-              type="llamada_exploratoria"
-              className={CTA}
-            />
-            <p className="mt-4 text-sm leading-relaxed text-quiet">{copy.exploratoryNote}</p>
-          </div>
-        </div>
-      </div>
-    </Band>
+    <div className="faq-list">
+      <Accordion.Root className="faq-accordion" keepMounted>
+        {items.map((item, index) => (
+          <Accordion.Item key={item.question} value={item.question} className="faq-item">
+            <BlurFade delay={index * 0.06} direction="up" reduced={reduced} inView className="w-full">
+              <Accordion.Header className="faq-header">
+                <Accordion.Trigger className="faq-trigger">
+                  <span className="faq-trigger-label">{item.question}</span>
+                  <PlusIcon className="faq-icon" />
+                </Accordion.Trigger>
+              </Accordion.Header>
+              <Accordion.Panel className="faq-panel">
+                <p className="faq-answer">{item.answer}</p>
+              </Accordion.Panel>
+            </BlurFade>
+          </Accordion.Item>
+        ))}
+      </Accordion.Root>
+
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="faq-whatsapp mt-8 inline-flex min-h-11 items-center text-sm text-secondary underline underline-offset-4 transition-colors hover:text-[var(--asesoria-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--asesoria-ink)]"
+        onClick={() =>
+          trackAdvisory(
+            "cta_click",
+            { button_id: "faq_whatsapp", package: "", location: "faq", type: "whatsapp" },
+            { contact: true }
+          )
+        }
+      >
+        {FAQ_WHATSAPP[lang]}
+      </a>
+    </div>
   );
 }
 
-export function FaqList({ items }: { items: LandingCopy["faq"] }) {
-  const [open, setOpen] = useState<number | null>(null);
+function PlusIcon(props: ComponentProps<"svg">) {
   return (
-    <div className="grid gap-x-16 gap-y-10 sm:grid-cols-2">
-      {items.map((item, index) => {
-        const expanded = open === index;
-        return (
-          <div key={item.question} className="max-w-[42ch]">
-            <h3 className="text-lg font-medium leading-snug">
-              <button
-                type="button"
-                className="flex min-h-11 w-full items-center text-left"
-                aria-expanded={expanded}
-                onClick={() => setOpen(expanded ? null : index)}
-              >
-                {item.question}
-              </button>
-            </h3>
-            <div className={expanded ? "faq-panel is-open" : "faq-panel"}>
-              <p className="mt-3 text-base leading-relaxed text-secondary">{item.answer}</p>
-            </div>
-          </div>
-        );
-      })}
-    </div>
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="square"
+      strokeLinejoin="round"
+      aria-hidden
+      {...props}
+    >
+      <path d="M1.5 8h13M8 14.5v-13" />
+    </svg>
   );
 }

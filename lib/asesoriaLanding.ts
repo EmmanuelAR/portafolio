@@ -1,11 +1,11 @@
 import type { Lang } from "./i18n";
 
-/** Swap this file when a new talk photo is ready. Width and height match the optimized asset. */
+/** Swap this file when a new photo is ready. Width and height match the optimized asset. */
 export const EMMANUEL_PHOTO = {
-  src: "/asesorias/emmanuel-charla.webp",
-  alt: "Emmanuel Agüero dando una charla",
-  width: 1200,
-  height: 1116,
+  src: "/asesorias/emmanuel.jpg",
+  alt: "Emmanuel Agüero trabajando con una laptop",
+  width: 908,
+  height: 1364,
 } as const;
 
 /** Instagram reel shown once, in the hero. No query string. */
@@ -175,34 +175,51 @@ const copy = {
     aboutTitle: "Quién está detrás",
     aboutLead: "Detrás de cada automatización hay alguien que entiende la tecnología y los negocios.",
     bio: "Soy Emmanuel Agüero, ingeniero en Sistemas (UNA) y desarrollador.",
+    photoChip: "Costa Rica · Ingeniero en Sistemas (UNA)",
     quote: "Mi objetivo es ayudarte a mejorar los procesos de tu negocio con soluciones que realmente aporten valor.",
     projectsTitle: "Proyectos reales",
     projects: [
       {
         name: "Studio Framezz",
         href: "https://studioframezz.com",
-        line: "Cofundador. Desarrollé la plataforma para vender fotos de eventos y deportes.",
+        role: "Cofundador",
+        line: "Plataforma para vender fotos de eventos y deportes.",
+        logo: "/images/framezz.png",
       },
       {
         name: "Snap Finance",
         href: "",
+        role: "SDE III",
         line: "Software Development Engineer III.",
+        logo: "/images/snap-finance.webp",
       },
       {
         name: "Cavos",
         href: "https://cavos.xyz/",
-        line: "Cofundador.",
+        role: "Cofundador",
+        line: "Producto y tecnología desde el día uno.",
+        logo: "/images/cavos.png",
       },
     ],
     packagesTitle: "Nuestros paquetes",
     packagesNote: "El precio depende del alcance. Te pasamos el detalle por WhatsApp.",
+    packagesHint: "¿No sabés cuál? Empezá por Discovery →",
     forWhomLabel: "Para quién es",
+    includesLabel: "Qué incluye",
     recommended: "Recomendado para empezar",
     packages: [
       {
         id: "discovery" as const,
         name: "Discovery",
         forWhom: "Para negocios que todavía no saben qué automatizar y quieren un mapa claro antes de arrancar.",
+        // TODO: revisar formato y bullets de Discovery
+        format: "Diagnóstico · 1 sesión",
+        includes: [
+          "Mapa claro de qué automatizar primero.",
+          "Prioridad de tareas según impacto.",
+          "Recomendación de paquete siguiente.",
+          "Resumen por escrito al cerrar.",
+        ],
         cta: "Quiero un diagnóstico",
         message: "discovery" as const,
       },
@@ -211,6 +228,14 @@ const copy = {
         name: "Business Automation Session",
         forWhom:
           "Para negocios que ya tienen una tarea que les quita tiempo y quieren salir de la sesión con algo andando, si el alcance lo permite.",
+        // TODO: revisar formato y bullets de Business Automation Session
+        format: "90 minutos · 7 días de soporte",
+        includes: [
+          "Diagnóstico previo de tu negocio.",
+          "Sesión guiada de 90 minutos.",
+          "Primera automatización en marcha, si el alcance lo permite.",
+          "7 días de dudas por WhatsApp.",
+        ],
         cta: "Quiero automatizar mi negocio",
         message: "sessionPackage" as const,
         recommended: true,
@@ -219,6 +244,14 @@ const copy = {
         id: "setup" as const,
         name: "Business Setup",
         forWhom: "Para negocios que quieren que les dejemos varias automatizaciones implementadas y funcionando.",
+        // TODO: revisar formato y bullets de Business Setup
+        format: "Implementación · entrega por etapas",
+        includes: [
+          "Varias automatizaciones listas y funcionando.",
+          "Conexión con las herramientas que ya usás.",
+          "Pruebas y ajustes antes de la entrega.",
+          "Documentación breve de lo implementado.",
+        ],
         cta: "Quiero implementarlo completo",
         message: "setup" as const,
       },
@@ -226,6 +259,14 @@ const copy = {
         id: "monthly" as const,
         name: "Acompañamiento mensual",
         forWhom: "Para negocios que ya automatizaron algo y quieren seguir mejorando con nuestro apoyo cada mes.",
+        // TODO: revisar formato y bullets de Acompañamiento mensual
+        format: "Mensual · mejoras continuas",
+        includes: [
+          "Revisión y mejoras de lo que ya corre.",
+          "Nuevas automatizaciones según prioridad.",
+          "Soporte prioritario por WhatsApp.",
+          "Check-in mensual de resultados.",
+        ],
         cta: "Quiero acompañamiento",
         message: "monthly" as const,
       },
@@ -330,34 +371,51 @@ const copy = {
     aboutTitle: "Who's behind this",
     aboutLead: "Behind every automation is someone who understands the technology and the business.",
     bio: "I'm Emmanuel Agüero, a systems engineer (UNA) and a developer.",
+    photoChip: "Costa Rica · Systems Engineer (UNA)",
     quote: "My goal is to help you improve your business processes with solutions that actually add value.",
     projectsTitle: "Real projects",
     projects: [
       {
         name: "Studio Framezz",
         href: "https://studioframezz.com",
-        line: "Co-founder. I built the platform to sell photos from events and sports.",
+        role: "Co-founder",
+        line: "Platform to sell photos from events and sports.",
+        logo: "/images/framezz.png",
       },
       {
         name: "Snap Finance",
         href: "",
+        role: "SDE III",
         line: "Software Development Engineer III.",
+        logo: "/images/snap-finance.webp",
       },
       {
         name: "Cavos",
         href: "https://cavos.xyz/",
-        line: "Co-founder.",
+        role: "Co-founder",
+        line: "Product and technology from day one.",
+        logo: "/images/cavos.png",
       },
     ],
     packagesTitle: "Our packages",
     packagesNote: "The price depends on the scope. We send you the details on WhatsApp.",
+    packagesHint: "Not sure which one? Start with Discovery →",
     forWhomLabel: "Who it's for",
+    includesLabel: "What's included",
     recommended: "Recommended to get started",
     packages: [
       {
         id: "discovery" as const,
         name: "Discovery",
         forWhom: "For businesses that still don't know what to automate and want a clear map before starting.",
+        // TODO: review Discovery format and bullets
+        format: "Diagnosis · 1 session",
+        includes: [
+          "A clear map of what to automate first.",
+          "Task priority by impact.",
+          "Recommendation for the next package.",
+          "A written summary when we close.",
+        ],
         cta: "I want a diagnosis",
         message: "discovery" as const,
       },
@@ -366,6 +424,14 @@ const copy = {
         name: "Business Automation Session",
         forWhom:
           "For businesses that already have a task that takes up their time and want to leave the session with something running, if the scope allows it.",
+        // TODO: review Business Automation Session format and bullets
+        format: "90 minutes · 7 days of support",
+        includes: [
+          "A prior diagnosis of your business.",
+          "A guided 90-minute session.",
+          "A first automation running, if the scope allows it.",
+          "7 days of WhatsApp support.",
+        ],
         cta: "I want to automate my business",
         message: "sessionPackage" as const,
         recommended: true,
@@ -374,6 +440,14 @@ const copy = {
         id: "setup" as const,
         name: "Business Setup",
         forWhom: "For businesses that want us to leave several automations implemented and working.",
+        // TODO: review Business Setup format and bullets
+        format: "Implementation · delivered in stages",
+        includes: [
+          "Several automations ready and working.",
+          "Connected to the tools you already use.",
+          "Testing and tweaks before delivery.",
+          "A short write-up of what was built.",
+        ],
         cta: "I want the full implementation",
         message: "setup" as const,
       },
@@ -382,6 +456,14 @@ const copy = {
         name: "Monthly accompaniment",
         forWhom:
           "For businesses that already automated something and want to keep improving with our support each month.",
+        // TODO: review Monthly accompaniment format and bullets
+        format: "Monthly · ongoing improvements",
+        includes: [
+          "Review and improvements to what already runs.",
+          "New automations by priority.",
+          "Priority WhatsApp support.",
+          "A monthly results check-in.",
+        ],
         cta: "I want accompaniment",
         message: "monthly" as const,
       },

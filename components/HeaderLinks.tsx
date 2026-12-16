@@ -37,8 +37,8 @@ export default function HeaderLinks({
 
   const base =
     variant === "drawer"
-      ? "flex min-h-14 items-center text-3xl font-medium tracking-tight-brand transition-colors hover:text-ink"
-      : "link-grow inline-flex min-h-11 items-center text-sm transition-colors hover:text-ink";
+      ? "nav-drawer-link flex min-h-14 items-center text-3xl font-medium tracking-tight-brand transition-colors hover:text-ink"
+      : "link-grow relative z-[1] inline-flex min-h-11 items-center rounded-full px-3 text-sm transition-colors hover:text-ink";
 
   return (
     <>
@@ -48,6 +48,7 @@ export default function HeaderLinks({
           <a
             key={item.href}
             href={linkWithLang(item.href)}
+            data-pill-id={variant === "bar" ? item.href : undefined}
             aria-current={active ? "page" : undefined}
             onClick={onClick}
             className={`${base} ${active ? "text-ink" : "text-ink/70"}`}
@@ -58,4 +59,12 @@ export default function HeaderLinks({
       })}
     </>
   );
+}
+
+/** Active path id for the sliding pill behind HeaderLinks. */
+export function headerLinksActiveId(pathname: string | null): string | null {
+  const path = (pathname?.split("?")[0] || "/").replace(/\/$/, "") || "/";
+  if (path === "/asesorias" || path.startsWith("/asesorias/")) return "/asesorias";
+  if (path === "/portafolio") return "/portafolio";
+  return null;
 }

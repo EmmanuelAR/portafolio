@@ -1,6 +1,7 @@
 "use client";
 
 import { useLang, useAlternateUrl } from "@/lib/i18n";
+import NavPillGroup from "./NavPillGroup";
 
 /**
  * Real links so the choice is in the URL (`?lang=en` or a bare path).
@@ -9,28 +10,35 @@ import { useLang, useAlternateUrl } from "@/lib/i18n";
 export default function LanguageSwitch() {
   const { lang } = useLang();
   const { esUrl, enUrl } = useAlternateUrl();
-  const link = "inline-flex h-11 items-center px-1.5 transition-colors hover:text-ink";
+  const link =
+    "relative z-[1] inline-flex h-11 items-center rounded-full px-2.5 transition-colors hover:text-ink";
 
   return (
     <nav
       aria-label="Language"
       className="inline-flex h-11 items-center justify-center font-mono text-xs tracking-[0.12em]"
     >
-      <a
-        href={enUrl}
-        className={`${link} ${lang === "en" ? "text-ink" : "text-ink/70"}`}
-      >
-        en
-      </a>
-      <span className="mx-0.5 text-ink/30" aria-hidden="true">
-        /
-      </span>
-      <a
-        href={esUrl}
-        className={`${link} ${lang === "es" ? "text-ink" : "text-ink/70"}`}
-      >
-        es
-      </a>
+      <NavPillGroup activeId={lang} className="inline-flex h-11 items-center">
+        <a
+          href={enUrl}
+          data-pill-id="en"
+          aria-current={lang === "en" ? "true" : undefined}
+          className={`${link} ${lang === "en" ? "text-ink" : "text-ink/70"}`}
+        >
+          en
+        </a>
+        <span className="relative z-[1] mx-0.5 text-ink/30" aria-hidden="true">
+          /
+        </span>
+        <a
+          href={esUrl}
+          data-pill-id="es"
+          aria-current={lang === "es" ? "true" : undefined}
+          className={`${link} ${lang === "es" ? "text-ink" : "text-ink/70"}`}
+        >
+          es
+        </a>
+      </NavPillGroup>
     </nav>
   );
 }

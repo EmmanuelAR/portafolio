@@ -81,8 +81,8 @@ test("the landing follows the numbered order and hides cases", () => {
     "problemas:mist",
     "demos:paper",
     "sobre-emmanuel:mist",
-    "paquetes:paper",
-    "sesion:mist",
+    "paquetes:mist",
+    "sesion:paper",
     "como-empezar:paper",
     "grok:mist",
     "faq:paper",
@@ -124,8 +124,11 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   expect(primary.map((node) => node.closest("section")?.id)).toEqual(["hero", "paquetes", "sesion", "cta-final"]);
   for (const node of primary) expect(node.className).toMatch(/\bbtn-cta\b/);
   expect(screen.getByRole("link", { name: "Quiero un diagnóstico" })).toHaveAttribute("href", href("discovery"));
+  expect(screen.getByRole("link", { name: /Empezá por Discovery/ })).toHaveAttribute("href", href("discovery"));
   expect(screen.getByRole("link", { name: "Quiero implementarlo completo" })).toHaveAttribute("href", href("setup"));
   expect(screen.getByRole("link", { name: "Quiero acompañamiento" })).toHaveAttribute("href", href("monthly"));
+  expect(document.getElementById("paquetes")).toHaveTextContent("Qué incluye");
+  expect(document.getElementById("paquetes")).toHaveTextContent("90 minutos · 7 días de soporte");
   expect(whatsappMessage("es", "hero")).toBe(HERO);
   expect(whatsappMessage("es", "session")).toBe("Hola, quiero información sobre la Automation Session.");
 
@@ -133,8 +136,8 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   expect(discover).toHaveAttribute("href", href("hero"));
   expect(discover.closest("section")?.id).toBe("demos");
   expect(discover.className).toMatch(/\bbtn-cta\b/);
-  const clinic = screen.getByRole("button", { name: /Clínica dental/ });
-  expect(clinic).toHaveAttribute("aria-current", "true");
+  const clinic = screen.getByRole("tab", { name: /Clínica dental/ });
+  expect(clinic).toHaveAttribute("aria-selected", "true");
   expect(clinic.className).toContain("min-h-11");
   expect(screen.queryByRole("link", { name: "Clínica dental" })).not.toBeInTheDocument();
   const included = screen.getByRole("link", { name: "Ver qué incluye la asesoría" });
@@ -211,14 +214,15 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
   expect(document.getElementById("demos")?.textContent).not.toMatch(/framezz/i);
   expect(document.getElementById("hero")?.textContent).not.toMatch(/framezz/i);
 
-  const photos = screen.getAllByRole("img", { name: "Emmanuel Agüero dando una charla" });
+  const photos = screen.getAllByRole("img", { name: "Emmanuel Agüero trabajando con una laptop" });
   expect(photos).toHaveLength(1);
   expect(document.getElementById("hero")).not.toContainElement(photos[0]);
   expect(document.getElementById("sobre-emmanuel")).toContainElement(photos[0]);
-  expect(photos[0]).toHaveAttribute("width", "1200");
-  expect(photos[0]).toHaveAttribute("height", "1116");
-  expect(photos[0].className).toContain("object-[center_35%]");
-  expect(decodeURIComponent(photos[0].getAttribute("src") ?? "")).toContain("emmanuel-charla.webp");
+  expect(photos[0]).toHaveAttribute("width", "908");
+  expect(photos[0]).toHaveAttribute("height", "1364");
+  expect(photos[0].className).toContain("object-[center_28%]");
+  expect(decodeURIComponent(photos[0].getAttribute("src") ?? "")).toContain("emmanuel.jpg");
+  expect(screen.getByText("Costa Rica · Ingeniero en Sistemas (UNA)")).toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 2, name: "Quién está detrás" })).toBeInTheDocument();
   expect(document.querySelector("video")).toBeNull();
 
@@ -432,15 +436,20 @@ test("faq answers open and close from the question button", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
   const button = screen.getByRole("button", { name: "¿Cuánto cuesta?" });
   expect(button).toHaveAttribute("aria-expanded", "false");
-  expect(button.parentElement?.nextElementSibling).not.toHaveClass("is-open");
+  const panel = button.closest(".faq-item")?.querySelector(".faq-panel");
+  expect(panel).toBeTruthy();
+  expect(panel).not.toHaveAttribute("data-open");
   fireEvent.click(button);
   expect(button).toHaveAttribute("aria-expanded", "true");
-  expect(button.parentElement?.nextElementSibling).toHaveClass("is-open");
-  expect(button.parentElement?.nextElementSibling).toHaveTextContent(
+  expect(panel).toHaveAttribute("data-open");
+  expect(panel).toHaveTextContent(
     "Escribinos por WhatsApp y te pasamos el detalle según tu negocio."
   );
   fireEvent.click(button);
   expect(button).toHaveAttribute("aria-expanded", "false");
+  expect(
+    screen.getByRole("link", { name: "¿Tenés otra pregunta? Escribinos por WhatsApp →" })
+  ).toBeInTheDocument();
 });
 
 test("the chat example keeps the full transcript and can switch niche", () => {
@@ -450,7 +459,7 @@ test("the chat example keeps the full transcript and can switch niche", () => {
   const replay = screen.getByRole("button", { name: "Ver de nuevo" });
   fireEvent.click(replay);
   expect(screen.getByText("Hola, ¿hay espacio para una cita hoy?")).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: /Tienda o boutique/ }));
+  fireEvent.click(screen.getByRole("tab", { name: /Tienda o boutique/ }));
   expect(screen.getByText("Hola, ¿la talla M en negro está disponible?")).toBeInTheDocument();
   expect(screen.queryByText("Hola, ¿hay espacio para una cita hoy?")).not.toBeInTheDocument();
 });

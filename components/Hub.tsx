@@ -7,7 +7,7 @@ import { hubCopy } from "@/lib/hub";
 import { gsap, useGSAP, MOTION_OK, REDUCED } from "@/lib/gsap";
 import { INTRO_KEY } from "./Loader";
 import { MarksProvider } from "./marker/MarksProvider";
-import { FaceLive, MarkCount } from "./brand/FaceLive";
+import { FaceLive } from "./brand/FaceLive";
 import HeaderBar from "./HeaderBar";
 
 function HubInner() {
@@ -16,6 +16,7 @@ function HubInner() {
   const c = hubCopy[lang];
   const root = useRef<HTMLElement>(null);
   const paths = [c.paths.advisories, c.paths.portfolio];
+  const nameWords = c.name.split(/\s+/).filter(Boolean);
 
   useEffect(() => {
     try {
@@ -29,73 +30,101 @@ function HubInner() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        gsap.fromTo(
-          "[data-reveal]",
-          { opacity: 0, y: 24 },
-          { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: "power3.out" }
+        const words = gsap.utils.toArray<HTMLElement>("[data-hub-word]");
+        const fades = gsap.utils.toArray<HTMLElement>("[data-hub-fade]");
+        const cards = gsap.utils.toArray<HTMLElement>("[data-hub-card]");
+
+        const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
+        tl.fromTo(
+          words,
+          { opacity: 0, filter: "blur(10px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.55, stagger: 0.12 },
+          0.05
+        );
+        tl.fromTo(
+          fades,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.45, stagger: 0.1 },
+          "-=0.15"
+        );
+        tl.fromTo(
+          cards,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.5, stagger: 0.12 },
+          "-=0.1"
         );
       });
       mm.add(REDUCED, () => {
-        gsap.set("[data-reveal]", { opacity: 1, y: 0 });
+        gsap.set("[data-hub-word], [data-hub-fade], [data-hub-card]", {
+          opacity: 1,
+          y: 0,
+          filter: "none",
+          clearProps: "filter",
+        });
       });
     },
     { scope: root, dependencies: [lang], revertOnUpdate: true }
   );
 
   return (
-    <div className="min-h-dvh bg-paper text-ink">
+    <div className="hub relative min-h-dvh bg-paper text-ink">
+      <div className="hub-dots" aria-hidden />
       <HeaderBar
         brand={
           <span className="flex min-h-11 items-center gap-2.5" aria-label={BRAND}>
             <FaceLive priority />
             <span className="whitespace-nowrap text-[17px] font-medium tracking-brand">{BRAND}</span>
-            <MarkCount />
           </span>
         }
       />
 
-      <main ref={root} className="shell flex min-h-dvh flex-col justify-end pb-16 pt-28 sm:pb-20 lg:pb-24">
-        <p data-reveal className="mono-label">
+      <main ref={root} className="shell relative flex min-h-dvh flex-col justify-end pb-16 pt-28 sm:pb-20 lg:pb-24">
+        <p data-hub-fade className="mono-label">
           {c.role}
         </p>
-        <h1
-          data-reveal
-          className="mt-4 max-w-[18ch] text-display font-medium tracking-brand text-balance wrap-anywhere"
-        >
-          {c.name}
+        <h1 className="mt-4 max-w-[18ch] text-display font-medium tracking-brand text-balance wrap-anywhere">
+          {nameWords.map((word, index) => (
+            <span key={`${word}-${index}`} data-hub-word className="hub-blur-word">
+              {word}
+              {index < nameWords.length - 1 ? "\u00A0" : ""}
+            </span>
+          ))}
         </h1>
-        <p data-reveal className="mt-4 max-w-[28ch] text-lead text-ink/70 text-balance">
+        <p data-hub-fade className="mt-4 max-w-[28ch] text-lead text-ink/70 text-balance">
           {c.lead}
         </p>
 
-        <div className="mt-14 grid border-t border-ink/10 sm:mt-16 sm:grid-cols-2">
-          {paths.map((path) => (
-            <a
-              key={path.href}
-              href={linkWithLang(path.href)}
-              data-reveal
-              data-face={path.href === "/asesorias" ? "smile" : "serious"}
-              className="hub-path group flex flex-col justify-between gap-6 border-b border-ink/10 py-8 transition-colors hover:bg-ink/[0.02] sm:border-b-0 sm:px-8 sm:py-10 sm:first:pl-0 sm:first:border-r sm:last:pr-0"
-            >
-              <div>
-                <p className="mono-label">
-                  {path.href === "/asesorias" ? "01" : "02"}
-                  <span className="mx-2 text-ink/25">—</span>
-                  {path.label}
-                </p>
-                <p className="mt-4 text-title font-medium tracking-tight-brand text-balance">
-                  <span className="hub-mark">{path.label}</span>
-                </p>
-                <p className="mt-3 max-w-[28ch] text-base text-ink/60 sm:text-lg">{path.blurb}</p>
-              </div>
-              <span
-                aria-hidden
-                className="font-mono text-sm tracking-[0.12em] text-ink/40 transition-colors group-hover:text-ink"
+        <div className="hub-paths mt-16 grid gap-4 sm:mt-24 sm:grid-cols-2 sm:gap-6">
+          {paths.map((path, index) => {
+            const num = index === 0 ? "01" : "02";
+            return (
+              <a
+                key={path.href}
+                href={linkWithLang(path.href)}
+                data-hub-card
+                data-face={path.href === "/asesorias" ? "smile" : "serious"}
+                className="hub-path group relative flex flex-col justify-between gap-8 overflow-hidden focus-visible:z-10"
               >
-                →
-              </span>
-            </a>
-          ))}
+                <span className="hub-path-num" aria-hidden>
+                  {num}
+                </span>
+                <div>
+                  <p className="hub-path-kicker mono-label">
+                    {num}
+                    <span className="mx-2 opacity-40">—</span>
+                    {path.label}
+                  </p>
+                  <p className="hub-path-title mt-4 text-title font-medium tracking-tight-brand text-balance">
+                    <span className="hub-mark">{path.label}</span>
+                  </p>
+                  <p className="hub-path-blurb mt-3 max-w-[28ch] text-base sm:text-lg">{path.blurb}</p>
+                </div>
+                <span aria-hidden className="hub-path-arrow font-mono text-sm tracking-[0.12em]">
+                  →
+                </span>
+              </a>
+            );
+          })}
         </div>
       </main>
     </div>
