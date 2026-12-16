@@ -128,6 +128,10 @@ test("faq, session scope, and the payment step stay specific and publish no pric
   });
   expect(es.recommended).toBe("Recomendado para empezar");
   expect(publicPriceHit(es.packages.map((pack) => pack.forWhom).join(" "))).toBeNull();
+  expect(
+    publicPriceHit(es.packages.flatMap((pack) => [pack.format, ...pack.includes]).join(" "))
+  ).toBeNull();
+  expect(es.packagesHint).toContain("Discovery");
 });
 
 test("instagram visits change general whatsapp messages and leave package cards alone", () => {

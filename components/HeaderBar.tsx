@@ -1,10 +1,12 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { content } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
-import HeaderLinks from "./HeaderLinks";
+import HeaderLinks, { headerLinksActiveId } from "./HeaderLinks";
 import LanguageSwitch from "./LanguageSwitch";
+import NavPillGroup from "./NavPillGroup";
 
 /**
  * Right side of the hub and asesorías headers.
@@ -12,8 +14,18 @@ import LanguageSwitch from "./LanguageSwitch";
  */
 export default function HeaderBar({ brand }: { brand: ReactNode }) {
   const { lang } = useLang();
+  const pathname = usePathname();
   const c = content[lang];
   const [open, setOpen] = useState(false);
+  const [floating, setFloating] = useState(false);
+  const activePath = headerLinksActiveId(pathname);
+
+  useEffect(() => {
+    const onScroll = () => setFloating(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -32,13 +44,15 @@ export default function HeaderBar({ brand }: { brand: ReactNode }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 bg-paper ${open ? "bottom-0 flex flex-col" : ""}`}
+      className={`site-nav fixed inset-x-0 top-0 z-40 ${floating && !open ? "is-floating" : "bg-paper"} ${open ? "is-open bottom-0 flex flex-col bg-paper" : ""}`}
     >
-      <div className="shell flex items-center justify-between pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
+      <div className="site-nav-inner shell flex items-center justify-between pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
         {brand}
-        <div className="flex items-center gap-1 sm:gap-6">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-6">
           <div className="hidden items-center gap-6 sm:flex">
-            <HeaderLinks onClick={close} />
+            <NavPillGroup activeId={activePath} className="flex items-center gap-1">
+              <HeaderLinks onClick={close} />
+            </NavPillGroup>
           </div>
           <LanguageSwitch />
           <button
@@ -52,13 +66,13 @@ export default function HeaderBar({ brand }: { brand: ReactNode }) {
             <span className="sr-only">{open ? c.nav.close : c.nav.menu}</span>
             <span aria-hidden className="relative block h-3.5 w-4">
               <span
-                className={`absolute left-0 block h-px w-4 bg-ink transition-transform duration-300 ${open ? "top-1.5 rotate-45" : "top-0.5"}`}
+                className={`absolute left-0 block h-px w-4 bg-ink transition-transform duration-200 ${open ? "top-1.5 rotate-45" : "top-0.5"}`}
               />
               <span
                 className={`absolute left-0 top-1.5 block h-px w-4 bg-ink transition-opacity duration-200 ${open ? "opacity-0" : "opacity-100"}`}
               />
               <span
-                className={`absolute left-0 block h-px w-4 bg-ink transition-transform duration-300 ${open ? "top-1.5 -rotate-45" : "top-2.5"}`}
+                className={`absolute left-0 block h-px w-4 bg-ink transition-transform duration-200 ${open ? "top-1.5 -rotate-45" : "top-2.5"}`}
               />
             </span>
           </button>
@@ -68,7 +82,7 @@ export default function HeaderBar({ brand }: { brand: ReactNode }) {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="flex min-h-0 flex-1 flex-col border-t border-ink/10 bg-paper sm:hidden"
+        className="nav-drawer flex min-h-0 flex-1 flex-col border-t border-ink/10 bg-paper sm:hidden"
       >
         <div className="shell flex flex-1 flex-col justify-center gap-1 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4">
           <HeaderLinks variant="drawer" onClick={close} />

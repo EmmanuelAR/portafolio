@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLinkWithLang } from "@/lib/i18n";
 import { BRAND } from "@/lib/content";
-import { FaceLive, MarkCount } from "./brand/FaceLive";
+import { FaceLive } from "./brand/FaceLive";
 import HeaderBar from "./HeaderBar";
 
 /**
@@ -18,7 +18,6 @@ export default function SiteChrome() {
         <Link href={linkWithLang("/")} aria-label={`${BRAND} — home`} className="flex min-h-11 items-center gap-2.5">
           <FaceLive priority />
           <span className="whitespace-nowrap text-[17px] font-medium tracking-brand">{BRAND}</span>
-          <MarkCount />
         </Link>
       }
     />
