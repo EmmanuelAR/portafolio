@@ -1,5 +1,5 @@
 /** One existing word per asesorías heading, wrapped for <Marked /> at render time. */
-const TITLE_MARKS: Record<string, string> = {
+export const TITLE_MARKS: Record<string, string> = {
   "¿Cuánto tiempo se te va en tareas que podrían hacerse solas?": "tiempo",
   "Lo que se puede automatizar": "automatizar",
   "Quién está detrás": "detrás",
