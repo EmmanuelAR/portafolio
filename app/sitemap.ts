@@ -23,9 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", 1),
     entry("/portafolio", 0.9),
     entry("/asesorias", 0.9),
-    entry("/asesorias/clinicas", 0.8),
-    entry("/asesorias/tiendas", 0.8),
-    entry("/asesorias/servicios", 0.8),
     ...routeAdvisories(getAdvisories()).detailPaths.map((path) => entry(path, 0.8)),
   ];
 }
