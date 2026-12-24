@@ -40,7 +40,7 @@ test("faq page json-ld copies the visible questions and has no price", () => {
         acceptedAnswer: { "@type": "Answer", text: item.answer },
       }))
     );
-    const duration = lang === "es" ? "¿Cuánto tarda una implementación?" : "How long does an implementation take?";
+    const duration = lang === "es" ? "¿Cuánto tarda y qué me queda funcionando?" : "How long does it take, and what is left running?";
     const bring = visible.find((item) =>
       lang === "es" ? item.question === "¿Qué tengo que traer?" : item.question === "What should I bring?"
     );

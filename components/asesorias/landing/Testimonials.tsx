@@ -37,7 +37,7 @@ function TestimonialsLive({ title, label }: { title: string; label: string }) {
 
   return (
     <section ref={ref} id="testimonios" className="band-paper">
-      <div className="shell py-20 sm:py-32 lg:py-40">
+      <div className="shell py-16 sm:py-24 lg:py-28">
         <h2 className="max-w-[16ch] text-3xl font-semibold tracking-tight-brand text-balance sm:text-5xl">{title}</h2>
         <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {TESTIMONIALS.map((item) => (

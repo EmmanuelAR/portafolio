@@ -11,11 +11,6 @@ import { DotPattern } from "@/components/ui/dot-pattern";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 
-const CALL_NOTE: Record<Lang, string> = {
-  es: "Llamada de 15 min · Gratis",
-  en: "15-min call · Free",
-};
-
 const FOOTER: Record<
   Lang,
   { copyright: string; material: string; whatsapp: string; top: string }
@@ -120,7 +115,7 @@ export default function FinalCtaSection({
     >
       {!reduced ? <DotPattern spotlight={dotOk ? spot : undefined} className="final-cta-dots" /> : null}
 
-      <div className="shell relative z-[1] py-20 sm:py-32 lg:py-40">
+      <div className="shell relative z-[1] py-16 sm:py-24 lg:py-28">
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-x-10 xl:gap-x-14">
           <div className="min-w-0">
             <p className="mono-label">{copy.finalKicker}</p>
@@ -158,10 +153,10 @@ export default function FinalCtaSection({
                 )
               }
             >
-              {copy.primaryCta}
+              {copy.callCta}
             </ShimmerButton>
             <p className="mt-3 text-sm leading-relaxed text-quiet lg:max-w-[22ch]">
-              {CALL_NOTE[lang]}
+              {copy.callNote}
             </p>
           </div>
         </div>

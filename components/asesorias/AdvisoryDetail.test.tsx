@@ -50,8 +50,8 @@ test("the landing follows the numbered order and hides cases", () => {
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "Tu negocio puede hacer más, sin que vos tengás que trabajar más."
   );
-  expect(screen.getByText(/Sin que tengás que programar/)).toBeInTheDocument();
-  expect(screen.getByText("Asesoría personalizada · Implementación guiada · 7 días de acompañamiento")).toBeInTheDocument();
+  expect(screen.getByText(/No tenés que programar nada/)).toBeInTheDocument();
+  expect(screen.getByText("Sesión de 90 minutos · 7 días de dudas por WhatsApp · Pagás por SINPE")).toBeInTheDocument();
   expect(
     [...document.querySelectorAll("section")].map((node) => node.id).filter(Boolean)
   ).toEqual([
@@ -59,10 +59,8 @@ test("the landing follows the numbered order and hides cases", () => {
     "problemas",
     "demos",
     "sobre-emmanuel",
-    "paquetes",
-    "sesion",
     "como-empezar",
-    "grok",
+    "paquetes",
     "faq",
     "cta-final",
   ]);
@@ -80,10 +78,8 @@ test("the landing follows the numbered order and hides cases", () => {
     "problemas:mist",
     "demos:paper",
     "sobre-emmanuel:mist",
-    "paquetes:mist",
-    "sesion:paper",
     "como-empezar:paper",
-    "grok:mist",
+    "paquetes:mist",
     "faq:paper",
     "cta-final:ink",
   ]);
@@ -93,7 +89,6 @@ test("the landing follows the numbered order and hides cases", () => {
   expect(screen.queryByText("Resultados que van más allá de la tecnología.")).not.toBeInTheDocument();
   expect(screen.queryByText(/wilson-barbershop|cerebox/i)).not.toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Escribime por WhatsApp" })).not.toBeInTheDocument();
-  expect(screen.queryByRole("link", { name: /llamada exploratoria de 15/i })).not.toBeInTheDocument();
 });
 
 test("the mobile hero puts the copy before the reel and desktop keeps two columns", () => {
@@ -102,7 +97,7 @@ test("the mobile hero puts the copy before the reel and desktop keeps two column
   expect(hero?.querySelector(".mono-label")?.className).toContain("order-1");
   const heading = screen.getByRole("heading", { level: 1 });
   expect(heading.className).toContain("order-2");
-  const subtitle = screen.getByText(/Sin que tengás que programar/).parentElement;
+  const subtitle = screen.getByText(/No tenés que programar nada/).parentElement;
   expect(subtitle?.className).toContain("order-3");
   expect(subtitle?.className).toContain("lg:mt-6");
   const primary = screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" })[0];
@@ -134,23 +129,16 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
 
   const primary = screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" });
-  expect(primary).toHaveLength(4);
-  expect(primary.map((node) => node.getAttribute("href"))).toEqual([
-    href("hero"),
-    href("sessionPackage"),
-    href("session"),
-    href("exploratory"),
-  ]);
-  expect(primary.map((node) => node.closest("section")?.id)).toEqual(["hero", "paquetes", "sesion", "cta-final"]);
+  expect(primary).toHaveLength(2);
+  expect(primary.map((node) => node.getAttribute("href"))).toEqual([href("hero"), href("sessionPackage")]);
+  expect(primary.map((node) => node.closest("section")?.id)).toEqual(["hero", "paquetes"]);
   for (const node of primary) expect(node.className).toMatch(/\bbtn-cta\b/);
   expect(screen.getByRole("link", { name: "Quiero un diagnóstico" })).toHaveAttribute("href", href("discovery"));
-  expect(screen.getByRole("link", { name: /Empezá por Discovery/ })).toHaveAttribute("href", href("discovery"));
   expect(screen.getByRole("link", { name: "Quiero implementarlo completo" })).toHaveAttribute("href", href("setup"));
   expect(screen.getByRole("link", { name: "Quiero acompañamiento" })).toHaveAttribute("href", href("monthly"));
   expect(document.getElementById("paquetes")).toHaveTextContent("Qué incluye");
-  expect(document.getElementById("paquetes")).toHaveTextContent("90 minutos · 7 días de soporte");
+  expect(document.getElementById("paquetes")).toHaveTextContent("90 minutos · 7 días de dudas por WhatsApp");
   expect(whatsappMessage("es", "hero")).toBe(HERO);
-  expect(whatsappMessage("es", "session")).toBe("Hola, quiero información sobre la Business Automation Session.");
 
   const discover = screen.getByRole("link", { name: "Descubrí qué podés automatizar" });
   expect(discover).toHaveAttribute("href", href("hero"));
@@ -165,20 +153,50 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   expect(included.className).toMatch(/\bbtn\b/);
   expect(included.className).not.toMatch(/underline/);
 
-  const call = screen.getByRole("link", { name: "Agendar llamada exploratoria · 15 min" });
-  expect(call).toHaveAttribute("href", href("exploratory"));
-  expect(call.className).toMatch(/\bbtn-cta\b/);
-  expect(call.className).not.toMatch(/\bbtn-primary\b/);
-  expect(call.closest("section")?.id).toBe("como-empezar");
+  const calls = screen.getAllByRole("link", { name: "Agendar mi llamada de 15 min" });
+  expect(calls.map((node) => node.getAttribute("href"))).toEqual([href("exploratory"), href("exploratory")]);
+  expect(calls.map((node) => node.closest("section")?.id)).toEqual(["paquetes", "cta-final"]);
   expect(whatsappMessage("es", "exploratory")).toBe(EXPLORATORY);
   expect(document.getElementById("como-empezar")).toHaveTextContent(
-    "El pago es por SINPE Móvil o transferencia bancaria. Te pasamos los detalles y el diagnóstico por WhatsApp."
+    "Pagás por SINPE Móvil o transferencia."
   );
   expect(document.body.innerHTML).not.toContain("docs.google.com");
   expect(document.body.innerHTML).not.toContain("DIAGNOSTIC_FORM");
   expect(document.getElementById("faq")).toHaveTextContent(
-    "Escribinos por WhatsApp y te pasamos el detalle según tu negocio."
+    "te damos el precio exacto antes de empezar."
   );
+});
+
+test("packages open with the client's situation and only the recommended one is solid", () => {
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  const section = document.getElementById("paquetes")!;
+  expect([...section.querySelectorAll("h3")].map((node) => node.textContent)).toEqual([
+    "“No sé por dónde empezar”",
+    "“Ya sé qué tarea me quita tiempo”",
+    "“Quiero varias cosas andando”",
+    "“Ya tengo algo y quiero mejorarlo”",
+    "“Tengo varias áreas y necesito un mapa”",
+  ]);
+  const solid = section.querySelectorAll(".btn-cta");
+  expect(solid).toHaveLength(1);
+  expect(solid[0].closest("article")?.id).toBe("sesion");
+});
+
+test("old anchors still land on the session card and the tools line", () => {
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  expect(document.getElementById("sesion")).toHaveTextContent("Business Automation Session");
+  expect(document.getElementById("grok")?.closest("section")?.id).toBe("demos");
+  expect(document.getElementById("grok")).toHaveTextContent(
+    "Contenido independiente, sin afiliación ni respaldo de Grok Bot."
+  );
+});
+
+test("the headline experiment swaps the H1 only for variant B", () => {
+  process.env.NEXT_PUBLIC_ASESORIA_AB = "1";
+  document.cookie = "asesoria_headline=b; path=/";
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Dejá de contestar lo mismo todos los días.");
+  document.cookie = "asesoria_headline=; path=/; max-age=0";
 });
 
 test("demos, hours, bio projects, and the reel stay inside their rules", () => {
@@ -191,13 +209,7 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
   expect(screen.getByText("Llevás citas, pagos y seguimientos a mano.")).toBeInTheDocument();
   expect(screen.getByText("Si te identificás con alguna, esta asesoría es para vos.")).toBeInTheDocument();
   expect(screen.getAllByText(new RegExp(SUPPORT_HOURS.es)).length).toBeGreaterThan(0);
-  expect(screen.getByRole("heading", { level: 2, name: "La Business Automation Session" })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { level: 2, name: "Cómo empezar" })).toBeInTheDocument();
-  expect(
-    screen.getByText(
-      "El pago es por SINPE Móvil o transferencia bancaria. Te pasamos los detalles y el diagnóstico por WhatsApp."
-    )
-  ).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 2, name: "Cómo funciona" })).toBeInTheDocument();
   const session = document.getElementById("sesion");
   expect(session).toHaveTextContent("Recomendaciones y próximos pasos.");
   expect(session).toHaveTextContent("El consumo de API y las licencias de herramientas van aparte.");
@@ -207,7 +219,7 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
     "Un ejemplo de tu proceso actual, las herramientas que usás con las cuentas abiertas y el principal problema. Nada de contraseñas."
   );
   expect(faq).not.toHaveTextContent("formulario lleno");
-  expect(faq).toHaveTextContent("Sí. La Business Automation Session se contrata sola.");
+  expect(faq).toHaveTextContent("la sesión se contrata sola");
   expect(faq).toHaveTextContent(
     "La sesión es de 90 minutos y salís con una primera automatización guiada, si el alcance lo permite."
   );
@@ -227,7 +239,7 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
   const cavos = screen.getByRole("link", { name: "Cavos" });
   expect(cavos).toHaveAttribute("href", "https://cavos.xyz/");
   expect(cavos.className).toContain("min-h-11");
-  expect(about?.textContent).toMatch(/Soy Emmanuel Agüero, ingeniero en Sistemas/);
+  expect(about?.textContent).toMatch(/Soy Emmanuel\. Trabajo como ingeniero en una fintech/);
   expect(about?.textContent).toMatch(/Snap Finance/);
   expect(about?.textContent).not.toMatch(/Lumos|Go Stark Me/);
   expect(about?.textContent).not.toMatch(/40k|\$25|95m|ironman|12\+ eventos/i);
@@ -251,10 +263,6 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
   expect(reel).toHaveTextContent("Ver el reel en Instagram");
   expect(reel?.getAttribute("class") ?? "").not.toContain("inset-0");
   expect(screen.queryByRole("img", { name: /Miniatura del reel/ })).not.toBeInTheDocument();
-  expect(screen.getByText("Lo dejamos listo para que trabaje por vos.")).toBeInTheDocument();
-  expect(screen.getByText("Responde mensajes por vos a cualquier hora.")).toBeInTheDocument();
-  expect(screen.getByText("Manda recordatorios.")).toBeInTheDocument();
-  expect(screen.getByText("Hace las tareas repetidas.")).toBeInTheDocument();
   expect(
     screen.getByText("Contenido independiente, sin afiliación ni respaldo de Grok Bot.")
   ).toBeInTheDocument();
@@ -285,15 +293,12 @@ test("english keeps the same structure and the translated messages", () => {
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "Your business can do more, without you having to work more."
   );
-  expect(screen.getAllByRole("link", { name: "I want to automate my business" })).toHaveLength(4);
-  const call = screen.getByRole("link", { name: "Book an exploratory call · 15 min" });
-  expect(call).toHaveAttribute("href", href("exploratory", "en"));
-  expect(call.closest("section")?.id).toBe("como-empezar");
-  expect(
-    screen.getByText(
-      "Payment is by SINPE Móvil or bank transfer. We send you the details and the diagnosis on WhatsApp."
-    )
-  ).toBeInTheDocument();
+  expect(screen.getAllByRole("link", { name: "I want to automate my business" })).toHaveLength(2);
+  for (const call of screen.getAllByRole("link", { name: "Book my 15-min call" })) {
+    expect(call).toHaveAttribute("href", href("exploratory", "en"));
+  }
+  expect(document.getElementById("como-empezar")).toHaveTextContent("You pay by SINPE Móvil or bank transfer.");
+  expect(document.body.textContent).not.toMatch(/accompaniment/i);
   expect(document.getElementById("sesion")).toHaveTextContent("Recommendations and next steps.");
   expect(document.getElementById("sesion")).toHaveTextContent("API usage and tool licenses are separate.");
   expect(document.getElementById("faq")).toHaveTextContent(
@@ -315,7 +320,7 @@ test("buttons and the disclaimer are in the server HTML", () => {
   expect(html).toContain(encodeURIComponent(HERO));
   expect(html).toContain(encodeURIComponent(EXPLORATORY));
   expect(html).toContain("Quiero automatizar mi negocio");
-  expect(html).toContain("Agendar llamada exploratoria · 15 min");
+  expect(html).toContain("Agendar mi llamada de 15 min");
   expect(html).not.toContain("Escribime por WhatsApp");
   expect(html).toContain("Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa.");
   expect(html).toContain(INSTAGRAM_POST);
@@ -349,14 +354,14 @@ test("whatsapp clicks send Contact with a button id and stay no-ops without a pi
   process.env.NEXT_PUBLIC_META_PIXEL_ID = PIXEL_ID;
   const fbq = vi.fn();
   window.fbq = fbq;
-  fireEvent.click(screen.getByRole("link", { name: "Agendar llamada exploratoria · 15 min" }));
+  fireEvent.click(screen.getAllByRole("link", { name: "Agendar mi llamada de 15 min" })[0]);
   const contacts = fbq.mock.calls.filter((call) => call[0] === "track" && call[1] === "Contact");
   expect(contacts.length).toBeGreaterThan(0);
-  expect(contacts.at(-1)?.[2]).toMatchObject({ content_name: "start_exploratory" });
+  expect(contacts.at(-1)?.[2]).toMatchObject({ content_name: "pkg_call" });
   const custom = fbq.mock.calls.filter((call) => call[0] === "trackCustom" && call[1] === "cta_click");
   expect(custom.at(-1)?.[2]).toMatchObject({
-    button_id: "start_exploratory",
-    location: "como_empezar",
+    button_id: "pkg_call",
+    location: "paquetes",
     type: "llamada_exploratoria",
   });
   expect(document.body.innerHTML).not.toContain(PIXEL_ID);
@@ -378,17 +383,14 @@ test("an instagram visit rewrites general whatsapp ctas and keeps each package m
   expect(primary.map((node) => node.getAttribute("href"))).toEqual([
     instagram,
     href("sessionPackage"),
-    instagram,
-    instagram,
   ]);
   expect(screen.getByRole("link", { name: "Quiero un diagnóstico" })).toHaveAttribute("href", href("discovery"));
   expect(screen.getByRole("link", { name: "Quiero implementarlo completo" })).toHaveAttribute("href", href("setup"));
   expect(screen.getByRole("link", { name: "Quiero acompañamiento" })).toHaveAttribute("href", href("monthly"));
   expect(screen.getByRole("link", { name: "Descubrí qué podés automatizar" })).toHaveAttribute("href", instagram);
-  expect(screen.getByRole("link", { name: "Agendar llamada exploratoria · 15 min" })).toHaveAttribute(
-    "href",
-    instagram
-  );
+  for (const call of screen.getAllByRole("link", { name: "Agendar mi llamada de 15 min" })) {
+    expect(call).toHaveAttribute("href", instagram);
+  }
 
   fireEvent.click(primary[0]);
   const custom = fbq.mock.calls.filter((call) => call[0] === "trackCustom" && call[1] === "cta_click");
@@ -427,7 +429,7 @@ test("back link is hidden for one service and points at the list when another ex
 
 test("marking a problem fills the hero message and shows the sticky bar", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
-  expect(screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" })).toHaveLength(4);
+  expect(screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" })).toHaveLength(2);
 
   fireEvent.click(screen.getByRole("button", { name: "Respondés lo mismo por WhatsApp todos los días." }));
 
@@ -445,10 +447,10 @@ test("marking a problem fills the hero message and shows the sticky bar", () => 
     })
   );
   const links = screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" });
-  expect(links).toHaveLength(5);
+  expect(links).toHaveLength(3);
   expect(links[0]).toHaveAttribute("href", filled);
   expect(links[1]).toHaveAttribute("href", href("sessionPackage"));
-  expect(links[4]).toHaveAttribute("href", filled);
+  expect(links[2]).toHaveAttribute("href", filled);
   expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
 });
 
@@ -466,7 +468,7 @@ test("the demos preview on their own, and only a click tells whatsapp what the b
       });
     }
     expect(screen.getByText("2 / 3")).toBeInTheDocument();
-    expect(primary()).toHaveLength(4);
+    expect(primary()).toHaveLength(2);
     expect(primary()[0]).toHaveAttribute("href", href("hero"));
 
     fireEvent.click(screen.getByRole("tab", { name: /Tienda o boutique/ }));
@@ -488,7 +490,7 @@ test("faq answers open and close from the question button", () => {
   expect(button).toHaveAttribute("aria-expanded", "true");
   expect(panel).toHaveAttribute("data-open");
   expect(panel).toHaveTextContent(
-    "Escribinos por WhatsApp y te pasamos el detalle según tu negocio."
+    "Contanos eso por WhatsApp y te damos el precio exacto antes de empezar."
   );
   fireEvent.click(button);
   expect(button).toHaveAttribute("aria-expanded", "false");
@@ -513,18 +515,6 @@ test("demo cards fill the mobile row, snap, and stay in sync with the chat", () 
   fireEvent.keyDown(screen.getByRole("tab", { name: /Tienda o boutique/ }), { key: "ArrowRight" });
   expect(screen.getByRole("tab", { name: /Negocio de servicios/ })).toHaveAttribute("aria-selected", "true");
   expect(screen.getByText("3 / 3")).toBeInTheDocument();
-});
-
-test("Business Setup is a 44px touch target in both languages", () => {
-  const { unmount } = render(<AdvisoryDetail advisory={advisory} lang="es" />);
-  const es = screen.getByRole("link", { name: "Business Setup" });
-  expect(es).toHaveAttribute("href", "#pkg-setup");
-  expect(es.className).toContain("min-h-11");
-  unmount();
-  render(<AdvisoryDetail advisory={advisory} lang="en" />);
-  const en = screen.getByRole("link", { name: "Business Setup" });
-  expect(en).toHaveAttribute("href", "#pkg-setup");
-  expect(en.className).toContain("min-h-11");
 });
 
 test("the chat example keeps the full transcript and can switch niche", () => {

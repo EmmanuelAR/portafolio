@@ -32,9 +32,8 @@ import HeroVideo from "./HeroVideo";
 import ChatDemo from "./ChatDemo";
 import PackagesSection from "./PackagesSection";
 import ProblemsSection from "./ProblemsSection";
-import SessionSection from "./SessionSection";
+import SectionTitle from "./SectionTitle";
 import StartSection from "./StartSection";
-import GrokSection from "./GrokSection";
 import FinalCtaSection from "./FinalCtaSection";
 import Testimonials from "./Testimonials";
 
@@ -78,7 +77,7 @@ function Band({
   id,
   tone,
   children,
-  shellClassName = "py-20 sm:py-32 lg:py-40",
+  shellClassName = "py-16 sm:py-24 lg:py-28",
   reveal = false,
 }: {
   id: string;
@@ -113,47 +112,40 @@ function Band({
   );
 }
 
-function SectionTitle({ children, className = "" }: { children: string; className?: string }) {
-  return (
-    <h2
-      className={`max-w-[16ch] text-3xl font-semibold leading-[1.18] tracking-tight-brand text-balance sm:text-5xl sm:leading-[1.14] ${className}`}
-    >
-      <Marked text={titleMarkup(children)} />
-    </h2>
-  );
-}
-
 export default function CommercialLanding({ disclaimers }: { disclaimers: string[] }) {
   const { lang } = useLang();
   const copy = landingCopy(lang);
   const { marks } = useMarks();
-  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const [variant, setVariant] = useState<"a" | "b">("a");
   const [utmSource, setUtmSource] = useState("");
 
   useEffect(() => {
     captureUtm();
     const source = readUtm().utm_source ?? "";
-    const variant = headlineVariant();
-    if (variant === "b" && headlineRef.current) headlineRef.current.textContent = HEADLINE_B[lang];
-    // The visit's query string is not available while rendering the server HTML.
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- read the URL after hydration
+    // The query string and the headline cookie are not available in the server HTML.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read the visit after hydration
+    setVariant(headlineVariant());
     if (source) setUtmSource(source);
-  }, [lang]);
+  }, []);
 
   const href = (key: MessageKey) =>
     whatsappUrl(visitorWhatsapp({ lang, key, utmSource, marks }));
 
   return (
     <main className="overflow-x-clip">
-      <Band id="hero" tone="paper" shellClassName="pb-20 pt-[4.75rem] sm:pb-32 sm:pt-32 lg:pb-40">
+      <Band id="hero" tone="paper" shellClassName="pb-16 pt-[4.75rem] sm:pb-24 sm:pt-32 lg:pb-28">
         <div className="grid items-start lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center lg:gap-x-16">
           <div className="contents lg:flex lg:flex-col">
             <p className="mono-label order-1 max-w-[36ch] lg:max-w-none">{copy.kicker}</p>
             <h1
-              ref={headlineRef}
               className="order-2 mt-5 max-w-[16ch] text-[2rem] font-semibold leading-[1.12] tracking-brand text-balance sm:text-6xl lg:max-w-none"
             >
-              {HEADLINE_A[lang]}
+              {/* The scroll motion only knows the first render's marker, so B arrives painted. */}
+              <Marked
+                key={variant}
+                draw={variant === "a"}
+                text={titleMarkup((variant === "b" ? HEADLINE_B : HEADLINE_A)[lang])}
+              />
             </h1>
             <div className="order-3 mt-8 max-w-[42ch] lg:mt-6 lg:max-w-none">
               <p className="text-lg leading-relaxed text-secondary">{copy.subtitle}</p>
@@ -198,7 +190,10 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
         <SectionTitle>{copy.demosTitle}</SectionTitle>
         <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-secondary">{copy.demosIntro}</p>
         <DemoPicker lang={lang} />
-        <div className="mt-12">
+        <p id="grok" className="mt-10 max-w-[65ch] scroll-mt-28 text-base leading-relaxed text-secondary">
+          {copy.grokLine} <span className="text-sm">{copy.grokDisclaimer}</span>
+        </p>
+        <div className="mt-8">
           <Wa href={href("hero")} label={copy.discoverCta} buttonId="demo_discover" location="demos" className={CTA} />
         </div>
       </Band>
@@ -212,18 +207,12 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
         <AboutSection copy={copy} />
       </Band>
 
-      <Band id="paquetes" tone="mist" reveal={false}>
-        <PackagesSection copy={copy} lang={lang} />
+      <Band id="como-empezar" tone="paper" reveal>
+        <StartSection copy={copy} />
       </Band>
 
-      <Band id="sesion" tone="paper" reveal={false}>
-        <SessionSection copy={copy} lang={lang} ctaHref={href("session")} />
-      </Band>
-
-      <StartSection copy={copy} exploratoryHref={href("exploratory")} />
-
-      <Band id="grok" tone="mist" reveal>
-        <GrokSection copy={copy} lang={lang} />
+      <Band id="paquetes" tone="mist">
+        <PackagesSection copy={copy} lang={lang} callHref={href("exploratory")} />
       </Band>
 
       <Band id="faq" tone="paper" reveal>
@@ -263,7 +252,7 @@ function DemoPicker({ lang }: { lang: Lang }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const programmaticScroll = useRef(false);
-  const [active, setActive] = useState<NicheId>(() => readDemoParam() ?? "clinicas");
+  const [active, setActive] = useState<NicheId>("clinicas");
   const [autoplay, setAutoplay] = useState(true);
   const [inView, setInView] = useState(false);
   const [progress, setProgress] = useState(0);
