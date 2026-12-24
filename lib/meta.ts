@@ -88,18 +88,22 @@ export function localizedPageMeta({
   };
 }
 
-/** Structured data shared by every page. Role copy follows the active language. */
+/** One identity for the whole site, so search engines join the pages about the same person. */
+export const PERSON_ID = `${SITE_URL}/#emmanuel`;
+
+/** Role copy follows the active language. */
 export function personJsonLd(lang: Lang) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": PERSON_ID,
     name: NAME,
     alternateName: "emmanuel agüero",
     url: SITE_URL,
     image: `${SITE_URL}/brand/avatar-logo.png`,
     jobTitle:
       lang === "en" ? "Founder & Software Engineer" : "Fundador e ingeniero de software",
-    description: portafolioMeta[lang].description,
+    description: hubMeta[lang].description,
     email: `mailto:${LINKS.email}`,
     nationality: { "@type": "Country", name: "Costa Rica" },
     address: {
@@ -138,25 +142,25 @@ export const hubMeta: Record<Lang, { title: string; description: string }> = {
   es: {
     title: "Emmanuel Agüero Rojas — fundador e ingeniero de software",
     description:
-      "Fundador e ingeniero de software. Asesorías para emprendedores, o el portafolio — elegí un camino.",
+      "Construyo productos y automatizo negocios en Costa Rica. Cofundador de Cavos y Studio Framezz, y SDE III en Snap Finance.",
   },
   en: {
     title: SITE_TITLE,
     description:
-      "Founder & software engineer. Advisories for founders, or the portfolio — pick a path.",
+      "I build products and automate businesses in Costa Rica. Co-founder of Cavos and Studio Framezz, and SDE III at Snap Finance.",
   },
 };
 
 export const portafolioMeta: Record<Lang, { title: string; description: string }> = {
   es: {
-    title: "emmanuel agüero — fundador e ingeniero de software",
+    title: "Portafolio de Emmanuel Agüero: Cavos, Framezz y Snap Finance",
     description:
-      "Construyo productos desde Costa Rica para el mundo. Cofundador de Cavos (wallets invisibles) y Framezz (fotos de carrera con selfie); backend engineer en fintech.",
+      "Tres casos con problema, trabajo y resultado: el onboarding de Snap Finance, las wallets de Cavos y las fotos de carrera de Studio Framezz.",
   },
   en: {
-    title: `emmanuel agüero — founder & software engineer · ${SITE_NAME}`,
+    title: "Emmanuel Agüero's portfolio: Cavos, Framezz, and Snap Finance",
     description:
-      "I build products from Costa Rica for the world. Co-founder of Cavos (invisible wallets) and Framezz (selfie-search race photos); backend engineer in fintech.",
+      "Three cases with the problem, the work, and the result: onboarding at Snap Finance, wallets at Cavos, and race photos at Studio Framezz.",
   },
 };
 
@@ -167,8 +171,8 @@ export const pageImageAlt: Record<"home" | "portafolio" | "asesorias", Record<La
     en: "Emmanuel Agüero Rojas — founder & software engineer",
   },
   portafolio: {
-    es: "emmanuel agüero — fundador e ingeniero de software",
-    en: "emmanuel agüero — founder & software engineer",
+    es: "Emmanuel Agüero — fundador e ingeniero de software",
+    en: "Emmanuel Agüero — founder & software engineer",
   },
   asesorias: {
     es: "Asesoría de automatización con IA — Emmanuel Agüero Rojas",
@@ -194,7 +198,7 @@ export const asesoriasCatalogMeta: Record<
       "¿Sin tiempo para redes, con las cuentas enredadas o el inventario a mano? Diagnóstico previo, una sesión de 90 minutos y 7 días de dudas por WhatsApp.",
   },
   en: {
-    title: "AI Automation Advisory for Entrepreneurs in Costa Rica",
+    title: "AI Automation Consulting for Businesses in Costa Rica",
     description:
       "No time for social media, finances tangled, or inventory tracked by hand? A prior diagnosis, a 90-minute session, and 7 days of questions on WhatsApp.",
   },

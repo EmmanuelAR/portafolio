@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { NAME, X_HANDLE } from "@/lib/content";
-import { hubMeta, pageAlternates, personJsonLd } from "@/lib/meta";
+import { hubMeta, pageAlternates } from "@/lib/meta";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import type { Lang } from "@/lib/i18n";
 import { Analytics } from "@vercel/analytics/next";
@@ -100,10 +100,6 @@ export default async function RootLayout({
             __html:
               "(function(){var h=document.documentElement;h.classList.add('js');try{if(!sessionStorage.getItem('ear-intro-seen'))h.classList.add('intro')}catch(e){}})()",
           }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(lang)) }}
         />
       </head>
       <body className="font-sans bg-paper text-ink antialiased">

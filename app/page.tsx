@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hub from "@/components/Hub";
+import PersonJsonLd from "@/components/PersonJsonLd";
 import {
   hubMeta,
   langFromSearchParams,
@@ -30,5 +31,10 @@ export default async function Page({
   searchParams: PageSearchParams;
 }) {
   const lang = langFromSearchParams(await searchParams);
-  return <Hub lang={lang} />;
+  return (
+    <>
+      <PersonJsonLd lang={lang} />
+      <Hub lang={lang} />
+    </>
+  );
 }

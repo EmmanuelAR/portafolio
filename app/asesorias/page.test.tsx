@@ -41,7 +41,7 @@ test("a single service renders the commercial landing on /asesorias", async () =
 
   const scripts = document.querySelectorAll('script[type="application/ld+json"]');
   const blocks = [...scripts].map((node) => JSON.parse(node.innerHTML));
-  expect(blocks.map((block) => block["@type"])).toEqual(["ProfessionalService", "FAQPage"]);
+  expect(blocks.map((block) => block["@type"])).toEqual(["Service", "FAQPage"]);
   const visibleFaq = [...document.querySelectorAll("#faq h3")].map((node) => ({
     question: node.textContent,
     answer: node.nextElementSibling?.textContent,

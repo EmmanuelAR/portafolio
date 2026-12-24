@@ -3,28 +3,25 @@ import { landingOgLines, ogCard } from "./ogCopy";
 test("home open graph copy is spanish by default and english on lang=en", () => {
   expect(ogCard("home", "es").lines.map((line) => line.text)).toEqual([
     "hola. soy emmanuel.",
-    "construyo productos.",
+    "construyo productos",
+    "y automatizo negocios.",
   ]);
   expect(ogCard("home", "en").lines.map((line) => line.text)).toEqual([
     "hi. i'm emmanuel.",
-    "i build products.",
+    "i build products",
+    "and automate businesses.",
   ]);
-  expect(ogCard("home", "es").lines[1].highlight).toBe("productos.");
-  expect(ogCard("home", "en").lines[1].highlight).toBe("products.");
+  expect(ogCard("home", "es").lines[2].highlight).toBe("negocios.");
+  expect(ogCard("home", "en").lines[2].highlight).toBe("businesses.");
 });
 
-test("asesorias and portfolio cards switch language and avoid brand bans", () => {
-  const catalog = ogCard("asesorias", "en");
-  expect(catalog.lines.map((line) => line.text).join(" ")).toMatch(/employee/i);
-  expect(catalog.footer.toLowerCase()).toContain("consulting");
-  expect(catalog.footer.toLowerCase()).not.toContain("advisories");
-
+test("the portfolio card switches language and both cards avoid brand bans", () => {
   const portfolio = ogCard("portafolio", "es");
   expect(portfolio.lines.map((line) => line.text).join(" ")).toContain("fundador");
   expect(portfolio.lines.map((line) => line.text).join(" ").toLowerCase()).not.toContain("founder");
   expect(ogCard("portafolio", "en").lines.map((line) => line.text).join(" ")).toMatch(/software engineer/i);
 
-  for (const kind of ["home", "portafolio", "asesorias"] as const) {
+  for (const kind of ["home", "portafolio"] as const) {
     for (const lang of ["es", "en"] as const) {
       const card = ogCard(kind, lang);
       const blob = JSON.stringify(card).toLowerCase();

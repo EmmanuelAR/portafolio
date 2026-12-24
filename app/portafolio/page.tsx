@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Home from "@/components/Home";
+import PersonJsonLd from "@/components/PersonJsonLd";
 import { getContributions } from "@/lib/github";
 import {
   langFromSearchParams,
@@ -32,5 +33,10 @@ export default async function PortafolioPage({
 }) {
   const lang = langFromSearchParams(await searchParams);
   const contributions = await getContributions("EmmanuelAR");
-  return <Home contributions={contributions} lang={lang} />;
+  return (
+    <>
+      <PersonJsonLd lang={lang} />
+      <Home contributions={contributions} lang={lang} />
+    </>
+  );
 }

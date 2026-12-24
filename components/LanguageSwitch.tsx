@@ -1,5 +1,6 @@
 "use client";
 
+import { content } from "@/lib/content";
 import { useLang, useAlternateUrl } from "@/lib/i18n";
 import NavPillGroup from "./NavPillGroup";
 
@@ -15,7 +16,7 @@ export default function LanguageSwitch() {
 
   return (
     <nav
-      aria-label="Language"
+      aria-label={content[lang].nav.language}
       className="inline-flex h-11 items-center justify-center font-mono text-xs tracking-[0.12em]"
     >
       <NavPillGroup activeId={lang} className="inline-flex h-11 items-center">

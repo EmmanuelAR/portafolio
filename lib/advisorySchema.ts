@@ -3,7 +3,7 @@ import { getAdvisories, type Advisory } from "./asesorias";
 import { landingCopy, nicheCopy, type NicheId } from "./asesoriaLanding";
 import { advisoryCanonicalPath } from "./advisoryRouting";
 import { NAME } from "./content";
-import { pageUrl } from "./meta";
+import { PERSON_ID, pageUrl } from "./meta";
 import { SITE_URL } from "./site";
 
 const LANDING_SLUG = "el-empleado-que-no-se-cansa";
@@ -23,15 +23,16 @@ const serviceCopy = {
   },
 } as const;
 
-function professionalService(name: string, serviceType: string, description: string, url: string) {
+function service(name: string, serviceType: string, description: string, url: string) {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Service",
     name,
     serviceType,
     description,
     provider: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: NAME,
       url: SITE_URL,
     },
@@ -50,7 +51,7 @@ export function serviceJsonLd(
 ) {
   if (slug !== LANDING_SLUG) return null;
   const copy = serviceCopy[lang];
-  return professionalService(
+  return service(
     copy.name,
     copy.serviceType,
     copy.description,
@@ -85,7 +86,7 @@ export function nicheFaqJsonLd(lang: Lang) {
 
 export function nicheJsonLd(id: NicheId, lang: Lang) {
   const copy = nicheCopy(lang, id);
-  return professionalService(copy.title, copy.kicker, copy.metaDescription, pageUrl(`/asesorias/${id}`, lang));
+  return service(copy.title, copy.kicker, copy.metaDescription, pageUrl(`/asesorias/${id}`, lang));
 }
 
 export type { Advisory };

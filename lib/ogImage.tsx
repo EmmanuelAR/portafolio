@@ -29,9 +29,11 @@ function Line({ line, size }: { line: OgLine; size: number }) {
   const after = line.text.slice(at + line.highlight.length);
   return (
     <div style={style}>
-      {before ? <span>{before}</span> : null}
+      {before ? <span style={{ flexShrink: 0 }}>{before}</span> : null}
       <span
         style={{
+          // A line wider than its column must not squeeze the words into each other.
+          flexShrink: 0,
           marginLeft: before ? 16 : 0,
           background: "rgba(74,144,226,0.5)",
           padding: "0 10px",
@@ -136,10 +138,10 @@ function imageResponse(node: ReactElement, font: ArrayBuffer) {
   });
 }
 
-export async function renderCardOg(kind: "home" | "portafolio" | "asesorias", lang: Lang) {
+export async function renderCardOg(kind: "home" | "portafolio", lang: Lang) {
   const card = ogCard(kind, lang);
   const { font, avatar } = await loadAssets();
-  const size = kind === "home" ? 72 : kind === "asesorias" ? 60 : 64;
+  const size = kind === "home" ? 68 : 64;
   return imageResponse(
     <Frame avatar={avatar} footer={card.footer}>
       {card.lines.map((line) => (

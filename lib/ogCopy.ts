@@ -7,60 +7,41 @@ export type OgCard = {
   footer: string;
 };
 
-export function ogCard(kind: "home" | "portafolio" | "asesorias", lang: Lang): OgCard {
+export function ogCard(kind: "home" | "portafolio", lang: Lang): OgCard {
   if (kind === "home") {
     return lang === "en"
       ? {
           lines: [
             { text: "hi. i'm emmanuel." },
-            { text: "i build products.", highlight: "products." },
+            { text: "i build products" },
+            { text: "and automate businesses.", highlight: "businesses." },
           ],
           footer: "cavos · framezz · costa rica",
         }
       : {
           lines: [
             { text: "hola. soy emmanuel." },
-            { text: "construyo productos.", highlight: "productos." },
+            { text: "construyo productos" },
+            { text: "y automatizo negocios.", highlight: "negocios." },
           ],
           footer: "cavos · framezz · costa rica",
-        };
-  }
-
-  if (kind === "portafolio") {
-    return lang === "en"
-      ? {
-          lines: [
-            { text: "founder &" },
-            { text: "software engineer", highlight: "engineer" },
-          ],
-          footer: "portfolio · cavos · framezz",
-        }
-      : {
-          lines: [
-            { text: "fundador e" },
-            { text: "ingeniero de software", highlight: "software" },
-          ],
-          footer: "portafolio · cavos · framezz",
         };
   }
 
   return lang === "en"
     ? {
         lines: [
-          { text: "Your business needs" },
-          { text: "one more employee." },
-          { text: "One who doesn't" },
-          { text: "get tired.", highlight: "tired." },
+          { text: "founder &" },
+          { text: "software engineer", highlight: "engineer" },
         ],
-        footer: "ai automation consulting",
+        footer: "cavos · framezz · snap finance",
       }
     : {
         lines: [
-          { text: "Tu negocio necesita" },
-          { text: "un empleado más." },
-          { text: "Que no se canse.", highlight: "canse." },
+          { text: "fundador e" },
+          { text: "ingeniero de software", highlight: "software" },
         ],
-        footer: "asesorías de automatización con ia",
+        footer: "cavos · framezz · snap finance",
       };
 }
 
