@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 function Unavailable() {
   return (
     <main className="shell flex flex-1 flex-col justify-center pt-28 pb-16">
-      <p className="text-title font-medium tracking-tight-brand">No disponible</p>
+      <p className="text-title font-semibold">No disponible</p>
     </main>
   );
 }

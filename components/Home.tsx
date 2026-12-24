@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { LanguageProvider, type Lang } from "@/lib/i18n";
+import { content } from "@/lib/content";
+import { LanguageProvider, useLang, type Lang } from "@/lib/i18n";
 import type { ContributionData } from "@/lib/github";
 import { MarksProvider, useMarks } from "./marker/MarksProvider";
 import Loader, { INTRO_KEY } from "./Loader";
-import Nav from "./Nav";
+import SiteHeader from "./SiteHeader";
 import Hero from "./Hero";
 import Now from "./Now";
 import About from "./About";
@@ -26,6 +27,8 @@ function restartBlocked(): boolean {
 
 function HomeInner({ contributions }: { contributions: ContributionData }) {
   const { clear } = useMarks();
+  const { lang } = useLang();
+  const { nav } = content[lang];
   const [epoch, setEpoch] = useState(0);
 
   const restart = useCallback(() => {
@@ -65,7 +68,14 @@ function HomeInner({ contributions }: { contributions: ContributionData }) {
       <CVModal />
       <div id="top" key={epoch}>
         <Loader />
-        <Nav />
+        <SiteHeader
+          sections={[
+            { id: "about", label: nav.about },
+            { id: "work", label: nav.work },
+            { id: "talk", label: nav.talk },
+          ]}
+          onCv={() => window.dispatchEvent(new CustomEvent("open-cv"))}
+        />
         <MotionRoot>
           <main>
             <Hero />

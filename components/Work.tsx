@@ -11,13 +11,13 @@ import { Markable } from "./marker/Markable";
 function Case({ v, i }: { v: Venture; i: number }) {
   const host = v.url.replace("https://", "").replace(/\/.*$/, "");
   return (
-    <article className="border-t border-ink/10 py-10 first:border-t-0 first:pt-0 sm:py-12">
+    <article className="border-t border-line py-10 first:border-t-0 first:pt-0 sm:py-12">
       <div data-reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div className="flex min-w-0 items-center gap-4">
           <span className="relative block h-10 w-10 shrink-0 sm:h-12 sm:w-12">
             <Image src={v.logo} alt="" fill sizes="48px" className="object-contain" />
           </span>
-          <h3 className="text-title font-medium tracking-tight-brand">
+          <h3 className="text-title font-semibold">
             <Markable id={`topic-${v.topic}`} label={v.topic} group="topic" className="whitespace-nowrap">
               {v.name}
             </Markable>
@@ -30,8 +30,8 @@ function Case({ v, i }: { v: Venture; i: number }) {
           aria-label={`${v.name} — ${host}`}
           className="mono-label group flex min-h-11 items-center gap-2"
         >
-          <span className="text-ink/35">0{i + 1}</span>
-          <span className="link-grow text-ink/70 group-hover:text-ink">{host}</span>
+          <span className="text-ink-3">0{i + 1}</span>
+          <span className="link-grow text-ink-2 group-hover:text-ink">{host}</span>
           <span aria-hidden className="inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
             ↗
           </span>
@@ -42,13 +42,13 @@ function Case({ v, i }: { v: Venture; i: number }) {
         <Marked text={v.tagline} />
       </p>
       {v.blurb && (
-        <p data-reveal className="mt-4 max-w-[52ch] text-base leading-[1.55] text-ink/70">
+        <p data-reveal className="mt-4 max-w-[52ch] text-base leading-[1.55] text-ink-2">
           {v.blurb}
         </p>
       )}
       <div data-reveal className="mt-4 flex flex-col gap-1.5">
         <Metrics items={v.stats} />
-        {v.tech && <p className="font-mono text-xs tracking-wide text-ink/40">{v.tech}</p>}
+        {v.tech && <p className="font-mono text-xs tracking-wide text-ink-3">{v.tech}</p>}
       </div>
     </article>
   );
@@ -56,16 +56,16 @@ function Case({ v, i }: { v: Venture; i: number }) {
 
 function Experiment({ p }: { p: Project }) {
   return (
-    <li data-reveal className="grid min-w-0 gap-2 border-t border-ink/10 py-5 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-8">
+    <li data-reveal className="grid min-w-0 gap-2 border-t border-line py-5 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-8">
       <div>
         <h4 className="text-base font-medium tracking-tight-brand">
           <Markable id={`topic-${p.topic}`} label={p.topic} group="topic">
             {p.name}
           </Markable>
         </h4>
-        <p className="mt-1 font-mono text-[11px] tracking-wide text-ink/45">{p.stack}</p>
+        <p className="mt-1 font-mono text-[11px] tracking-wide text-ink-3">{p.stack}</p>
       </div>
-      <p className="max-w-[48ch] text-[15px] leading-[1.5] text-ink/70">{p.blurb}</p>
+      <p className="max-w-[48ch] text-[15px] leading-[1.5] text-ink-2">{p.blurb}</p>
     </li>
   );
 }

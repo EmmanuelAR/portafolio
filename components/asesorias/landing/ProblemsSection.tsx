@@ -169,7 +169,7 @@ export default function ProblemsSection({ lang }: { lang: Lang }) {
                   id={`problem-${index}`}
                   label={item.message}
                   group="problem"
-                  className="max-w-full text-lg leading-relaxed text-secondary"
+                  className="max-w-full text-lg leading-relaxed text-ink-2"
                   onFocus={() => setHover(index)}
                 >
                   {item.text}

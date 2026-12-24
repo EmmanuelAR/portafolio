@@ -20,7 +20,7 @@ export default function CasesSection({
       </h2>
       <ul className="mt-6 grid gap-4">
         {CASE_ENTRIES.map((entry) => (
-          <li key={entry.key} data-case={entry.key} className="rounded-[4px] border border-ink/10 p-5">
+          <li key={entry.key} data-case={entry.key} className="rounded-control border border-line p-5">
             <p className="mono-label">{entry.key}</p>
             {entry.quote ? <blockquote>{entry.quote}</blockquote> : null}
             {entry.body ? <p>{entry.body}</p> : null}

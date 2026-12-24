@@ -10,9 +10,9 @@ export default function EmmanuelPhoto({ sizes, caption }: { sizes: string; capti
         width={EMMANUEL_PHOTO.width}
         height={EMMANUEL_PHOTO.height}
         sizes={sizes}
-        className="aspect-[4/5] w-full rounded-[12px] object-cover object-[center_28%]"
+        className="aspect-[4/5] w-full rounded-card object-cover object-[center_28%]"
       />
-      <figcaption className="mt-3 text-sm leading-relaxed text-secondary">{caption}</figcaption>
+      <figcaption className="mt-3 text-sm leading-relaxed text-ink-2">{caption}</figcaption>
     </figure>
   );
 }

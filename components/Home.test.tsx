@@ -12,7 +12,7 @@ test("renders nav with brand wordmark and language toggle", () => {
   expect(langNav).toHaveTextContent("en");
   expect(langNav.querySelector('a[href="/portafolio?lang=en"]')).toBeTruthy();
   expect(langNav.querySelector('a[href="/portafolio"]')).toBeTruthy();
-  expect(screen.getByLabelText("Emmanuel Agüero Rojas — home")).toBeInTheDocument();
+  expect(screen.getByLabelText("Emmanuel Agüero Rojas — inicio")).toBeInTheDocument();
   expect(screen.getByLabelText("menú")).toBeInTheDocument();
 });
 

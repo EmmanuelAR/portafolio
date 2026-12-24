@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import type { LandingCopy } from "@/lib/asesoriaLanding";
-import type { Lang } from "@/lib/i18n";
 import { REDUCED } from "@/lib/gsap";
 import { trackAdvisory } from "@/lib/asesoriaAnalytics";
 import { TITLE_MARKS } from "@/lib/titleMark";
@@ -11,43 +9,18 @@ import { DotPattern } from "@/components/ui/dot-pattern";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 
-const FOOTER: Record<
-  Lang,
-  { copyright: string; material: string; whatsapp: string; top: string }
-> = {
-  es: {
-    copyright: "© 2026 Emmanuel Agüero Rojas",
-    material: "Material",
-    whatsapp: "WhatsApp",
-    top: "Volver arriba ↑",
-  },
-  en: {
-    copyright: "© 2026 Emmanuel Agüero Rojas",
-    material: "Material",
-    whatsapp: "WhatsApp",
-    top: "Back to top ↑",
-  },
-};
-
 export default function FinalCtaSection({
   copy,
-  lang,
-  disclaimers,
   callHref,
-  whatsappHref,
 }: {
   copy: LandingCopy;
-  lang: Lang;
-  disclaimers: string[];
   /** The button promises the free 15-minute call, so it opens that message. */
   callHref: string;
-  whatsappHref: string;
 }) {
   const section = useRef<HTMLElement>(null);
   const [reduced, setReduced] = useState(false);
   const [dotOk, setDotOk] = useState(false);
   const [spot, setSpot] = useState({ x: 50, y: 40, on: false });
-  const labels = FOOTER[lang];
   const highlightWord = TITLE_MARKS[copy.finalTitle];
 
   useEffect(() => {
@@ -101,10 +74,6 @@ export default function FinalCtaSection({
     });
   };
 
-  const scrollTop = () => {
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-  };
-
   return (
     <section
       ref={section}
@@ -121,13 +90,13 @@ export default function FinalCtaSection({
             <p className="mono-label">{copy.finalKicker}</p>
             <ScrollReveal
               as="h2"
-              className="mt-4 max-w-[16ch] text-3xl font-semibold leading-[1.18] tracking-tight-brand text-balance sm:text-5xl sm:leading-[1.14]"
+              className="mt-4 max-w-[16ch] text-title font-semibold text-balance"
               highlightWord={highlightWord}
               reduced={reduced}
             >
               {copy.finalTitle}
             </ScrollReveal>
-            <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-secondary">{copy.finalBody}</p>
+            <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-ink-2">{copy.finalBody}</p>
           </div>
 
           <div
@@ -155,59 +124,10 @@ export default function FinalCtaSection({
             >
               {copy.callCta}
             </ShimmerButton>
-            <p className="mt-3 text-sm leading-relaxed text-quiet lg:max-w-[22ch]">
+            <p className="mt-3 text-sm leading-relaxed text-ink-2 lg:max-w-[22ch]">
               {copy.callNote}
             </p>
           </div>
-        </div>
-
-        <ul className="final-cta-notes mt-16 max-w-[65ch] space-y-2.5 border-t border-[color-mix(in_srgb,white_14%,transparent)] pt-8 text-xs leading-relaxed text-quiet sm:text-[0.8125rem]">
-          {disclaimers.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-
-        <div className="final-cta-bar mt-10 flex flex-col gap-4 border-t border-[color-mix(in_srgb,white_14%,transparent)] pt-6 text-sm text-quiet sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-          <p className="min-w-0">{labels.copyright}</p>
-          <nav
-            aria-label={lang === "es" ? "Enlaces del pie" : "Footer links"}
-            className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2"
-          >
-            <Link
-              href="/material"
-              rel="nofollow"
-              className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 transition-colors hover:text-[var(--asesoria-on-dark)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              {labels.material}
-            </Link>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 transition-colors hover:text-[var(--asesoria-on-dark)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              onClick={() =>
-                trackAdvisory(
-                  "cta_click",
-                  {
-                    button_id: "final_footer_whatsapp",
-                    package: "",
-                    location: "final_footer",
-                    type: "whatsapp",
-                  },
-                  { contact: true }
-                )
-              }
-            >
-              {labels.whatsapp}
-            </a>
-            <button
-              type="button"
-              className="inline-flex min-h-11 min-w-11 items-center text-left underline underline-offset-4 transition-colors hover:text-[var(--asesoria-on-dark)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              onClick={scrollTop}
-            >
-              {labels.top}
-            </button>
-          </nav>
         </div>
       </div>
     </section>

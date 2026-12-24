@@ -2,14 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { LanguageProvider, useLang, useLinkWithLang, type Lang } from "@/lib/i18n";
-import { BRAND } from "@/lib/content";
 import { hubCopy } from "@/lib/hub";
 import { gsap, useGSAP, MOTION_OK, REDUCED } from "@/lib/gsap";
 import { INTRO_KEY } from "./Loader";
 import { MarksProvider } from "./marker/MarksProvider";
-import { BrandName } from "./brand/BrandName";
-import { FaceLive } from "./brand/FaceLive";
-import HeaderBar from "./HeaderBar";
+import SiteHeader from "./SiteHeader";
 
 function HubInner() {
   const { lang } = useLang();
@@ -70,20 +67,13 @@ function HubInner() {
   return (
     <div className="hub relative min-h-dvh bg-paper text-ink">
       <div className="hub-dots" aria-hidden />
-      <HeaderBar
-        brand={
-          <span className="flex min-h-11 items-center gap-2.5" aria-label={BRAND}>
-            <FaceLive priority />
-            <BrandName />
-          </span>
-        }
-      />
+      <SiteHeader home />
 
       <main ref={root} className="shell relative flex min-h-dvh flex-col justify-end pb-16 pt-28 sm:pb-20 lg:pb-24">
         <p data-hub-fade className="mono-label">
           {c.role}
         </p>
-        <h1 className="mt-4 max-w-[18ch] text-display font-medium tracking-brand text-balance wrap-anywhere">
+        <h1 className="mt-4 max-w-[18ch] text-display font-semibold text-balance wrap-anywhere">
           {nameWords.map((word, index) => (
             <span key={`${word}-${index}`} data-hub-word className="hub-blur-word">
               {word}
@@ -91,7 +81,7 @@ function HubInner() {
             </span>
           ))}
         </h1>
-        <p data-hub-fade className="mt-4 max-w-[28ch] text-lead text-ink/70 text-balance">
+        <p data-hub-fade className="mt-4 max-w-[28ch] text-lead text-ink-2 text-balance">
           {c.lead}
         </p>
 
@@ -115,7 +105,7 @@ function HubInner() {
                     <span className="mx-2 opacity-40">—</span>
                     {path.label}
                   </p>
-                  <p className="hub-path-title mt-4 text-title font-medium tracking-tight-brand text-balance">
+                  <p className="hub-path-title mt-4 text-title font-semibold text-balance">
                     <span className="hub-mark">{path.label}</span>
                   </p>
                   <p className="hub-path-blurb mt-3 max-w-[28ch] text-base sm:text-lg">{path.blurb}</p>

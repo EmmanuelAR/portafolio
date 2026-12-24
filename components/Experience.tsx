@@ -13,7 +13,7 @@ export default function Experience() {
   const c = content[lang];
   return (
     <Section id="story" index="05" label={c.experience.heading}>
-      <p data-reveal className="mb-10 max-w-[24ch] text-title font-medium tracking-tight-brand text-balance sm:mb-12">
+      <p data-reveal className="mb-10 max-w-[24ch] text-title font-semibold text-balance sm:mb-12">
         {c.experience.intro}
       </p>
       <StoryLanes jobs={c.experience.jobs.map((job) => ({ org: job.org, start: job.start }))} />
@@ -22,9 +22,9 @@ export default function Experience() {
             <li
               key={i}
               data-reveal
-              className="grid min-w-0 items-baseline gap-2 border-t border-ink/10 py-6 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-10 sm:py-7"
+              className="grid min-w-0 items-baseline gap-2 border-t border-line py-6 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-10 sm:py-7"
             >
-              <span className="font-mono text-xs tracking-wide text-ink/45">{job.period}</span>
+              <span className="font-mono text-xs tracking-wide text-ink-3">{job.period}</span>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-3">
                   {job.logo && (
@@ -43,7 +43,7 @@ export default function Experience() {
                     </a>
                   ) : null}
                 </div>
-                <p className="mt-1 text-[15px] text-ink/55">{job.role}</p>
+                <p className="mt-1 text-[15px] text-ink-3">{job.role}</p>
                 {job.stats && <Metrics items={job.stats} className="mt-2" />}
               </div>
             </li>

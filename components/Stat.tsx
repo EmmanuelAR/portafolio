@@ -9,10 +9,10 @@ export function Metrics({
   className?: string;
 }) {
   return (
-    <p className={`font-mono text-xs leading-relaxed tracking-wide text-ink/60 ${className}`}>
+    <p className={`font-mono text-xs leading-relaxed tracking-wide text-ink-2 ${className}`}>
       {items.map((s, i) => (
         <span key={i}>
-          {i > 0 && <span className="mx-2 text-ink/25">·</span>}
+          {i > 0 && <span className="mx-2 text-ink-3">·</span>}
           {s}
         </span>
       ))}

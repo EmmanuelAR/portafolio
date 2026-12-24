@@ -10,7 +10,8 @@ import {
   type Advisory,
 } from "@/lib/asesorias";
 import { MarksProvider } from "../marker/MarksProvider";
-import SiteChrome from "../SiteChrome";
+import Footer from "../Footer";
+import SiteHeader from "../SiteHeader";
 
 function ListInner({ advisories }: { advisories: Advisory[] }) {
   const { lang } = useLang();
@@ -22,30 +23,30 @@ function ListInner({ advisories }: { advisories: Advisory[] }) {
 
   return (
     <div className="min-h-dvh bg-paper text-ink">
-      <SiteChrome />
+      <SiteHeader />
       <main className="shell pb-20 pt-28 sm:pb-28 sm:pt-32">
         <section>
-          <h1 className="max-w-[18ch] text-display font-medium tracking-brand text-balance">
+          <h1 className="max-w-[18ch] text-display font-semibold text-balance">
             {ui.heroHeading}
           </h1>
-          <p className="mt-6 max-w-[48ch] text-lead text-ink/70 text-balance">
+          <p className="mt-6 max-w-[48ch] text-lead text-ink-2 text-balance">
             {ui.heroSubtitle}
           </p>
         </section>
 
-        <section className="mt-16 border-t border-ink/10 pt-12 sm:mt-20 sm:pt-16">
-          <h2 className="max-w-[28ch] text-title font-medium tracking-tight-brand text-balance">
+        <section className="mt-16 border-t border-line pt-12 sm:mt-20 sm:pt-16">
+          <h2 className="max-w-[28ch] text-title font-semibold text-balance">
             {ui.painHeading}
           </h2>
-          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink/70 sm:text-xl">
+          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-2 sm:text-xl">
             {ui.painIntro}
           </p>
-          <ul className="mt-8 space-y-4 text-lg leading-relaxed text-ink/80 sm:text-xl">
+          <ul className="mt-8 space-y-4 text-lg leading-relaxed text-ink-2 sm:text-xl">
             {ui.painBullets.map((bullet) => (
               <li key={bullet} className="flex gap-3">
                 <span
                   aria-hidden
-                  className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink/40"
+                  className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-3"
                 />
                 <span>{bullet}</span>
               </li>
@@ -56,8 +57,8 @@ function ListInner({ advisories }: { advisories: Advisory[] }) {
           </p>
         </section>
 
-        <section className="mt-16 border-t border-ink/10 pt-12 sm:mt-20 sm:pt-16">
-          <p className="max-w-[56ch] text-lg leading-relaxed text-ink/80 sm:text-xl">
+        <section className="mt-16 border-t border-line pt-12 sm:mt-20 sm:pt-16">
+          <p className="max-w-[56ch] text-lg leading-relaxed text-ink-2 sm:text-xl">
             {ui.solutionText}
           </p>
           <div className="mt-10">
@@ -73,22 +74,22 @@ function ListInner({ advisories }: { advisories: Advisory[] }) {
         </section>
 
         {advisories.length > 0 && (
-          <section className="mt-16 border-t border-ink/10 pt-12 sm:mt-20 sm:pt-16">
+          <section className="mt-16 border-t border-line pt-12 sm:mt-20 sm:pt-16">
             <ul>
               {advisories.map((advisory) => {
                 const copy = advisoryCopy(advisory, lang);
                 return (
-                  <li key={advisory.slug} className="border-b border-ink/10 last:border-b-0">
+                  <li key={advisory.slug} className="border-b border-line last:border-b-0">
                     <Link
                       href={linkWithLang(`/asesorias/${advisory.slug}`)}
-                      className="group grid gap-3 py-8 transition-colors hover:bg-ink/[0.02] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-8 sm:py-10"
+                      className="group grid gap-3 py-8 transition-colors hover:bg-mist sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-8 sm:py-10"
                     >
                       <div>
                         <p className="mono-label">{copy.serviceLabel}</p>
-                        <h3 className="mt-3 text-title font-medium tracking-tight-brand text-balance">
+                        <h3 className="mt-3 text-title font-semibold text-balance">
                           <span className="link-grow">{copy.title}</span>
                         </h3>
-                        <p className="mt-3 max-w-[40ch] text-base text-ink/60 sm:text-lg">
+                        <p className="mt-3 max-w-[40ch] text-base text-ink-2 sm:text-lg">
                           {copy.hookShort}
                         </p>
                       </div>
@@ -101,6 +102,7 @@ function ListInner({ advisories }: { advisories: Advisory[] }) {
           </section>
         )}
       </main>
+      <Footer material />
     </div>
   );
 }

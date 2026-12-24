@@ -73,8 +73,8 @@ test("asesorías is current on the catalog and the detail route", () => {
   const portafolio = screen.getByRole("link", { name: "portafolio" });
   expect(asesorias).toHaveAttribute("aria-current", "page");
   expect(asesorias.className.split(/\s+/)).toContain("text-ink");
-  expect(asesorias.className.split(/\s+/)).not.toContain("text-ink/70");
-  expect(portafolio.className.split(/\s+/)).toContain("text-ink/70");
+  expect(asesorias.className.split(/\s+/)).not.toContain("text-ink-2");
+  expect(portafolio.className.split(/\s+/)).toContain("text-ink-2");
   expect(portafolio).not.toHaveAttribute("aria-current");
   unmount();
 
@@ -114,10 +114,8 @@ test("an english browser without ?lang=en still shows the spanish label", () => 
 
 function headerRoot(): HTMLElement {
   const header = document.querySelector("header");
-  if (header) return header as HTMLElement;
-  const nav = document.querySelector("nav.group\\/nav");
-  if (!nav) throw new Error("missing header");
-  return nav as HTMLElement;
+  if (!header) throw new Error("missing header");
+  return header;
 }
 
 function expectMenu(lang: "en" | "es") {
@@ -130,7 +128,7 @@ function expectMenu(lang: "en" | "es") {
   const asesoriasLabel = lang === "en" ? "Consulting" : "asesorías";
   const portafolioLabel = lang === "en" ? "portfolio" : "portafolio";
 
-  const desktop = root.querySelector(".hidden.items-center.gap-6");
+  const desktop = root.querySelector("nav.hidden.items-center");
   const mobile = root.querySelector("#mobile-nav");
   expect(desktop).toBeTruthy();
   expect(mobile).toBeTruthy();

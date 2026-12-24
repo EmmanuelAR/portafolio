@@ -65,20 +65,20 @@ export default function Hero() {
         <h1
           key={`h1-${lang}`}
           data-split
-          className="max-w-[12ch] text-display font-medium tracking-brand text-balance wrap-anywhere [.js_&]:invisible"
+          className="max-w-[12ch] text-display font-semibold text-balance wrap-anywhere [.js_&]:invisible"
         >
           {c.hero.greeting}
         </h1>
         <p
           key={`h2-${lang}`}
           data-split
-          className="mt-3 max-w-[22ch] text-title font-medium tracking-tight-brand text-balance wrap-anywhere [.js_&]:invisible sm:mt-5"
+          className="mt-3 max-w-[22ch] text-title font-semibold text-balance wrap-anywhere [.js_&]:invisible sm:mt-5"
         >
           <Marked text={c.hero.headline} />
         </p>
 
         <div className="mt-10 flex flex-col gap-8 sm:mt-14">
-          <p data-reveal className="max-w-[40ch] text-lead text-ink/75">
+          <p data-reveal className="max-w-[40ch] text-lead text-ink-2">
             <Marked text={c.hero.lead} />
           </p>
           <div data-reveal className="flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap">

@@ -37,7 +37,7 @@ test("a single service renders the commercial landing on /asesorias", async () =
   expect(
     screen.getByText("Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa.")
   ).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "asesorías" })).toHaveAttribute("href", "/asesorias");
+  expect(screen.getAllByRole("link", { name: "asesorías" })[0]).toHaveAttribute("href", "/asesorias");
 
   const scripts = document.querySelectorAll('script[type="application/ld+json"]');
   const blocks = [...scripts].map((node) => JSON.parse(node.innerHTML));
@@ -66,7 +66,7 @@ test("english /asesorias is the same landing and keeps lang on internal links", 
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "Your business can do more, without you having to work more."
   );
-  expect(screen.getByRole("link", { name: "Consulting" })).toHaveAttribute("href", "/asesorias?lang=en");
+  expect(screen.getAllByRole("link", { name: "Consulting" })[0]).toHaveAttribute("href", "/asesorias?lang=en");
   expect(screen.getAllByRole("link", { name: "I want to automate my business" }).length).toBeGreaterThan(0);
   expect(publicPriceHit(document.body.textContent ?? "")).toBeNull();
 });

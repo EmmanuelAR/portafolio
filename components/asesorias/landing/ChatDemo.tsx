@@ -164,18 +164,18 @@ export default function ChatDemo({
       <div className="wa-phone-bezel">
         <div className="wa-phone-notch" aria-hidden />
         <div className="wa-phone-screen flex flex-col">
-          <header className="flex shrink-0 items-center gap-2.5 border-b border-black/5 bg-[#f0f2f5] px-3 pb-2.5">
+          <header className="flex shrink-0 items-center gap-2.5 border-b border-black/5 bg-[var(--wa-bar)] px-3 pb-2.5">
             <span
               aria-hidden
-              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#25d366] text-[11px] font-semibold tracking-tight text-white"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-semibold tracking-tight text-white"
             >
               {chat.initials}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-medium leading-tight text-[#111b21]">
+              <p className="truncate text-[13px] font-medium leading-tight text-[var(--wa-ink)]">
                 {chat.name}
               </p>
-              <p className="truncate text-[11px] leading-tight text-[#667781]">
+              <p className="truncate text-[11px] leading-tight text-[var(--wa-meta)]">
                 {typing ? status.typing : status.online}
               </p>
             </div>
@@ -215,16 +215,16 @@ export default function ChatDemo({
           </div>
 
           <div
-            className="flex shrink-0 items-center gap-1.5 bg-[#f0f2f5] px-2 py-2"
+            className="flex shrink-0 items-center gap-1.5 bg-[var(--wa-bar)] px-2 py-2"
             aria-hidden
           >
-            <span className="flex size-8 items-center justify-center text-[#54656f]">
+            <span className="flex size-8 items-center justify-center text-[var(--wa-icon)]">
               <EmojiIcon />
             </span>
-            <span className="flex h-8 flex-1 items-center rounded-full bg-white px-3 text-[12px] text-[#667781]">
+            <span className="flex h-8 flex-1 items-center rounded-full bg-white px-3 text-[12px] text-[var(--wa-meta)]">
               {DEMO_COMPOSER[lang]}
             </span>
-            <span className="flex size-8 items-center justify-center text-[#54656f]">
+            <span className="flex size-8 items-center justify-center text-[var(--wa-icon)]">
               <MicIcon />
             </span>
           </div>
@@ -263,12 +263,12 @@ function Bubble({
   return (
     <div className={`flex ${bot ? "justify-end" : "justify-start"}`}>
       <div
-        className={`wa-bubble relative max-w-[88%] px-2.5 pb-1.5 pt-1.5 text-[13px] leading-snug text-[#111b21] ${
-          bot ? "wa-bubble-out bg-[#d9fdd3]" : "wa-bubble-in bg-white"
+        className={`wa-bubble relative max-w-[88%] px-2.5 pb-1.5 pt-1.5 text-[13px] leading-snug text-[var(--wa-ink)] ${
+          bot ? "wa-bubble-out bg-[var(--wa-out)]" : "wa-bubble-in bg-white"
         }`}
       >
         <p>{line.text}</p>
-        <span className="mt-0.5 flex items-center justify-end gap-1 text-[10px] leading-none text-[#667781]">
+        <span className="mt-0.5 flex items-center justify-end gap-1 text-[10px] leading-none text-[var(--wa-meta)]">
           <time dateTime={time}>{time}</time>
           {bot ? <DoubleCheck blue={checked} /> : null}
         </span>
@@ -294,7 +294,7 @@ function DoubleCheck({ blue }: { blue: boolean }) {
       height="11"
       viewBox="0 0 16 11"
       aria-hidden
-      className={blue ? "text-[#53bdeb]" : "text-[#8696a0]"}
+      className={blue ? "text-[var(--wa-check)]" : "text-[var(--wa-hint)]"}
     >
       <path
         fill="currentColor"

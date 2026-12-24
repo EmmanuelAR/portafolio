@@ -297,7 +297,7 @@ test("material metadata is noindex and the route stays out of the sitemap and na
   expect(JSON.stringify(list)).not.toContain("/material");
   expect(sitemap().map((item) => item.url).join("\n")).not.toContain("/material");
   expect(readFileSync("components/HeaderLinks.tsx", "utf8")).not.toContain("/material");
-  expect(readFileSync("components/Nav.tsx", "utf8")).not.toContain("/material");
+  expect(readFileSync("components/SiteHeader.tsx", "utf8")).not.toContain("/material");
 });
 
 test("robots.txt does not disallow /material and keeps the other rules", () => {

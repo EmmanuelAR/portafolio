@@ -1,31 +1,46 @@
 @import "tailwindcss";
 
-/* ear.dev brand tokens — source: Figma xWlfAe3Ck5NBVVoN2SaW0r */
+/**
+ * One set of tokens for the three routes.
+ * Blue means "this is the point": one solid button and one marker per screen,
+ * never text and never the only signal. Orange is only what the visitor marks.
+ */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jbmono), ui-monospace, "SF Mono", Menlo, monospace;
 
-  --color-ink: #000000;
+  --color-ink: #0a0a0a;
+  --color-ink-2: #444444;
+  --color-ink-3: #6b6b70;
+  --color-line: #e4e4e7;
   --color-paper: #ffffff;
-  --color-hl-blue: rgba(74, 144, 226, 0.5);
-  --color-hl-red: rgba(226, 74, 77, 0.5);
-  --color-hl-you: rgba(236, 109, 37, 0.45);
-  --color-accent: #ec6d25;
+  --color-mist: #f7f7f8;
+  --color-on-ink: #f2f2f2;
+  --color-blue: #a4c7f1;
+  --color-blue-hover: #8fb6e6;
+  --color-blue-wash: #edf4fc;
+  --color-visitor: rgba(236, 109, 37, 0.45);
 
-  --tracking-brand: -0.04em;
-  --tracking-tight-brand: -0.03em;
+  --radius-control: 4px;
+  --radius-card: 12px;
 
-  /* Fluid type scale */
-  --text-display: clamp(2.75rem, 1.25rem + 7vw, 8.5rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.04em;
-  --text-title: clamp(2rem, 1rem + 4.5vw, 5.25rem);
-  --text-title--line-height: 1.02;
-  --text-title--letter-spacing: -0.035em;
-  --text-lead: clamp(1.25rem, 1rem + 1.4vw, 2rem);
-  --text-lead--line-height: 1.25;
-  --text-lead--letter-spacing: -0.02em;
+  --tracking-brand: -0.035em;
+  --tracking-tight-brand: -0.02em;
 
+  --text-display: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.03em;
+  --text-title: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.025em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
 }
 
 html {
@@ -70,15 +85,14 @@ body {
 }
 
 ::selection {
-  background: var(--color-hl-blue);
+  background: var(--color-blue);
   color: var(--color-ink);
 }
 
-/* Symmetrical color tags (blue / orange / red). Drawn via background-size. */
+/* Marker strokes: blue is ours, orange is the visitor's. Drawn via background-size. */
 :root {
-  --marker-blue: linear-gradient(var(--color-hl-blue), var(--color-hl-blue));
-  --marker-red: linear-gradient(var(--color-hl-red), var(--color-hl-red));
-  --marker-you: linear-gradient(var(--color-hl-you), var(--color-hl-you));
+  --marker-blue: linear-gradient(var(--color-blue), var(--color-blue));
+  --marker-visitor: linear-gradient(var(--color-visitor), var(--color-visitor));
   --marker-cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23ec6d25%22%20d%3D%22M3%2021%208%203l5%208%208-2-8%2012z%22%2F%3E%3C%2Fsvg%3E");
 }
 
@@ -95,7 +109,7 @@ body {
   padding-inline: 0.1em;
   padding-block: 0;
   margin-inline: -0.1em;
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -108,21 +122,8 @@ body {
   background-size: 100% 100%;
   line-height: 1.05;
   margin-block: 0.06em;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
-.hl-red {
-  background-image: var(--marker-red);
-}
-.hl-you {
-  background-image: var(--marker-you);
-}
-.hl.hl-accent {
-  color: var(--color-accent);
-  background-image: none;
-  padding: 0;
-  margin-inline: 0;
-}
-
 /* Visitor marks: orange tag that fits the text block. */
 .markable {
   appearance: none;
@@ -132,7 +133,7 @@ body {
   max-width: 100%;
   vertical-align: baseline;
   background-color: transparent;
-  background-image: var(--marker-you);
+  background-image: var(--marker-visitor);
   background-repeat: no-repeat;
   background-position: left center;
   background-size: 0% 100%;
@@ -143,7 +144,7 @@ body {
   letter-spacing: inherit;
   color: inherit;
   text-align: left;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   transition: background-size 0.2s ease;
@@ -165,7 +166,7 @@ body {
   background-size: 0% 100%;
   padding: 0.06em 0.2em;
   margin-inline: -0.2em;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   transition: background-size 0.35s ease;
@@ -185,8 +186,8 @@ body {
   left: 0;
   top: 0;
   z-index: 0;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--asesoria-ink) 6%, var(--asesoria-mist));
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-ink) 6%, var(--color-mist));
   pointer-events: none;
   transition:
     transform 250ms ease,
@@ -199,9 +200,9 @@ body {
 }
 .problem-cell-inner {
   min-height: 100%;
-  border: 1px solid color-mix(in srgb, var(--asesoria-ink) 10%, transparent);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--asesoria-paper) 72%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-paper) 72%, transparent);
   transition: border-color 200ms ease, background-color 200ms ease;
 }
 .problem-num {
@@ -210,14 +211,14 @@ body {
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: color-mix(in srgb, var(--asesoria-ink) 40%, transparent);
+  color: var(--color-ink-3);
 }
 .problem-rule {
   display: block;
   width: 100%;
   height: 1px;
   transform-origin: left center;
-  background: color-mix(in srgb, var(--asesoria-ink) 22%, transparent);
+  background: color-mix(in srgb, var(--color-ink) 22%, transparent);
 }
 .problem-title-word {
   display: inline;
@@ -260,7 +261,7 @@ body {
   z-index: 0;
   background-image: radial-gradient(
     circle,
-    color-mix(in srgb, var(--color-ink) 12%, transparent) 1px,
+    var(--color-line) 1px,
     transparent 1px
   );
   background-size: 18px 18px;
@@ -291,9 +292,9 @@ body {
 .hub-path {
   min-height: 100%;
   padding: 1.75rem 1.5rem;
-  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
-  border-radius: 16px;
-  background: #f7f7f7;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-mist);
   color: var(--color-ink);
   text-decoration: none;
   transition:
@@ -326,11 +327,11 @@ body {
   transition: color 250ms ease;
 }
 .hub-path-kicker {
-  color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  color: var(--color-ink-3);
   transition: color 250ms ease;
 }
 .hub-path-blurb {
-  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  color: var(--color-ink-2);
   transition: color 250ms ease;
 }
 .hub-path-title {
@@ -339,7 +340,7 @@ body {
 .hub-path-arrow {
   display: inline-block;
   width: fit-content;
-  color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  color: var(--color-ink-3);
   transition:
     transform 250ms ease,
     letter-spacing 250ms ease,
@@ -397,10 +398,10 @@ body {
   flex-direction: column;
 }
 .asesorias .faq-item {
-  border-bottom: 1px solid var(--asesoria-line);
+  border-bottom: 1px solid var(--color-line);
 }
 .asesorias .faq-item:first-child {
-  border-top: 1px solid var(--asesoria-line);
+  border-top: 1px solid var(--color-line);
 }
 .asesorias .faq-header {
   margin: 0;
@@ -417,7 +418,7 @@ body {
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.35;
-  color: var(--asesoria-ink);
+  color: var(--color-ink);
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -425,10 +426,10 @@ body {
 }
 .asesorias .faq-trigger:hover,
 .asesorias .faq-trigger:focus-visible {
-  color: color-mix(in srgb, var(--asesoria-cta) 42%, #1e4f8c);
+  color: var(--color-ink-2);
 }
 .asesorias .faq-trigger:focus-visible {
-  outline: 2px solid var(--asesoria-ink);
+  outline: 2px solid var(--color-ink);
   outline-offset: 4px;
 }
 .asesorias .faq-trigger-label {
@@ -451,7 +452,7 @@ body {
   max-width: 52ch;
   font-size: 1rem;
   line-height: 1.625;
-  color: var(--asesoria-secondary);
+  color: var(--color-ink-2);
 }
 
 /* With JS: animate panel height via Base UI CSS variables. */
@@ -514,11 +515,11 @@ html:not(.js) .asesorias .faq-icon {
 /* Small mono metadata label */
 .mono-label {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1;
-  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  color: var(--color-ink-3);
 }
 
 /* Underline that grows on hover */
@@ -586,7 +587,7 @@ html:not(.js) .asesorias .faq-icon {
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
   border-radius: 9999px;
-  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  border: 1px solid var(--color-line);
   background: color-mix(in srgb, var(--color-paper) 82%, transparent);
   box-shadow:
     0 1px 2px color-mix(in srgb, var(--color-ink) 4%, transparent),
@@ -719,10 +720,11 @@ html:not(.js) .asesorias .faq-icon {
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   padding: 0.875rem 1.375rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 600;
   letter-spacing: -0.01em;
   touch-action: manipulation;
   transition:
@@ -733,21 +735,22 @@ html:not(.js) .asesorias .faq-icon {
   will-change: transform;
 }
 .btn-primary {
-  background: var(--color-ink);
-  color: var(--color-paper);
-  border: 1px solid var(--color-ink);
+  background: var(--color-blue);
+  color: var(--color-ink);
+  border: 1px solid var(--color-blue);
 }
 .btn-primary:hover {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-blue-hover);
+  border-color: var(--color-blue-hover);
 }
 .btn-secondary {
   background: transparent;
   color: var(--color-ink);
-  border: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent);
+  border: 1px solid var(--color-ink-2);
 }
 .btn-secondary:hover {
   border-color: var(--color-ink);
+  background: var(--color-mist);
 }
 
 /* Focus */
@@ -756,65 +759,31 @@ html:not(.js) .asesorias .faq-icon {
   outline-offset: 3px;
 }
 
-/* Asesorías palette. Swap these tokens to recolor the landing. */
-.asesorias {
-  --asesoria-ink: #0a0a0a;
-  --asesoria-secondary: #444444;
-  --asesoria-paper: #ffffff;
-  --asesoria-mist: #f7f7f8;
-  --asesoria-line: #e4e4e7;
-  --asesoria-cta: #a4c7f1;
-  --asesoria-cta-hover: #8fb6e6;
-  --asesoria-wash: #edf4fc;
-  --asesoria-cta-ink: #0a0a0a;
-  --asesoria-on-dark: #ffffff;
-  --asesoria-secondary-on-dark: #f2f2f2;
-  color: var(--asesoria-ink);
-  background: var(--asesoria-paper);
-  font-weight: 400;
+.band-paper {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
-.asesorias :is(h1, h2) {
-  font-weight: 600;
-}
-.asesorias :is(h3, h4) {
-  font-weight: 500;
-}
-.asesorias .mono-label {
-  font-size: 0.8125rem;
-  line-height: 1.35;
-  font-weight: 400;
-  color: var(--asesoria-secondary);
-}
-.asesorias .text-quiet,
-.asesorias .text-secondary {
-  color: var(--asesoria-secondary);
-}
-.asesorias .band-paper {
-  background: var(--asesoria-paper);
-  color: var(--asesoria-ink);
-}
-.asesorias .band-mist {
-  background: var(--asesoria-mist);
-  color: var(--asesoria-ink);
+.band-mist {
+  background: var(--color-mist);
+  color: var(--color-ink);
 }
 .asesorias main > section + section {
-  border-top: 1px solid var(--asesoria-line);
+  border-top: 1px solid var(--color-line);
 }
-.asesorias .band-ink {
-  background: #000;
-  color: var(--asesoria-on-dark);
-  border-top-color: var(--asesoria-line);
+.band-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-top-color: var(--color-line);
 }
-.asesorias .band-ink .mono-label,
-.asesorias .band-ink .text-quiet,
-.asesorias .band-ink .text-secondary {
-  color: var(--asesoria-secondary-on-dark);
+.band-ink .mono-label,
+.band-ink .text-ink-2 {
+  color: var(--color-on-ink);
 }
 /* Final CTA — celeste mark on black; dots stay behind copy. */
 .asesorias .final-cta .scroll-reveal-mark,
 .asesorias .final-cta .hl {
-  background-image: linear-gradient(var(--asesoria-cta), var(--asesoria-cta));
-  color: var(--asesoria-cta-ink);
+  background-image: linear-gradient(var(--color-blue), var(--color-blue));
+  color: var(--color-ink);
 }
 .asesorias .final-cta-dots {
   z-index: 0;
@@ -835,33 +804,8 @@ html:not(.js) .asesorias .faq-icon {
     transform: none !important;
   }
 }
-.asesorias .btn-cta {
-  background: var(--asesoria-cta);
-  color: var(--asesoria-cta-ink);
-  border: 1px solid var(--asesoria-cta);
-}
-.asesorias .btn-cta:hover {
-  background: var(--asesoria-cta-hover);
-  border-color: var(--asesoria-cta-hover);
-  color: var(--asesoria-cta-ink);
-}
-.asesorias .btn-secondary {
-  background: transparent;
-  color: var(--asesoria-ink);
-  border: 1px solid var(--asesoria-secondary);
-}
-.asesorias .btn-secondary:hover {
-  background: transparent;
-  color: var(--asesoria-ink);
-  border-color: var(--asesoria-ink);
-}
-.asesorias .btn-cta:focus-visible,
-.asesorias .btn-secondary:focus-visible {
-  outline: 2px solid var(--asesoria-ink);
-  outline-offset: 3px;
-}
-.asesorias .band-ink .btn-cta:focus-visible {
-  outline-color: #fff;
+.band-ink :focus-visible {
+  outline-color: var(--color-paper);
 }
 .asesorias section[id] {
   scroll-margin-top: 5.5rem;
@@ -870,15 +814,6 @@ html:not(.js) .asesorias .faq-icon {
    end of the scroll. The notes and footer sit under it, so the section's
    bottom padding stays short. */
 @media (max-width: 639px) {
-  .asesorias #cta-final .shell {
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
-  }
-  .asesorias #cta-final .final-cta-notes {
-    margin-top: 2rem;
-  }
-  .asesorias #cta-final .final-cta-bar {
-    margin-top: 1.5rem;
-  }
   .asesorias #cta-final .final-cta-action {
     scroll-margin-top: 6rem;
   }
@@ -917,7 +852,16 @@ html:not(.js) .asesorias .faq-icon {
   }
 }
 /* WhatsApp phone demo — "Lo que se puede automatizar" */
+/* The mock keeps the colors people know from the app; they live only here. */
 .asesorias .wa-phone {
+  --wa-ink: #111b21;
+  --wa-icon: #54656f;
+  --wa-meta: #667781;
+  --wa-hint: #8696a0;
+  --wa-check: #53bdeb;
+  --wa-bar: #f0f2f5;
+  --wa-chat: #efeae2;
+  --wa-out: #d9fdd3;
   width: min(100%, 18.75rem);
 }
 .asesorias .wa-phone-bezel {
@@ -926,8 +870,8 @@ html:not(.js) .asesorias .faq-icon {
   aspect-ratio: 433 / 882;
   margin-inline: auto;
   border-radius: 2.25rem;
-  border: 2px solid #1a1a1a;
-  background: #0a0a0a;
+  border: 2px solid var(--color-ink);
+  background: var(--color-ink);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   padding: 0.55rem;
 }
@@ -940,21 +884,21 @@ html:not(.js) .asesorias .faq-icon {
   height: 1.05rem;
   transform: translateX(-50%);
   border-radius: 999px;
-  background: #0a0a0a;
+  background: var(--color-ink);
   pointer-events: none;
 }
 .asesorias .wa-phone-screen {
   height: 100%;
   overflow: hidden;
   border-radius: 1.75rem;
-  background: #efeae2;
+  background: var(--wa-chat);
 }
 .asesorias .wa-phone-screen > header {
   /* Clear the decorative notch; gray bar continues behind it. */
   padding-top: 1.65rem;
 }
 .asesorias .wa-chat-bg {
-  background-color: #efeae2;
+  background-color: var(--wa-chat);
   background-image:
     radial-gradient(rgba(0, 0, 0, 0.035) 0.6px, transparent 0.7px),
     radial-gradient(rgba(0, 0, 0, 0.025) 0.6px, transparent 0.7px);
@@ -975,11 +919,11 @@ html:not(.js) .asesorias .faq-icon {
 }
 .asesorias .wa-bubble-in::before {
   left: -0.2rem;
-  background: radial-gradient(circle at 0 0, transparent 0.45rem, #fff 0.5rem);
+  background: radial-gradient(circle at 0 0, transparent 0.45rem, var(--color-paper) 0.5rem);
 }
 .asesorias .wa-bubble-out::before {
   right: -0.2rem;
-  background: radial-gradient(circle at 100% 0, transparent 0.45rem, #d9fdd3 0.5rem);
+  background: radial-gradient(circle at 100% 0, transparent 0.45rem, var(--wa-out) 0.5rem);
 }
 .asesorias .wa-msg-in {
   animation: wa-msg-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -998,7 +942,7 @@ html:not(.js) .asesorias .faq-icon {
   width: 0.35rem;
   height: 0.35rem;
   border-radius: 999px;
-  background: #667781;
+  background: var(--wa-meta);
   animation: wa-dot 1.05s ease-in-out infinite;
 }
 .asesorias .wa-dot:nth-child(2) {
@@ -1029,7 +973,7 @@ html:not(.js) .asesorias .faq-icon {
 /* About — project rows */
 .asesorias .about-project-row:hover,
 .asesorias .about-project-row:focus-visible {
-  background: color-mix(in srgb, var(--asesoria-ink) 3.5%, var(--asesoria-paper));
+  background: color-mix(in srgb, var(--color-ink) 3.5%, var(--color-paper));
 }
 .asesorias .about-project-arrow {
   display: inline-block;
