@@ -38,7 +38,7 @@ export const hubCopy: Record<
     proof: [
       { value: "~$95M", text: "a month goes through the onboarding i run at Snap Finance" },
       { value: "$25K", text: "pre-seed for Cavos" },
-      { value: "40K+", text: "photos delivered by Studio Framezz" },
+      { value: "40K+", text: "race photos indexed by Studio Framezz" },
     ],
   },
   es: {
@@ -61,7 +61,7 @@ export const hubCopy: Record<
     proof: [
       { value: "~$95M", text: "al mes pasan por el onboarding que llevo en Snap Finance" },
       { value: "$25K", text: "de pre-seed para Cavos" },
-      { value: "40K+", text: "fotos entregadas con Studio Framezz" },
+      { value: "40K+", text: "fotos de carreras indexadas en Studio Framezz" },
     ],
   },
 };
