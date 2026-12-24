@@ -1,91 +1,69 @@
-import { INSTAGRAM_WHATSAPP, whatsappMessage } from "./asesoriaLanding";
-import { composeCallNotes, composeMailto, composeWhatsapp, visitorWhatsapp, type Mark } from "./marks";
+import { HERO_MESSAGE, INSTAGRAM_WHATSAPP, whatsappMessage } from "./asesoriaLanding";
+import { composeCallNotes, composeMailto, marksSentence, visitorWhatsapp, type Mark } from "./marks";
 
-const HERO = whatsappMessage("es", "hero");
-const HERO_EN = whatsappMessage("en", "hero");
+const SHOP: Mark = { id: "business-tiendas", label: "tienda", phrase: "una tienda", group: "business" };
+const REPEAT: Mark = { id: "problem-0", label: "respondo lo mismo por WhatsApp todos los días", group: "problem" };
+const LATE: Mark = { id: "problem-1", label: "pierdo clientes por no responder a tiempo", group: "problem" };
 
-test("an empty selection returns the hero template unchanged", () => {
-  expect(composeWhatsapp({ lang: "es", template: HERO, problems: [] })).toBe(HERO);
-  expect(composeWhatsapp({ lang: "en", template: HERO_EN, problems: [] })).toBe(HERO_EN);
+const SHOP_EN: Mark = { ...SHOP, label: "shop", phrase: "a shop" };
+const REPEAT_EN: Mark = { ...REPEAT, label: "I answer the same things on WhatsApp every day" };
+const LATE_EN: Mark = { ...LATE, label: "I lose customers by not replying in time" };
+const HAND_EN: Mark = { id: "problem-2", label: "I handle appointments by hand", group: "problem" };
+
+test("no message ships a blank for the visitor to fill", () => {
+  for (const lang of ["es", "en"] as const) {
+    for (const key of ["hero", "session", "exploratory", "discovery", "sessionPackage", "setup", "monthly"] as const) {
+      expect(visitorWhatsapp({ lang, key, marks: [] })).toBe(whatsappMessage(lang, key));
+      expect(whatsappMessage(lang, key)).not.toContain("___");
+    }
+  }
 });
 
-test("fills the business and problem blanks and leaves the other blank", () => {
-  expect(
-    composeWhatsapp({
-      lang: "es",
-      template: HERO,
-      business: { label: "clínica dental" },
-      problems: [],
-    })
-  ).toBe(
-    "Hola Emmanuel, quiero automatizar mi negocio. Tengo un negocio de clínica dental y mi principal problema es ___."
+test("marks read as one natural sentence in the page language", () => {
+  expect(marksSentence("es", [])).toBe("");
+  expect(marksSentence("es", [SHOP])).toBe("Tengo una tienda.");
+  expect(marksSentence("es", [REPEAT])).toBe(
+    "Mi principal problema es que respondo lo mismo por WhatsApp todos los días."
   );
-  expect(
-    composeWhatsapp({
-      lang: "es",
-      template: HERO,
-      problems: ["respondo lo mismo por WhatsApp todos los días"],
-    })
-  ).toBe(
-    "Hola Emmanuel, quiero automatizar mi negocio. Tengo un negocio de ___ y mi principal problema es respondo lo mismo por WhatsApp todos los días."
+  expect(marksSentence("es", [SHOP, REPEAT, LATE])).toBe(
+    "Tengo una tienda y mis principales problemas son que respondo lo mismo por WhatsApp todos los días y que pierdo clientes por no responder a tiempo."
+  );
+  expect(marksSentence("en", [SHOP_EN, REPEAT_EN])).toBe(
+    "I have a shop and my main problem is that I answer the same things on WhatsApp every day."
+  );
+  expect(marksSentence("en", [REPEAT_EN, LATE_EN, HAND_EN])).toBe(
+    "My main problems are that I answer the same things on WhatsApp every day, that I lose customers by not replying in time and that I handle appointments by hand."
   );
 });
 
-test("joins several problems in the page language", () => {
-  expect(
-    composeWhatsapp({
-      lang: "es",
-      template: HERO,
-      business: { label: "tienda" },
-      problems: ["llevo citas, pagos y seguimientos a mano", "pierdo clientes por no responder a tiempo"],
-    })
-  ).toContain("tienda y mi principal problema es llevo citas, pagos y seguimientos a mano y pierdo clientes");
-  expect(
-    composeWhatsapp({
-      lang: "en",
-      template: HERO_EN,
-      business: { label: "shop" },
-      problems: ["I answer the same things on WhatsApp every day", "I lose customers by not replying in time", "I handle appointments by hand"],
-    })
-  ).toContain("I answer the same things on WhatsApp every day, I lose customers by not replying in time and I handle appointments by hand");
+test("the hero keeps its question last and the call message appends the marks", () => {
+  expect(visitorWhatsapp({ lang: "es", key: "hero", marks: [SHOP, REPEAT] })).toBe(
+    `${HERO_MESSAGE.es.opening} Tengo una tienda y mi principal problema es que respondo lo mismo por WhatsApp todos los días. ${HERO_MESSAGE.es.ask}`
+  );
+  expect(visitorWhatsapp({ lang: "es", key: "exploratory", marks: [SHOP] })).toBe(
+    `${whatsappMessage("es", "exploratory")} Tengo una tienda.`
+  );
 });
 
 test("instagram visits keep their message and append a sentence only after a mark", () => {
-  expect(
-    composeWhatsapp({
-      lang: "es",
-      template: HERO,
-      instagramTemplate: INSTAGRAM_WHATSAPP.es,
-      problems: [],
-    })
-  ).toBe(INSTAGRAM_WHATSAPP.es);
-  expect(
-    composeWhatsapp({
-      lang: "es",
-      template: HERO,
-      instagramTemplate: INSTAGRAM_WHATSAPP.es,
-      business: { label: "clínica dental", phrase: "una clínica dental" },
-      problems: ["respondo lo mismo por WhatsApp todos los días"],
-    })
-  ).toBe(
-    `${INSTAGRAM_WHATSAPP.es} Mi negocio es una clínica dental. Mi principal problema es respondo lo mismo por WhatsApp todos los días.`
-  );
+  const visit = { lang: "es", utmSource: "instagram" } as const;
+  for (const key of ["hero", "session", "exploratory"] as const) {
+    expect(visitorWhatsapp({ ...visit, key, marks: [] })).toBe(INSTAGRAM_WHATSAPP.es);
+    expect(visitorWhatsapp({ ...visit, key, marks: [SHOP, REPEAT] })).toBe(
+      `${INSTAGRAM_WHATSAPP.es} ${marksSentence("es", [SHOP, REPEAT])}`
+    );
+  }
 });
 
-test("package messages ignore marks; the hero and instagram general ctas do not", () => {
-  const marks: Mark[] = [
-    { id: "business-tiendas", label: "tienda", phrase: "una tienda", group: "business" },
-    { id: "problem-0", label: "respondo lo mismo por WhatsApp todos los días", group: "problem" },
-  ];
-  expect(visitorWhatsapp({ lang: "es", key: "discovery", marks })).toBe(whatsappMessage("es", "discovery"));
-  expect(visitorWhatsapp({ lang: "es", key: "sessionPackage", marks })).toBe(whatsappMessage("es", "sessionPackage"));
-  expect(visitorWhatsapp({ lang: "es", key: "setup", marks })).toBe(whatsappMessage("es", "setup"));
-  expect(visitorWhatsapp({ lang: "es", key: "monthly", marks })).toBe(whatsappMessage("es", "monthly"));
-  expect(visitorWhatsapp({ lang: "es", key: "hero", marks })).toContain("negocio de tienda");
-  expect(visitorWhatsapp({ lang: "es", key: "session", marks })).toBe(whatsappMessage("es", "session"));
-  expect(visitorWhatsapp({ lang: "es", key: "hero", utmSource: "instagram", marks })).toContain(INSTAGRAM_WHATSAPP.es);
-  expect(visitorWhatsapp({ lang: "es", key: "hero", utmSource: "instagram", marks })).toContain("Mi negocio es una tienda.");
-  expect(visitorWhatsapp({ lang: "es", key: "exploratory", utmSource: "instagram", marks: [] })).toBe(INSTAGRAM_WHATSAPP.es);
+test("package messages ignore marks, with or without an instagram visit", () => {
+  for (const key of ["discovery", "sessionPackage", "setup", "monthly"] as const) {
+    for (const utmSource of [null, "instagram"]) {
+      expect(visitorWhatsapp({ lang: "es", key, utmSource, marks: [SHOP, REPEAT] })).toBe(
+        whatsappMessage("es", key)
+      );
+    }
+  }
+  expect(visitorWhatsapp({ lang: "es", key: "session", marks: [SHOP] })).toBe(whatsappMessage("es", "session"));
 });
 
 test("call notes and mailto stay empty until something is marked", () => {

@@ -86,11 +86,7 @@ export function MarksProvider({
   }, []);
 
   const replaceGroup = useCallback((mark: Mark) => {
-    setMarks((current) => {
-      const rest = current.filter((item) => item.group !== mark.group);
-      if (current.some((item) => item.id === mark.id)) return rest;
-      return [...rest, mark];
-    });
+    setMarks((current) => [...current.filter((item) => item.group !== mark.group), mark]);
   }, []);
 
   const clear = useCallback(() => setMarks([]), []);

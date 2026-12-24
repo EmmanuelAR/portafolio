@@ -31,65 +31,50 @@ export type MessageKey =
   | "sessionPackage"
   | "setup"
   | "monthly"
-  | "exploratory"
-  | "book"
-  | "clinicas"
-  | "tiendas"
-  | "servicios";
+  | "exploratory";
 
 /** General CTAs only. Package-card messages stay on their own text. */
 const GENERAL_WHATSAPP_KEYS = new Set<MessageKey>([
   "hero",
   "session",
   "exploratory",
-  "clinicas",
-  "tiendas",
-  "servicios",
 ]);
-
-export function isGeneralMessage(key: MessageKey): boolean {
-  return GENERAL_WHATSAPP_KEYS.has(key);
-}
 
 export const INSTAGRAM_WHATSAPP = {
   es: "Hola Emmanuel, vi tu contenido en Instagram y quiero que revisés mi negocio para ver qué le automatizarías.",
   en: "Hi Emmanuel, I saw your content on Instagram and I want you to review my business to see what you would automate for it.",
 } as const;
 
+/** Split so the visitor's marks can go between the opening and the question. */
+export const HERO_MESSAGE = {
+  es: {
+    opening: "Hola Emmanuel, quiero automatizar una tarea de mi negocio.",
+    ask: "¿Me ayudás a ver por dónde empezar?",
+  },
+  en: {
+    opening: "Hi Emmanuel, I want to automate a task in my business.",
+    ask: "Can you help me see where to start?",
+  },
+} as const;
+
 const MESSAGES: Record<Lang, Record<MessageKey, string>> = {
   es: {
-    hero: "Hola Emmanuel, quiero automatizar mi negocio. Tengo un negocio de ___ y mi principal problema es ___.",
+    hero: `${HERO_MESSAGE.es.opening} ${HERO_MESSAGE.es.ask}`,
     discovery: "Hola, me interesa el paquete Discovery. Quiero saber qué puedo automatizar en mi negocio.",
-    session: "Hola, quiero información sobre la Automation Session.",
+    session: "Hola, quiero información sobre la Business Automation Session.",
     sessionPackage: "Hola, me interesa la Business Automation Session. Quiero automatizar una tarea de mi negocio.",
     setup: "Hola, me interesa el Business Setup. Quiero implementar automatizaciones en mi negocio.",
     monthly: "Hola, me interesa el Acompañamiento mensual. Quiero seguir mejorando las automatizaciones de mi negocio.",
-    exploratory:
-      "Hola Emmanuel, quiero agendar una llamada exploratoria de 15 minutos. Mi negocio es: ___ y lo que más me quita tiempo es: ___",
-    book: "Hola Emmanuel, quiero agendar mi sesión. Tengo un negocio de ___ y mi principal problema es ___.",
-    clinicas:
-      "Hola Emmanuel, quiero automatizar mi negocio. Tengo una clínica en Costa Rica y mi principal problema es ___.",
-    tiendas:
-      "Hola Emmanuel, quiero automatizar mi negocio. Tengo una tienda en Costa Rica y mi principal problema es ___.",
-    servicios:
-      "Hola Emmanuel, quiero automatizar mi negocio. Tengo un negocio de servicios en Costa Rica y mi principal problema es ___.",
+    exploratory: "Hola Emmanuel, quiero agendar la llamada exploratoria de 15 minutos.",
   },
   en: {
-    hero: "Hi Emmanuel, I want to automate my business. I have a ___ business and my main problem is ___.",
+    hero: `${HERO_MESSAGE.en.opening} ${HERO_MESSAGE.en.ask}`,
     discovery: "Hi, I'm interested in the Discovery package. I want to know what I can automate in my business.",
-    session: "Hi, I want information about the Automation Session.",
+    session: "Hi, I want information about the Business Automation Session.",
     sessionPackage: "Hi, I'm interested in the Business Automation Session. I want to automate a task in my business.",
     setup: "Hi, I'm interested in Business Setup. I want to implement automations in my business.",
     monthly: "Hi, I'm interested in the monthly accompaniment. I want to keep improving my business's automations.",
-    exploratory:
-      "Hi Emmanuel, I want to book a 15-minute exploratory call. My business is: ___ and what takes most of my time is: ___",
-    book: "Hi Emmanuel, I want to book my session. I have a ___ business and my main problem is ___.",
-    clinicas:
-      "Hi Emmanuel, I want to automate my business. I have a clinic in Costa Rica and my main problem is ___.",
-    tiendas:
-      "Hi Emmanuel, I want to automate my business. I have a shop in Costa Rica and my main problem is ___.",
-    servicios:
-      "Hi Emmanuel, I want to automate my business. I have a service business in Costa Rica and my main problem is ___.",
+    exploratory: "Hi Emmanuel, I want to book the 15-minute exploratory call.",
   },
 };
 

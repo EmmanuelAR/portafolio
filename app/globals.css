@@ -140,7 +140,7 @@ body {
 .hl-you {
   background-image: var(--marker-you);
 }
-.hl-accent {
+.hl.hl-accent {
   color: var(--color-accent);
   background-image: none;
   padding: 0;
@@ -160,8 +160,9 @@ body {
   background-repeat: no-repeat;
   background-position: left center;
   background-size: 0% 100%;
-  padding: 0.15em 0.32em;
-  margin-inline: -0.08em;
+  /* Equal and opposite, so an unmarked phrase keeps the text edge and spacing. */
+  padding: 0.15em 0.2em;
+  margin-inline: -0.2em;
   font: inherit;
   letter-spacing: inherit;
   color: inherit;
@@ -186,8 +187,8 @@ body {
   background-repeat: no-repeat;
   background-position: left center;
   background-size: 0% 100%;
-  padding: 0.06em 0.28em;
-  margin-inline: -0.08em;
+  padding: 0.06em 0.2em;
+  margin-inline: -0.2em;
   border-radius: 4px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -617,6 +618,10 @@ html:not(.js) .asesorias .faq-icon {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
+/* The portfolio header also carries its section links. */
+.site-nav-wide.is-floating .site-nav-inner {
+  max-width: min(58rem, calc(100% - 1.5rem));
+}
 .site-nav.is-open {
   background: var(--color-paper);
 }
@@ -689,9 +694,13 @@ html:not(.js) .asesorias .faq-icon {
   opacity: 0;
   transform: translateY(24px);
 }
-.js .split-line {
-  overflow: hidden;
+.split-line {
   max-width: 100%;
+}
+/* The mask is one tight line box tall. Give descenders room without moving the next line. */
+.split-line-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
 }
 
 @media (prefers-reduced-motion: reduce) {

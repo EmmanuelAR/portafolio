@@ -12,6 +12,8 @@ import {
 } from "@/lib/asesoriaLanding";
 import { landingOgLines } from "@/lib/ogCopy";
 import { asesoriasPageKeywords } from "@/lib/meta";
+import { content } from "@/lib/content";
+import { hubCopy } from "@/lib/hub";
 import { tuteoHit } from "./voseo";
 
 const MESSAGE_KEYS: MessageKey[] = [
@@ -22,10 +24,6 @@ const MESSAGE_KEYS: MessageKey[] = [
   "setup",
   "monthly",
   "exploratory",
-  "book",
-  "clinicas",
-  "tiendas",
-  "servicios",
 ];
 
 function spanishBundles(): string {
@@ -48,6 +46,11 @@ function spanishBundles(): string {
 
 test("advisory copy, metadata, schema, and whatsapp messages stay in voseo", () => {
   expect(tuteoHit(spanishBundles())).toBeNull();
+});
+
+test("portfolio and hub copy stay in voseo", () => {
+  expect(tuteoHit(JSON.stringify(content.es))).toBeNull();
+  expect(tuteoHit(JSON.stringify(hubCopy.es))).toBeNull();
 });
 
 test("the rendered advisory landing does not use tú or usted", () => {

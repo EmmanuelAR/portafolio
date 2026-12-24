@@ -38,11 +38,14 @@ export default function FinalCtaSection({
   copy,
   lang,
   disclaimers,
+  callHref,
   whatsappHref,
 }: {
   copy: LandingCopy;
   lang: Lang;
   disclaimers: string[];
+  /** The button promises the free 15-minute call, so it opens that message. */
+  callHref: string;
   whatsappHref: string;
 }) {
   const section = useRef<HTMLElement>(null);
@@ -137,7 +140,7 @@ export default function FinalCtaSection({
             className="final-cta-action mt-8 w-full scroll-mt-28 sm:w-auto lg:mt-0 lg:justify-self-end"
           >
             <ShimmerButton
-              href={whatsappHref}
+              href={callHref}
               target="_blank"
               rel="noopener noreferrer"
               reduced={reduced}

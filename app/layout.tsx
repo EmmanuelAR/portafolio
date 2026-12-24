@@ -91,7 +91,7 @@ export default async function RootLayout({
   const lang: Lang = langHeader === "en" ? "en" : "es";
 
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={lang} className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Before first paint: flag JS availability (reveal styles only apply when
             GSAP can run) and whether the brand intro should play this session. */}
@@ -106,9 +106,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(lang)) }}
         />
       </head>
-      <body
-        className={`${inter.variable} ${mono.variable} font-sans bg-paper text-ink antialiased`}
-      >
+      <body className="font-sans bg-paper text-ink antialiased">
         {children}
         <MetaPixel />
         <MetaPixelPageViews />

@@ -106,6 +106,7 @@ export default function ProblemsSection({ lang }: { lang: Lang }) {
           scrollTrigger: { trigger: root.current, start: "top 72%", once: true },
         });
 
+        tl.to(".hl[data-draw]", { backgroundSize: "100% 100%", duration: 0.7, ease: "power2.inOut" }, 0.2);
         tl.fromTo(rules, { scaleX: 0 }, { scaleX: 1, duration: 0.45, stagger: 0.12 }, 0);
         tl.fromTo(
           copies,
@@ -125,6 +126,7 @@ export default function ProblemsSection({ lang }: { lang: Lang }) {
           y: 0,
         });
         gsap.set("[data-problem-rule]", { scaleX: 1 });
+        gsap.set(".hl[data-draw]", { backgroundSize: "100% 100%" });
       });
     },
     { scope: root, dependencies: [lang], revertOnUpdate: true }

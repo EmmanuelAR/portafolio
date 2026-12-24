@@ -1,25 +1,15 @@
 import type { Lang } from "./i18n";
-import {
-  isGeneralMessage,
-  whatsappMessage,
-  whatsappMessageForSource,
-  type MessageKey,
-} from "./asesoriaLanding";
+import { HERO_MESSAGE, whatsappMessageForSource, type MessageKey } from "./asesoriaLanding";
 
 export type MarkGroup = "problem" | "business" | "topic";
 
 export interface Mark {
   id: string;
-  /** Hero blank, or the topic named in call notes. */
+  /** First-person clause for a problem, or the topic named in call notes. */
   label: string;
-  /** Noun phrase for "Mi negocio es …" / "My business is …". */
+  /** Noun phrase for "Tengo …" / "I have …". */
   phrase?: string;
   group: MarkGroup;
-}
-
-export interface BusinessFill {
-  label: string;
-  phrase?: string;
 }
 
 function joinList(items: string[], conjunction: string): string {
@@ -28,54 +18,35 @@ function joinList(items: string[], conjunction: string): string {
   return `${items.slice(0, -1).join(", ")} ${conjunction} ${items[items.length - 1]}`;
 }
 
-function fillBlanks(template: string, business: string, problem: string): string {
-  const parts = template.split("___");
-  if (parts.length !== 3) return template;
-  return `${parts[0]}${business || "___"}${parts[1]}${problem || "___"}${parts[2]}`;
-}
+/** One natural sentence with what the visitor marked, or "" when nothing is marked. */
+export function marksSentence(lang: Lang, marks: Mark[]): string {
+  const business = marks.find((mark) => mark.group === "business");
+  const owned = business ? (business.phrase ?? business.label).trim() : "";
+  const problems = marks.filter((mark) => mark.group === "problem").map((mark) => mark.label);
 
-/**
- * Hero messages fill their two blanks. Instagram visits keep the Instagram
- * text and append a sentence. Anything else is returned unchanged by
- * `visitorWhatsapp`, and an empty selection returns the template verbatim.
- */
-export function composeWhatsapp({
-  lang,
-  template,
-  instagramTemplate,
-  business,
-  problems,
-}: {
-  lang: Lang;
-  template: string;
-  instagramTemplate?: string | null;
-  business?: BusinessFill | null;
-  problems: string[];
-}): string {
-  const businessLabel = business?.label?.trim() ?? "";
-  const businessPhrase = business?.phrase?.trim() || businessLabel;
-  const problem = joinList(problems, lang === "es" ? "y" : "and");
-  const marked = Boolean(businessLabel || problem);
+  const que = lang === "es" ? "que" : "that";
+  const list = joinList(
+    problems.map((problem) => `${que} ${problem}`),
+    lang === "es" ? "y" : "and"
+  );
+  const plural = problems.length > 1;
+  const lead =
+    lang === "es"
+      ? plural
+        ? "mis principales problemas son"
+        : "mi principal problema es"
+      : plural
+        ? "my main problems are"
+        : "my main problem is";
+  const problemClause = list ? `${lead} ${list}` : "";
+  const businessClause = owned ? `${lang === "es" ? "Tengo" : "I have"} ${owned}` : "";
 
-  if (instagramTemplate) {
-    if (!marked) return instagramTemplate;
-    const sentences = [
-      businessPhrase
-        ? lang === "es"
-          ? `Mi negocio es ${businessPhrase}.`
-          : `My business is ${businessPhrase}.`
-        : "",
-      problem
-        ? lang === "es"
-          ? `Mi principal problema es ${problem}.`
-          : `My main problem is ${problem}.`
-        : "",
-    ].filter(Boolean);
-    return `${instagramTemplate} ${sentences.join(" ")}`;
+  if (businessClause && problemClause) {
+    return `${businessClause} ${lang === "es" ? "y" : "and"} ${problemClause}.`;
   }
-
-  if (!marked) return template;
-  return fillBlanks(template, businessLabel, problem);
+  if (businessClause) return `${businessClause}.`;
+  if (problemClause) return `${problemClause[0].toUpperCase()}${problemClause.slice(1)}.`;
+  return "";
 }
 
 export function composeCallNotes(topics: string[], lang: Lang): string {
@@ -90,7 +61,10 @@ export function composeMailto(email: string, notes: string, lang: Lang): string 
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(notes)}`;
 }
 
-/** General CTAs pick up the visitor's marks. Package cards do not. */
+/**
+ * The hero and the 15-minute call pick up the visitor's marks, and so does any
+ * general CTA on an Instagram visit. Package cards keep their own text.
+ */
 export function visitorWhatsapp({
   lang,
   key,
@@ -103,15 +77,12 @@ export function visitorWhatsapp({
   marks: Mark[];
 }): string {
   const base = whatsappMessageForSource(lang, key, utmSource);
-  const instagram = utmSource === "instagram" && isGeneralMessage(key);
-  if (!instagram && key !== "hero") return base;
-  const business = marks.find((mark) => mark.group === "business") ?? null;
-  const problems = marks.filter((mark) => mark.group === "problem").map((mark) => mark.label);
-  return composeWhatsapp({
-    lang,
-    template: whatsappMessage(lang, "hero"),
-    instagramTemplate: instagram ? base : null,
-    business,
-    problems,
-  });
+  const instagram = base !== whatsappMessageForSource(lang, key);
+  if (!instagram && key !== "hero" && key !== "exploratory") return base;
+
+  const sentence = marksSentence(lang, marks);
+  if (!sentence) return base;
+  if (instagram || key === "exploratory") return `${base} ${sentence}`;
+  const { opening, ask } = HERO_MESSAGE[lang];
+  return `${opening} ${sentence} ${ask}`;
 }

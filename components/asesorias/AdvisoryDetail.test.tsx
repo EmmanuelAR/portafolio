@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import AdvisoryDetail from "./AdvisoryDetail";
 import { routeAdvisories } from "@/lib/advisoryRouting";
@@ -21,9 +21,8 @@ const INSTAGRAM_POST = HERO_VIDEO_URL;
 const EMBED_SRC = "https://www.instagram.com/embed.js";
 const REEL_TITLE = "Video de Emmanuel Agüero sobre automatización para negocios";
 const PIXEL_ID = "123456789012345";
-const HERO = "Hola Emmanuel, quiero automatizar mi negocio. Tengo un negocio de ___ y mi principal problema es ___.";
-const EXPLORATORY =
-  "Hola Emmanuel, quiero agendar una llamada exploratoria de 15 minutos. Mi negocio es: ___ y lo que más me quita tiempo es: ___";
+const HERO = "Hola Emmanuel, quiero automatizar una tarea de mi negocio. ¿Me ayudás a ver por dónde empezar?";
+const EXPLORATORY = "Hola Emmanuel, quiero agendar la llamada exploratoria de 15 minutos.";
 
 function href(key: Parameters<typeof whatsappMessage>[1], lang: "es" | "en" = "es") {
   return whatsappUrl(whatsappMessage(lang, key));
@@ -140,7 +139,7 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
     href("hero"),
     href("sessionPackage"),
     href("session"),
-    href("hero"),
+    href("exploratory"),
   ]);
   expect(primary.map((node) => node.closest("section")?.id)).toEqual(["hero", "paquetes", "sesion", "cta-final"]);
   for (const node of primary) expect(node.className).toMatch(/\bbtn-cta\b/);
@@ -151,7 +150,7 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   expect(document.getElementById("paquetes")).toHaveTextContent("Qué incluye");
   expect(document.getElementById("paquetes")).toHaveTextContent("90 minutos · 7 días de soporte");
   expect(whatsappMessage("es", "hero")).toBe(HERO);
-  expect(whatsappMessage("es", "session")).toBe("Hola, quiero información sobre la Automation Session.");
+  expect(whatsappMessage("es", "session")).toBe("Hola, quiero información sobre la Business Automation Session.");
 
   const discover = screen.getByRole("link", { name: "Descubrí qué podés automatizar" });
   expect(discover).toHaveAttribute("href", href("hero"));
@@ -451,6 +450,31 @@ test("marking a problem fills the hero message and shows the sticky bar", () => 
   expect(links[1]).toHaveAttribute("href", href("sessionPackage"));
   expect(links[4]).toHaveAttribute("href", filled);
   expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+});
+
+test("the demos preview on their own, and only a click tells whatsapp what the business is", async () => {
+  // The shared stub reports reduced motion, which turns autoplay off.
+  const still = window.matchMedia;
+  vi.stubGlobal("matchMedia", (query: string) => ({ ...still(query), matches: false }));
+  vi.useFakeTimers();
+  try {
+    render(<AdvisoryDetail advisory={advisory} lang="es" />);
+    const primary = () => screen.getAllByRole("link", { name: "Quiero automatizar mi negocio" });
+    for (let i = 0; i < 400 && !screen.queryByText("2 / 3"); i += 1) {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(100);
+      });
+    }
+    expect(screen.getByText("2 / 3")).toBeInTheDocument();
+    expect(primary()).toHaveLength(4);
+    expect(primary()[0]).toHaveAttribute("href", href("hero"));
+
+    fireEvent.click(screen.getByRole("tab", { name: /Tienda o boutique/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /Tienda o boutique/ }));
+    expect(decodeURIComponent(primary()[0].getAttribute("href") ?? "")).toContain("Tengo una tienda.");
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 test("faq answers open and close from the question button", () => {

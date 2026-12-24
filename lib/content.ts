@@ -565,7 +565,7 @@ export const content: Record<Lang, SiteContent> = {
     cta: {
       cv: "ver cv",
       book: "agendar llamada",
-      email: "escríbeme",
+      email: "escribime",
       asesorias: "asesorías para emprendedores →",
       download: "descargar",
       close: "cerrar",
