@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import AdvisoryDetail from "./AdvisoryDetail";
 import { routeAdvisories } from "@/lib/advisoryRouting";
@@ -207,7 +207,7 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
     expect(screen.getByRole("tab", { name: new RegExp(name) })).toBeInTheDocument();
   }
   expect(screen.getByText("Llevás citas, pagos y seguimientos a mano.")).toBeInTheDocument();
-  expect(screen.getByText("Si te identificás con alguna, esta asesoría es para vos.")).toBeInTheDocument();
+  expect(screen.getByText("Aquí aparece tu mensaje de WhatsApp.")).toBeInTheDocument();
   expect(screen.getAllByText(new RegExp(SUPPORT_HOURS.es)).length).toBeGreaterThan(0);
   expect(screen.getByRole("heading", { level: 2, name: "Cómo funciona" })).toBeInTheDocument();
   const session = document.getElementById("sesion");
@@ -424,6 +424,27 @@ test("back link is hidden for one service and points at the list when another ex
     />
   );
   expect(screen.getByRole("link", { name: /all consulting/i })).toHaveAttribute("href", "/asesorias?lang=en");
+});
+
+test("the message on screen is exactly the one WhatsApp opens", () => {
+  sessionStorage.clear();
+  render(<AdvisoryDetail advisory={advisory} lang="es" />);
+  const section = document.getElementById("problemas")!;
+  const bubble = () => within(section).getByRole("status");
+  expect(bubble()).toHaveTextContent("Aquí aparece tu mensaje de WhatsApp.");
+  expect(within(section).queryByRole("link", { name: "Enviar por WhatsApp" })).not.toBeInTheDocument();
+
+  const [first, second] = within(section).getAllByRole("button");
+  fireEvent.click(first);
+  fireEvent.click(second);
+  const link = within(section).getByRole("link", { name: "Enviar por WhatsApp" });
+  const sent = new URL(link.getAttribute("href")!).searchParams.get("text");
+  expect(bubble().textContent).toBe(sent);
+  expect(sent).toContain("Mis principales problemas son");
+
+  fireEvent.click(within(section).getByRole("button", { name: "Borrar" }));
+  expect(first).toHaveAttribute("aria-pressed", "false");
+  expect(bubble()).toHaveTextContent("Aquí aparece tu mensaje de WhatsApp.");
 });
 
 test("marking a problem fills the hero message and shows the sticky bar", () => {

@@ -7,6 +7,7 @@ import { gsap, useGSAP, MOTION_OK, REDUCED } from "@/lib/gsap";
 import { titleMarkup } from "@/lib/titleMark";
 import type { Lang } from "@/lib/i18n";
 import { landingCopy } from "@/lib/asesoriaLanding";
+import MessagePreview from "./MessagePreview";
 import { SECTION_TITLE } from "./SectionTitle";
 
 function pad(n: number) {
@@ -38,7 +39,7 @@ function TitleWords({ text }: { text: string }) {
   );
 }
 
-export default function ProblemsSection({ lang }: { lang: Lang }) {
+export default function ProblemsSection({ lang, message }: { lang: Lang; message: string }) {
   const copy = landingCopy(lang);
   const root = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLOListElement>(null);
@@ -112,7 +113,8 @@ export default function ProblemsSection({ lang }: { lang: Lang }) {
         tl.fromTo(
           copies,
           { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.4, stagger: 0.12 },
+          // The whole card is the button, so no leftover transform may trap its hit area.
+          { opacity: 1, y: 0, duration: 0.4, stagger: 0.12, clearProps: "transform" },
           0.08
         );
         tl.fromTo(cells, { opacity: 0.35 }, { opacity: 1, duration: 0.35, stagger: 0.12 }, 0);
@@ -145,10 +147,11 @@ export default function ProblemsSection({ lang }: { lang: Lang }) {
       <h2 className={SECTION_TITLE}>
         <TitleWords text={copy.problemsTitle} />
       </h2>
+      <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-ink-2">{copy.problemsHint}</p>
 
       <ol
         ref={grid}
-        className="problems-grid relative mt-10 grid list-none gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
+        className="problems-grid relative mt-8 grid list-none gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
         onMouseLeave={() => setHover(null)}
       >
         <span aria-hidden className="problems-hover" style={hoverStyle} />
@@ -169,7 +172,7 @@ export default function ProblemsSection({ lang }: { lang: Lang }) {
                   id={`problem-${index}`}
                   label={item.message}
                   group="problem"
-                  className="max-w-full text-lg leading-relaxed text-ink-2"
+                  className="max-w-full text-lg leading-relaxed text-ink-2 after:absolute after:inset-0"
                   onFocus={() => setHover(index)}
                 >
                   {item.text}
@@ -180,12 +183,9 @@ export default function ProblemsSection({ lang }: { lang: Lang }) {
         ))}
       </ol>
 
-      <p
-        data-problem-close
-        className="mt-12 max-w-[42ch] text-lg font-medium leading-relaxed text-ink sm:text-xl"
-      >
-        {copy.problemsClose}
-      </p>
+      <div data-problem-close>
+        <MessagePreview copy={copy} message={message} />
+      </div>
     </div>
   );
 }
