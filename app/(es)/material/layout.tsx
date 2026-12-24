@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Inter_Tight } from "next/font/google";
+import localFont from "next/font/local";
 import MaterialChrome from "@/components/material/MaterialChrome";
 import PasswordGate from "@/components/material/PasswordGate";
 import { materialGate } from "@/lib/material/session";
 
-const interTight = Inter_Tight({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
+const interTight = localFont({
+  src: "../../../assets/InterTight-latin.woff2",
+  weight: "400 700",
   display: "swap",
 });
 
