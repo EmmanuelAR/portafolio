@@ -183,7 +183,7 @@ const empleadoQueNoSeCansa: Advisory = {
     ],
     whatsappCta: "Message me on WhatsApp",
     whatsappMessage:
-      "Hi Emmanuel — I'm interested in the advisory «The employee who never gets tired». Can you share availability and details?",
+      "Hi Emmanuel — I'm interested in the consulting session «The employee who never gets tired». Can you share availability and details?",
   },
 };
 

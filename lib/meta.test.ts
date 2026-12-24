@@ -1,27 +1,20 @@
 import sitemap from "@/app/sitemap";
-import { localizedPageMeta, pageAlternates, pageUrl, personJsonLd, portafolioMeta } from "./meta";
+import { asesoriasIndexMeta } from "./advisoryRouting";
+import { getAdvisories } from "./asesorias";
+import { hubMeta, localizedPageMeta, pageAlternates, pageUrl, personJsonLd, portafolioMeta } from "./meta";
 import { SITE_URL } from "./site";
 
-test("spanish portfolio title says fundador e ingeniero de software", () => {
-  expect(portafolioMeta.es.title).toContain("fundador e ingeniero de software");
-  expect(portafolioMeta.es.title.toLowerCase()).not.toContain("founder");
-  expect(portafolioMeta.en.title.toLowerCase()).toContain("founder & software engineer");
-});
-
-test("portfolio descriptions are the short founder lines and the spanish title is at most 60 characters", () => {
-  expect(portafolioMeta.es.title).toBe(
-    "emmanuel agüero — fundador e ingeniero de software"
-  );
-  expect(portafolioMeta.es.title.length).toBeLessThanOrEqual(60);
-  expect(portafolioMeta.es.title).toContain("fundador e ingeniero de software");
-  expect(portafolioMeta.es.description).toBe(
-    "Construyo productos desde Costa Rica para el mundo. Cofundador de Cavos (wallets invisibles) y Framezz (fotos de carrera con selfie); backend engineer en fintech."
-  );
-  expect(portafolioMeta.en.description).toBe(
-    "I build products from Costa Rica for the world. Co-founder of Cavos (invisible wallets) and Framezz (selfie-search race photos); backend engineer in fintech."
-  );
-  expect(portafolioMeta.es.description.toLowerCase()).not.toMatch(/spacex/);
-  expect(portafolioMeta.en.description.toLowerCase()).not.toMatch(/spacex/);
+test("titles fit a result, differ from each other, and stay in their language", () => {
+  for (const lang of ["es", "en"] as const) {
+    const metas = [hubMeta[lang], portafolioMeta[lang], asesoriasIndexMeta(getAdvisories(), lang)];
+    expect(new Set(metas.map((meta) => meta.title)).size).toBe(3);
+    for (const meta of metas) {
+      expect(meta.title.length, meta.title).toBeLessThanOrEqual(65);
+      expect(meta.description.length, meta.description).toBeLessThanOrEqual(160);
+      expect(`${meta.title} ${meta.description}`).not.toMatch(/spacex|advisor/i);
+    }
+  }
+  expect(hubMeta.es.title.toLowerCase()).not.toContain("founder");
 });
 
 test("home canonical, hreflang, and sitemap use the same url without a trailing slash", () => {
@@ -113,11 +106,12 @@ test("each page points og and twitter images at the language-specific 1200x630 a
 });
 
 test("person metadata uses a spanish role when the page is spanish", () => {
+  expect(personJsonLd("es")["@id"]).toBe(personJsonLd("en")["@id"]);
   expect(personJsonLd("es").jobTitle).toBe("Fundador e ingeniero de software");
   expect(personJsonLd("es").jobTitle.toLowerCase()).not.toContain("founder");
   expect(personJsonLd("en").jobTitle).toBe("Founder & Software Engineer");
-  expect(personJsonLd("es").description).toBe(portafolioMeta.es.description);
-  expect(personJsonLd("en").description).toBe(portafolioMeta.en.description);
+  expect(personJsonLd("es").description).toBe(hubMeta.es.description);
+  expect(personJsonLd("en").description).toBe(hubMeta.en.description);
   expect(personJsonLd("es").sameAs).toContain("https://www.instagram.com/ear.dev/");
   expect(personJsonLd("en").sameAs).toContain("https://www.instagram.com/ear.dev/");
   expect(JSON.stringify(personJsonLd("es"))).not.toContain("ear__rae");

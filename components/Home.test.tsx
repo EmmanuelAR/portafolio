@@ -7,8 +7,8 @@ beforeEach(() => {
 
 test("renders nav with brand wordmark and language toggle", () => {
   render(<Home contributions={{ total: 0, weeks: [] }} />);
-  expect(screen.getByRole("navigation", { name: "Language" })).toBeInTheDocument();
-  const langNav = screen.getByRole("navigation", { name: "Language" });
+  expect(screen.getByRole("navigation", { name: "Idioma" })).toBeInTheDocument();
+  const langNav = screen.getByRole("navigation", { name: "Idioma" });
   expect(langNav).toHaveTextContent("en");
   expect(langNav.querySelector('a[href="/portafolio?lang=en"]')).toBeTruthy();
   expect(langNav.querySelector('a[href="/portafolio"]')).toBeTruthy();
