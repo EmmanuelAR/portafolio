@@ -1,8 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { content } from "@/lib/content";
-import { useLang, useLinkWithLang } from "@/lib/i18n";
+import { useLang, useLinkWithLang, usePublicPathname } from "@/lib/i18n";
 
 export function isHeaderPathActive(pathname: string, href: string): boolean {
   const path = (pathname.split("?")[0] || "/").replace(/\/$/, "") || "/";
@@ -25,9 +24,7 @@ export default function HeaderLinks({
 }) {
   const { lang } = useLang();
   const linkWithLang = useLinkWithLang();
-  const routerPath = usePathname();
-  const pathname =
-    routerPath || (typeof window !== "undefined" ? window.location.pathname : "/");
+  const pathname = usePublicPathname();
   const nav = content[lang].nav;
 
   const items = [

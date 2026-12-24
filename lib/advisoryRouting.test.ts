@@ -120,7 +120,7 @@ test("the published catalog is one service, so sitemap and redirects omit the de
   expect(urls.some((url) => url.includes(`/asesorias/${slug}`))).toBe(false);
 
   const redirects = await nextConfig.redirects?.();
-  expect(redirects).toEqual([
+  expect(redirects?.filter((rule) => rule.source.startsWith("/asesorias"))).toEqual([
     { source: `/asesorias/${slug}`, destination: "/asesorias", permanent: true },
   ]);
 });

@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import AsesoriasIndex from "@/components/asesorias/AsesoriasIndex";
-import AsesoriasPage, { generateMetadata } from "./page";
+import EnglishAsesoriasPage, { metadata as en } from "@/app/en/asesorias/page";
+import AsesoriasPage, { metadata as es } from "./page";
 import { getAdvisory, type Advisory } from "@/lib/asesorias";
 import { asesoriasPageKeywords } from "@/lib/meta";
 import { publicPriceHit } from "@/lib/publicPrice";
@@ -15,9 +16,8 @@ beforeEach(() => {
   window.history.pushState({}, "", "/asesorias");
 });
 
-test("a single service renders the commercial landing on /asesorias", async () => {
-  const page = await AsesoriasPage({ searchParams: Promise.resolve({}) });
-  render(page);
+test("a single service renders the commercial landing on /asesorias", () => {
+  render(<AsesoriasPage />);
 
   expect(
     screen.getByRole("heading", {
@@ -58,10 +58,9 @@ test("a single service renders the commercial landing on /asesorias", async () =
   expect(publicPriceHit(JSON.stringify(blocks))).toBeNull();
 });
 
-test("english /asesorias is the same landing and keeps lang on internal links", async () => {
+test("english /asesorias is the same landing and keeps lang on internal links", () => {
   window.history.pushState({}, "", "/asesorias?lang=en");
-  const page = await AsesoriasPage({ searchParams: Promise.resolve({ lang: "en" }) });
-  render(page);
+  render(<EnglishAsesoriasPage />);
 
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "Your business can do more, without you having to work more."
@@ -94,10 +93,7 @@ test("index switches on the number of services", () => {
   );
 });
 
-test("/asesorias metadata is the landing title, description, canonical, and og image", async () => {
-  const es = await generateMetadata({ searchParams: Promise.resolve({}) });
-  const en = await generateMetadata({ searchParams: Promise.resolve({ lang: "en" }) });
-
+test("/asesorias metadata is the landing title, description, canonical, and og image", () => {
   expect(advisory.es.metaTitle).toBe("Automatización de negocios con IA en Costa Rica · Emmanuel Agüero");
   expect(advisory.en.metaTitle).toBe("Business automation with AI in Costa Rica · Emmanuel Agüero");
   expect(es.title).toEqual({ absolute: advisory.es.metaTitle });

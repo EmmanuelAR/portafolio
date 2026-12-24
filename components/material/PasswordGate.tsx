@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { unlockMaterial, type UnlockState } from "@/app/material/actions";
+import { unlockMaterial, type UnlockState } from "@/app/(es)/material/actions";
 
 const initial: UnlockState = { error: "" };
 

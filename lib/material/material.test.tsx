@@ -2,15 +2,15 @@ import { readFileSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { NextRequest } from "next/server";
 import nextConfig from "@/next.config";
-import { middleware } from "@/middleware";
+import { config as proxyConfig, proxy } from "@/proxy";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
-import MaterialLayout, { metadata as materialMetadata } from "@/app/material/layout";
-import MaterialPage from "@/app/material/page";
-import MaterialSlugPage, { generateMetadata } from "@/app/material/[slug]/page";
-import MaterialNotFound from "@/app/material/not-found";
+import MaterialLayout, { metadata as materialMetadata } from "@/app/(es)/material/layout";
+import MaterialPage from "@/app/(es)/material/page";
+import MaterialSlugPage, { generateMetadata } from "@/app/(es)/material/[slug]/page";
+import MaterialNotFound from "@/app/(es)/material/not-found";
 import Presentation from "@/components/material/Presentation";
-import { unlockMaterial } from "@/app/material/actions";
+import { unlockMaterial } from "@/app/(es)/material/actions";
 import {
   MATERIAL_COOKIE,
   MATERIAL_PASSWORD_ENV,
@@ -50,7 +50,6 @@ vi.mock("next/navigation", () => ({
     throw new Error(`REDIRECT:${url}`);
   },
   usePathname: () => "/material",
-  useSearchParams: () => new URLSearchParams(),
 }));
 
 vi.mock("next/font/google", () => ({
@@ -328,19 +327,19 @@ test("/material declares no canonical or hreflang and stays noindex", async () =
   expect(JSON.stringify(open)).not.toContain("canonical");
 });
 
-test("middleware blocks unauthenticated material pages and marks the whole tree noindex", async () => {
-  const blocked = await middleware(new NextRequest("http://localhost/material/presentacion"));
+test("proxy blocks unauthenticated material pages and marks the whole tree noindex", async () => {
+  const blocked = await proxy(new NextRequest("http://localhost/material/presentacion"));
   expect(blocked.status).toBe(307);
   expect(blocked.headers.get("location")).toBe("http://localhost/material");
   expect(blocked.headers.get("x-robots-tag")).toBe("noindex, nofollow");
 
-  const index = await middleware(new NextRequest("http://localhost/material"));
+  const index = await proxy(new NextRequest("http://localhost/material"));
   expect(index.status).toBe(200);
   expect(index.headers.get("location")).toBeNull();
   expect(index.headers.get("x-robots-tag")).toBe("noindex, nofollow");
 
   const token = await accessToken(password);
-  const allowed = await middleware(
+  const allowed = await proxy(
     new NextRequest("http://localhost/material/presentacion", {
       headers: { cookie: `${MATERIAL_COOKIE}=${token}` },
     }),
@@ -349,8 +348,8 @@ test("middleware blocks unauthenticated material pages and marks the whole tree 
   expect(allowed.headers.get("location")).toBeNull();
   expect(allowed.headers.get("x-robots-tag")).toBe("noindex, nofollow");
 
-  const home = await middleware(new NextRequest("http://localhost/portafolio"));
-  expect(home.headers.get("x-robots-tag")).toBeNull();
+  // Public pages are static. Running the proxy on them would cost a function call per visit.
+  expect(proxyConfig.matcher).toEqual(["/material/:path*"]);
 });
 
 test("the deck copy stays on the ten slides and avoids forbidden brand language", () => {
