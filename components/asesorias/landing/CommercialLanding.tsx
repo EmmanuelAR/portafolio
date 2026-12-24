@@ -134,7 +134,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
 
   return (
     <>
-    <main className="overflow-x-clip">
+    <main id="contenido" className="overflow-x-clip">
       <Band id="hero" tone="paper" shellClassName="pb-16 pt-[4.75rem] sm:pb-24 sm:pt-32 lg:pb-28">
         <div className="grid items-start lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center lg:gap-x-16">
           <div className="contents lg:flex lg:flex-col">
@@ -268,6 +268,7 @@ function DemoPicker({ lang }: { lang: Lang }) {
   const programmaticScroll = useRef(false);
   const [active, setActive] = useState<NicheId>("clinicas");
   const [autoplay, setAutoplay] = useState(true);
+  const [still, setStill] = useState(false);
   const [inView, setInView] = useState(false);
   const [progress, setProgress] = useState(0);
   const [replayKey, setReplayKey] = useState(0);
@@ -302,11 +303,13 @@ function DemoPicker({ lang }: { lang: Lang }) {
     }
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        setInView(true);
+        // Starts once a quarter is visible and stops when it leaves the screen.
+        for (const entry of entries) {
+          if (entry.intersectionRatio >= 0.25) setInView(true);
+          else if (!entry.isIntersecting) setInView(false);
+        }
       },
-      { threshold: 0.25 }
+      { threshold: [0, 0.25] }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -326,6 +329,7 @@ function DemoPicker({ lang }: { lang: Lang }) {
   const select = (id: NicheId, opts: { track: boolean; fromUser: boolean; mark: boolean }) => {
     setActive(id);
     setProgress(0);
+    setStill(false);
     if (opts.mark) markBusiness(id);
     if (opts.fromUser) setAutoplay(false);
     if (opts.track) {
@@ -460,16 +464,16 @@ function DemoPicker({ lang }: { lang: Lang }) {
               onClick={() => select(demo.id, { track: true, fromUser: true, mark: true })}
               onKeyDown={(event) => onTabKeyDown(event, index)}
             >
-              <p className="mono-label">{copy.illustrative}</p>
-              <h3 className="mt-3 text-xl font-medium tracking-tight-brand sm:mt-4">{demo.name}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-2 sm:mt-4 sm:text-base">
+              <span className="mono-label block">{copy.illustrative}</span>
+              <span className="mt-3 block text-h3 font-semibold sm:mt-4">{demo.name}</span>
+              <span className="mt-3 block text-sm leading-relaxed text-ink-2 sm:mt-4 sm:text-base">
                 <span className="font-medium">{problemLabel}. </span>
                 {demo.problem}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-2 sm:mt-3 sm:text-base">
+              </span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-2 sm:mt-3 sm:text-base">
                 <span className="font-medium">{solutionLabel}. </span>
                 {demo.solution}
-              </p>
+              </span>
               {selected ? (
                 <span
                   aria-hidden
@@ -490,7 +494,7 @@ function DemoPicker({ lang }: { lang: Lang }) {
             />
           ))}
         </div>
-        <p className="text-sm tabular-nums text-ink-2" aria-live="polite">
+        <p className="text-sm tabular-nums text-ink-2">
           {activeIndex + 1} / {copy.demos.length}
         </p>
       </div>
@@ -507,8 +511,15 @@ function DemoPicker({ lang }: { lang: Lang }) {
           id={active}
           inView={inView}
           replayKey={replayKey}
+          still={still}
+          autoplay={autoplay}
+          onToggleAutoplay={() => {
+            setStill(autoplay);
+            setAutoplay(!autoplay);
+          }}
           onReplay={() => {
             setProgress(0);
+            setStill(false);
             setReplayKey((value) => value + 1);
           }}
           onProgress={setProgress}

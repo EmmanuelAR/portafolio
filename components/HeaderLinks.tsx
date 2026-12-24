@@ -37,7 +37,7 @@ export default function HeaderLinks({
 
   const base =
     variant === "drawer"
-      ? "nav-drawer-link flex min-h-14 items-center text-3xl font-medium tracking-tight-brand transition-colors hover:text-ink"
+      ? "nav-drawer-link flex min-h-14 items-center text-3xl font-semibold tracking-tight-brand"
       : "link-grow relative z-[1] inline-flex min-h-11 items-center rounded-full px-3 text-sm transition-colors hover:text-ink";
 
   return (
@@ -51,7 +51,7 @@ export default function HeaderLinks({
             data-pill-id={variant === "bar" ? item.href : undefined}
             aria-current={active ? "page" : undefined}
             onClick={onClick}
-            className={`${base} ${active ? "text-ink" : "text-ink-2"}`}
+            className={`${base} ${active || variant === "drawer" ? "text-ink" : "text-ink-2"}`}
           >
             {item.label}
           </a>

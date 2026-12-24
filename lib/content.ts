@@ -54,6 +54,7 @@ export interface SiteContent {
   nav: {
     home: string;
     main: string;
+    skip: string;
     about: string;
     work: string;
     talk: string;
@@ -222,6 +223,7 @@ export const content: Record<Lang, SiteContent> = {
     nav: {
       home: "home",
       main: "Main",
+      skip: "Skip to content",
       about: "about",
       work: "work",
       talk: "talk",
@@ -401,6 +403,7 @@ export const content: Record<Lang, SiteContent> = {
     nav: {
       home: "inicio",
       main: "Principal",
+      skip: "Ir al contenido",
       about: "sobre mí",
       work: "trabajo",
       talk: "hablemos",

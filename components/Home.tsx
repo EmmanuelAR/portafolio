@@ -20,7 +20,7 @@ import CVModal from "./CVModal";
 import MotionRoot from "./MotionRoot";
 
 function restartBlocked(): boolean {
-  if (document.querySelector('[role="dialog"]')) return true;
+  if (document.querySelector("dialog[open]")) return true;
   const menu = document.querySelector('[aria-controls="mobile-nav"]');
   return menu instanceof HTMLElement && menu.getAttribute("aria-expanded") === "true";
 }
@@ -77,7 +77,7 @@ function HomeInner({ contributions }: { contributions: ContributionData }) {
           onCv={() => window.dispatchEvent(new CustomEvent("open-cv"))}
         />
         <MotionRoot>
-          <main>
+          <main id="contenido">
             <Hero />
             <Now />
             <About />

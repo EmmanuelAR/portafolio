@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { REDUCED } from "@/lib/gsap";
 import {
+  DEMO_AUTOPLAY,
   DEMO_CHAT,
   DEMO_COMPOSER,
   DEMO_REPLAY,
@@ -28,6 +29,10 @@ type Props = {
   /** Bump to restart the active conversation. */
   replayKey: number;
   onReplay: () => void;
+  /** The visitor paused: show the whole conversation, without motion. */
+  still: boolean;
+  autoplay: boolean;
+  onToggleAutoplay: () => void;
   onProgress?: (ratio: number) => void;
   onComplete?: () => void;
 };
@@ -42,6 +47,9 @@ export default function ChatDemo({
   inView,
   replayKey,
   onReplay,
+  still,
+  autoplay,
+  onToggleAutoplay,
   onProgress,
   onComplete,
 }: Props) {
@@ -83,7 +91,7 @@ export default function ChatDemo({
       return;
     }
 
-    if (reduced) {
+    if (reduced || still) {
       setShown(lines.length);
       setTyping(false);
       setChecks(lines.filter((l) => l.from === "bot").length);
@@ -149,7 +157,7 @@ export default function ChatDemo({
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [id, inView, lines, reduced, replayKey, totalSteps]);
+  }, [id, inView, lines, reduced, still, replayKey, totalSteps]);
 
   useEffect(() => {
     const node = listRef.current;
@@ -184,8 +192,6 @@ export default function ChatDemo({
           <div
             ref={listRef}
             className="wa-chat-bg relative min-h-0 flex-1 overflow-y-auto px-2.5 py-3"
-            aria-live="polite"
-            aria-relevant="additions"
           >
             <ol className="grid gap-1.5">
               {lines.map((line, index) => {
@@ -194,7 +200,6 @@ export default function ChatDemo({
                   <li
                     key={`${id}-${line.text}-${index}`}
                     className={visible ? "wa-msg-in" : "sr-only"}
-                    aria-hidden={visible ? undefined : true}
                   >
                     <Bubble
                       line={line}
@@ -231,15 +236,37 @@ export default function ChatDemo({
         </div>
       </div>
 
-      <button
-        type="button"
-        className="mono-label mt-4 inline-flex min-h-11 items-center gap-2"
-        onClick={onReplay}
-      >
-        <ReplayIcon />
-        {DEMO_REPLAY[lang]}
-      </button>
+      {!reduced && (
+        <div className="mt-4 flex flex-wrap items-center gap-x-6">
+          <button type="button" className={CONTROL} onClick={onToggleAutoplay}>
+            {autoplay ? <PauseIcon /> : <PlayIcon />}
+            {autoplay ? DEMO_AUTOPLAY[lang].pause : DEMO_AUTOPLAY[lang].play}
+          </button>
+          <button type="button" className={CONTROL} onClick={onReplay}>
+            <ReplayIcon />
+            {DEMO_REPLAY[lang]}
+          </button>
+        </div>
+      )}
     </div>
+  );
+}
+
+const CONTROL = "inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink-2 hover:text-ink";
+
+function PauseIcon() {
+  return (
+    <svg aria-hidden width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+      <path d="M3 2h3v10H3zM8 2h3v10H8z" />
+    </svg>
+  );
+}
+
+function PlayIcon() {
+  return (
+    <svg aria-hidden width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+      <path d="M3 1.5v11l9-5.5z" />
+    </svg>
   );
 }
 

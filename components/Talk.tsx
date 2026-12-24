@@ -50,16 +50,16 @@ export default function Talk() {
           </Link>
         </div>
 
-        <div data-reveal className="mt-14 flex flex-wrap items-baseline gap-x-6 gap-y-3 sm:mt-16">
+        <div data-reveal className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-1 sm:mt-16">
           <span className="mono-label">{c.talk.socialsLabel}</span>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap gap-x-5">
             {SOCIALS.map((s) => (
               <li key={s.label}>
                 <a
                   href={s.href}
                   target="_blank"
                   rel="noopener"
-                  className="link-grow text-base text-ink-2 hover:text-ink"
+                  className="link-grow inline-flex min-h-11 min-w-11 items-center text-base text-ink-2 hover:text-ink"
                 >
                   {s.label}
                 </a>

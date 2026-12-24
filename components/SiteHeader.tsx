@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BRAND, content } from "@/lib/content";
 import { useLang, useLinkWithLang } from "@/lib/i18n";
 import { BrandName } from "./brand/BrandName";
@@ -38,6 +38,7 @@ export default function SiteHeader({
   const [open, setOpen] = useState(false);
   const [floating, setFloating] = useState(false);
   const wide = sections.length > 0;
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setFloating(window.scrollY > 40);
@@ -49,12 +50,18 @@ export default function SiteHeader({
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
     };
+    // The open menu covers the page, so keyboard focus stays in the header.
+    const page = document.querySelectorAll("main, footer");
+    page.forEach((node) => node.setAttribute("inert", ""));
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
+      page.forEach((node) => node.removeAttribute("inert"));
       document.body.style.overflow = "";
     };
   }, [open]);
@@ -91,6 +98,8 @@ export default function SiteHeader({
             className={`${className} cursor-pointer`}
             onClick={() => {
               close();
+              // The drawer hides with its button, so the dialog returns focus to the menu.
+              if (variant === "drawer") menuButton.current?.focus();
               onCv();
             }}
           >
@@ -105,6 +114,12 @@ export default function SiteHeader({
     <header
       className={`site-nav fixed inset-x-0 top-0 z-40 ${wide ? "site-nav-wide" : ""} ${floating && !open ? "is-floating" : "bg-paper"} ${open ? "is-open bottom-0 flex flex-col" : ""}`}
     >
+      <a
+        href="#contenido"
+        className="sr-only z-10 rounded-control bg-paper focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:px-4 focus:py-3"
+      >
+        {c.nav.skip}
+      </a>
       <div className="site-nav-inner shell flex items-center justify-between pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
         {home ? (
           <span className="flex min-h-11 min-w-0 items-center gap-2.5">{brand}</span>
@@ -130,6 +145,7 @@ export default function SiteHeader({
           </nav>
           <LanguageSwitch />
           <button
+            ref={menuButton}
             type="button"
             className={`inline-flex h-11 w-11 items-center justify-center ${wide ? "lg:hidden" : "sm:hidden"}`}
             aria-expanded={open}

@@ -818,45 +818,12 @@ html:not(.js) .asesorias .faq-icon {
     scroll-margin-top: 6rem;
   }
 }
-.asesorias .pkg-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-.asesorias .pkg-shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.55) 50%,
-    transparent 65%
-  );
-  transform: translateX(-120%);
-  animation: pkg-shimmer 3.2s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes pkg-shimmer {
-  0%,
-  35% {
-    transform: translateX(-120%);
-  }
-  65%,
-  100% {
-    transform: translateX(120%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .asesorias .pkg-shimmer::after {
-    display: none;
-  }
-}
 /* WhatsApp phone demo — "Lo que se puede automatizar" */
 /* The mock keeps the colors people know from the app; they live only here. */
 .asesorias .wa-phone {
   --wa-ink: #111b21;
   --wa-icon: #54656f;
-  --wa-meta: #667781;
+  --wa-meta: #54656f;
   --wa-hint: #8696a0;
   --wa-check: #53bdeb;
   --wa-bar: #f0f2f5;

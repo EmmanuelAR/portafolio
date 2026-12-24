@@ -24,7 +24,7 @@ function ListInner({ advisories }: { advisories: Advisory[] }) {
   return (
     <div className="min-h-dvh bg-paper text-ink">
       <SiteHeader />
-      <main className="shell pb-20 pt-28 sm:pb-28 sm:pt-32">
+      <main id="contenido" className="shell pb-20 pt-28 sm:pb-28 sm:pt-32">
         <section>
           <h1 className="max-w-[18ch] text-display font-semibold text-balance">
             {ui.heroHeading}

@@ -69,7 +69,7 @@ function HubInner() {
       <div className="hub-dots" aria-hidden />
       <SiteHeader home />
 
-      <main ref={root} className="shell relative flex min-h-dvh flex-col justify-end pb-16 pt-28 sm:pb-20 lg:pb-24">
+      <main id="contenido" ref={root} className="shell relative flex min-h-dvh flex-col justify-end pb-16 pt-28 sm:pb-20 lg:pb-24">
         <p data-hub-fade className="mono-label">
           {c.role}
         </p>

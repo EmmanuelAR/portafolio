@@ -46,6 +46,11 @@ export const DEMO_COMPOSER = {
   en: "Type a message",
 } as const;
 
+export const DEMO_AUTOPLAY: Record<Lang, { pause: string; play: string }> = {
+  es: { pause: "Pausar", play: "Pasar solos" },
+  en: { pause: "Pause", play: "Play all" },
+};
+
 export const DEMO_REPLAY = { es: "Ver de nuevo", en: "Play again" } as const;
 
 const SCRIPTS: Record<Lang, Record<NicheId, DemoLine[]>> = {

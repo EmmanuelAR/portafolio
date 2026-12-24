@@ -63,7 +63,7 @@ function Experiment({ p }: { p: Project }) {
             {p.name}
           </Markable>
         </h4>
-        <p className="mt-1 font-mono text-[11px] tracking-wide text-ink-3">{p.stack}</p>
+        <p className="mt-1 font-mono text-xs text-ink-3">{p.stack}</p>
       </div>
       <p className="max-w-[48ch] text-[15px] leading-[1.5] text-ink-2">{p.blurb}</p>
     </li>
