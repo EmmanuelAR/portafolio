@@ -7,7 +7,6 @@ import { trackAdvisory } from "@/lib/asesoriaAnalytics";
 import { TITLE_MARKS } from "@/lib/titleMark";
 import { DotPattern } from "@/components/ui/dot-pattern";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { ShimmerButton } from "@/components/ui/shimmer-button";
 
 export default function FinalCtaSection({
   copy,
@@ -103,12 +102,11 @@ export default function FinalCtaSection({
             id="cta-final-action"
             className="final-cta-action mt-8 w-full scroll-mt-28 sm:w-auto lg:mt-0 lg:justify-self-end"
           >
-            <ShimmerButton
+            <a
               href={callHref}
               target="_blank"
               rel="noopener noreferrer"
-              reduced={reduced}
-              className="w-full sm:w-auto"
+              className="btn btn-primary w-full sm:w-auto"
               onClick={() =>
                 trackAdvisory(
                   "cta_click",
@@ -123,7 +121,7 @@ export default function FinalCtaSection({
               }
             >
               {copy.callCta}
-            </ShimmerButton>
+            </a>
             <p className="mt-3 text-sm leading-relaxed text-ink-2 lg:max-w-[22ch]">
               {copy.callNote}
             </p>

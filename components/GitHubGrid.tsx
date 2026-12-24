@@ -54,7 +54,7 @@ export default function GitHubGrid({ data }: { data: ContributionData }) {
           href={LINKS.github}
           target="_blank"
           rel="noopener"
-          className="link-grow font-mono text-xs tracking-wide text-ink-2 hover:text-ink"
+          className="link-grow inline-flex min-h-11 items-center font-mono text-xs text-ink-2 hover:text-ink"
         >
           @EmmanuelAR ↗
         </a>

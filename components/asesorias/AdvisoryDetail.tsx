@@ -113,7 +113,7 @@ function DetailInner({
   return (
     <div className="asesorias min-h-dvh bg-paper text-ink">
       <SiteHeader />
-      <main className="shell pb-24 pt-28 sm:pb-32 sm:pt-32">
+      <main id="contenido" className="shell pb-24 pt-28 sm:pb-32 sm:pt-32">
         {showBackLink ? (
           <Link
             href={linkWithLang("/asesorias")}

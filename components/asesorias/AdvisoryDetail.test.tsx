@@ -204,7 +204,7 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
 
   expect(screen.getAllByText("Ejemplo ilustrativo").length).toBeGreaterThan(0);
   for (const name of ["Clínica dental", "Tienda o boutique", "Negocio de servicios"]) {
-    expect(screen.getByRole("heading", { level: 3, name })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: new RegExp(name) })).toBeInTheDocument();
   }
   expect(screen.getByText("Llevás citas, pagos y seguimientos a mano.")).toBeInTheDocument();
   expect(screen.getByText("Si te identificás con alguna, esta asesoría es para vos.")).toBeInTheDocument();
@@ -520,9 +520,9 @@ test("the chat example keeps the full transcript and can switch niche", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
   expect(screen.getByText("Hola, ¿hay espacio para una cita hoy?")).toBeInTheDocument();
   expect(screen.getByText("Listo. Quedó la cita a las 3:00 p. m. y te mando el recordatorio.")).toBeInTheDocument();
-  const replay = screen.getByRole("button", { name: "Ver de nuevo" });
-  fireEvent.click(replay);
-  expect(screen.getByText("Hola, ¿hay espacio para una cita hoy?")).toBeInTheDocument();
+  // With reduced motion the whole conversation is already there: nothing to pause or replay.
+  expect(screen.queryByRole("button", { name: "Ver de nuevo" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Pausar" })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("tab", { name: /Tienda o boutique/ }));
   expect(screen.getByText("Hola, ¿la talla M en negro está disponible?")).toBeInTheDocument();
   expect(screen.queryByText("Hola, ¿hay espacio para una cita hoy?")).not.toBeInTheDocument();

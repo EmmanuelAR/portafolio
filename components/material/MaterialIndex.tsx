@@ -5,7 +5,7 @@ import { materials } from "@/lib/material/registry";
 export default function MaterialIndex() {
   return (
     <MaterialChrome>
-      <main className="shell flex-1 pb-20 pt-28 sm:pb-28 sm:pt-32">
+      <main id="contenido" className="shell flex-1 pb-20 pt-28 sm:pb-28 sm:pt-32">
         <h1 className="text-display font-semibold">Material</h1>
         <ul className="mt-12 list-none border-t border-line p-0">
           {materials.map((material) => (
