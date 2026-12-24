@@ -116,10 +116,12 @@ export const SOCIALS: { label: string; href: string }[] = [
 // Most-used languages shown under the GitHub grid when the API has no data.
 export const TOP_LANGUAGES = ["TypeScript", "Cairo", "Solidity", "Java", "Python"];
 
-const LANGUAGES = "TypeScript, JavaScript, Java, Python, C++, SQL, Cairo, Solidity";
-const BACKEND = "Spring Boot, Node.js, REST APIs, PostgreSQL, MongoDB, Supabase";
+const LANGUAGES = "Java, TypeScript, JavaScript, SQL, Python";
+const BACKEND = "Spring Boot, Node.js, REST APIs, PostgreSQL";
 const WEB = "Next.js, React";
-const CLOUD = "AWS, Azure, CI/CD, Git";
+const CLOUD = "AWS, CI/CD";
+const AI_TOOLS = "Claude Code, Grok Build";
+const ONCHAIN = "Solidity, Cairo, Starknet, Ethereum";
 
 export const content: Record<Lang, SiteContent> = {
   en: {
@@ -187,12 +189,12 @@ export const content: Record<Lang, SiteContent> = {
         {
           name: "Lumos",
           stack: "Next.js, Cairo",
-          blurb: "a liquidity manager for concentrated pools, with impermanent-loss estimates and position simulations.",
+          blurb: "a liquidity manager for concentrated pools, with impermanent-loss estimates and position simulations. it won a hackathon.",
         },
         {
           name: "Go Stark Me",
           stack: "Next.js, Cairo",
-          blurb: "fundraising on Starknet for people who don't want a wallet lecture.",
+          blurb: "fundraising on Starknet for people who don't want a wallet lecture. it won a hackathon.",
         },
       ],
     },
@@ -208,7 +210,7 @@ export const content: Record<Lang, SiteContent> = {
       items: [
         {
           title: "Build ambassador, SpaceXSI Community",
-          text: "a community of people building software with AI.",
+          text: "a community of people building software with AI. i organized 3 events, with 100+ people at each one.",
         },
         { title: "ear.dev", text: "AI automation for businesses in Costa Rica.", href: "/asesorias" },
       ],
@@ -230,7 +232,8 @@ export const content: Record<Lang, SiteContent> = {
         { label: "backend", items: BACKEND },
         { label: "web", items: WEB },
         { label: "cloud and delivery", items: CLOUD },
-        { label: "onchain", items: "Starknet, Ethereum, account abstraction" },
+        { label: "AI tools", items: AI_TOOLS },
+        { label: "onchain", items: ONCHAIN },
       ],
     },
     github: {
@@ -323,12 +326,12 @@ export const content: Record<Lang, SiteContent> = {
         {
           name: "Lumos",
           stack: "Next.js, Cairo",
-          blurb: "gestor de liquidez para pools concentrados, con pérdida impermanente y simulación de posiciones.",
+          blurb: "gestor de liquidez para pools concentrados, con pérdida impermanente y simulación de posiciones. ganó un hackathon.",
         },
         {
           name: "Go Stark Me",
           stack: "Next.js, Cairo",
-          blurb: "recaudación en Starknet para quien no quiere una clase de wallets.",
+          blurb: "recaudación en Starknet para quien no quiere una clase de wallets. ganó un hackathon.",
         },
       ],
     },
@@ -344,7 +347,7 @@ export const content: Record<Lang, SiteContent> = {
       items: [
         {
           title: "Build ambassador, SpaceXSI Community",
-          text: "una comunidad de gente que construye software con IA.",
+          text: "una comunidad de gente que construye software con IA. organicé 3 eventos, con más de 100 personas en cada uno.",
         },
         { title: "ear.dev", text: "automatización con IA para negocios en Costa Rica.", href: "/asesorias" },
       ],
@@ -366,7 +369,8 @@ export const content: Record<Lang, SiteContent> = {
         { label: "backend", items: BACKEND },
         { label: "web", items: WEB },
         { label: "cloud y entrega", items: CLOUD },
-        { label: "onchain", items: "Starknet, Ethereum, account abstraction" },
+        { label: "herramientas de IA", items: AI_TOOLS },
+        { label: "onchain", items: ONCHAIN },
       ],
     },
     github: {
