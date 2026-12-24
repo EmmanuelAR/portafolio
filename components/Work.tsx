@@ -1,93 +1,84 @@
 "use client";
 
-import Image from "next/image";
+import { content, type CaseStudy, type SiteContent } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
-import { content, type Venture, type Project } from "@/lib/content";
+import CaseDiagram from "./CaseDiagram";
 import Section from "./Section";
-import Marked from "./Marked";
-import { Metrics } from "./Stat";
 import { Markable } from "./marker/Markable";
 
-function Case({ v, i }: { v: Venture; i: number }) {
-  const host = v.url.replace("https://", "").replace(/\/.*$/, "");
+function Case({ item, labels }: { item: CaseStudy; labels: SiteContent["work"]["labels"] }) {
+  const host = item.url?.replace("https://", "").replace(/\/.*$/, "");
+  const rows = [
+    [labels.problem, item.problem],
+    [labels.did, item.did],
+    [labels.result, item.result],
+  ];
   return (
-    <article className="border-t border-line py-10 first:border-t-0 first:pt-0 sm:py-12">
-      <div data-reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-        <div className="flex min-w-0 items-center gap-4">
-          <span className="relative block h-10 w-10 shrink-0 sm:h-12 sm:w-12">
-            <Image src={v.logo} alt="" fill sizes="48px" className="object-contain" />
-          </span>
-          <h3 className="text-title font-semibold">
-            <Markable id={`topic-${v.topic}`} label={v.topic} group="topic" className="whitespace-nowrap">
-              {v.name}
-            </Markable>
-          </h3>
-        </div>
-        <a
-          href={v.url}
-          target="_blank"
-          rel="noopener"
-          aria-label={`${v.name} — ${host}`}
-          className="mono-label group flex min-h-11 items-center gap-2"
-        >
-          <span className="text-ink-3">0{i + 1}</span>
-          <span className="link-grow text-ink-2 group-hover:text-ink">{host}</span>
-          <span aria-hidden className="inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-            ↗
-          </span>
-        </a>
-      </div>
-
-      <p data-reveal className="mt-5 max-w-[26ch] text-lead text-balance sm:mt-6">
-        <Marked text={v.tagline} />
-      </p>
-      {v.blurb && (
-        <p data-reveal className="mt-4 max-w-[52ch] text-base leading-[1.55] text-ink-2">
-          {v.blurb}
-        </p>
-      )}
-      <div data-reveal className="mt-4 flex flex-col gap-1.5">
-        <Metrics items={v.stats} />
-        {v.tech && <p className="font-mono text-xs tracking-wide text-ink-3">{v.tech}</p>}
-      </div>
-    </article>
-  );
-}
-
-function Experiment({ p }: { p: Project }) {
-  return (
-    <li data-reveal className="grid min-w-0 gap-2 border-t border-line py-5 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-8">
+    <article
+      data-reveal
+      className="grid gap-x-12 gap-y-6 border-t border-line py-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,24rem)]"
+    >
       <div>
-        <h4 className="text-base font-medium tracking-tight-brand">
-          <Markable id={`topic-${p.topic}`} label={p.topic} group="topic">
-            {p.name}
+        <h3 className="text-title font-semibold">
+          <Markable id={`topic-${item.id}`} label={item.name} group="topic">
+            {item.name}
           </Markable>
-        </h4>
-        <p className="mt-1 font-mono text-xs text-ink-3">{p.stack}</p>
+        </h3>
+        <p className="mt-1 flex flex-wrap items-center gap-x-4 text-ink-2">
+          {item.role}
+          {item.url && (
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink"
+            >
+              {host}
+            </a>
+          )}
+        </p>
+        <dl className="mt-5 grid max-w-[58ch] gap-5">
+          {rows.map(([label, text]) => (
+            <div key={label} className="grid gap-1 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-4">
+              <dt className="mono-label sm:pt-[0.3em]">{label}</dt>
+              <dd className={label === labels.result ? "font-semibold" : "text-ink-2"}>{text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-5 font-mono text-xs leading-normal text-ink-3 sm:ml-[7.5rem]">{item.tech}</p>
       </div>
-      <p className="max-w-[48ch] text-[15px] leading-[1.5] text-ink-2">{p.blurb}</p>
-    </li>
+      <CaseDiagram id={item.id} caption={item.caption} />
+    </article>
   );
 }
 
 export default function Work() {
   const { lang } = useLang();
-  const c = content[lang];
+  const c = content[lang].work;
   return (
-    <Section id="work" index="03" label={c.work.heading} face="serious">
-      {c.work.ventures.map((v, i) => (
-        <Case key={v.name} v={v} i={i} />
+    <Section id="work" index="01" label={c.heading} face="serious">
+      <p data-reveal className="mb-8 max-w-[48ch] text-ink-2">
+        {c.hint}
+      </p>
+      {c.cases.map((item) => (
+        <Case key={item.id} item={item} labels={c.labels} />
       ))}
-      {c.work.projects.length > 0 && (
-        <div className="mt-8 sm:mt-10">
-          <p data-reveal className="mono-label mb-2">{c.work.experimentsHeading}</p>
-          <ul>
-            {c.work.projects.map((p) => (
-              <Experiment key={p.name} p={p} />
-            ))}
-          </ul>
-        </div>
-      )}
+      <div data-reveal className="border-t border-line pt-8">
+        <h3 className="text-h3 font-semibold">{c.experimentsHeading}</h3>
+        <ul className="mt-4 grid gap-6 sm:grid-cols-2 sm:gap-10">
+          {c.projects.map((project) => (
+            <li key={project.name}>
+              <h4 className="font-semibold">
+                <Markable id={`topic-${project.name}`} label={project.name} group="topic">
+                  {project.name}
+                </Markable>
+              </h4>
+              <p className="text-ink-2">{project.blurb}</p>
+              <p className="mt-2 font-mono text-xs text-ink-3">{project.stack}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }

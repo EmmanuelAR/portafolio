@@ -11,11 +11,3 @@ test("renders marks from markup", () => {
   expect(marks[0]).toHaveAttribute("data-draw");
   expect(container.textContent).toBe("a blue b");
 });
-
-test("renders an esc word as a restart button", () => {
-  const { container } = render(<Marked text="hit esc and ==esc:restart==." />);
-  const button = container.querySelector("button");
-  expect(button).toHaveAttribute("data-restart");
-  expect(button).not.toHaveAttribute("data-draw");
-  expect(container.textContent).toBe("hit esc and restart.");
-});

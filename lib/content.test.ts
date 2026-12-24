@@ -1,20 +1,29 @@
-import { content, SKILLS, NAME, BRAND, SOCIALS } from "./content";
+import { content, NAME, BRAND, SOCIALS } from "./content";
+import { hubCopy } from "./hub";
 
 test("content has both languages with matching structure", () => {
   expect(NAME).toContain("Emmanuel");
   expect(BRAND).toBe("Emmanuel Agüero Rojas");
-  expect(content.en.experience.jobs.length).toBe(4);
-  expect(content.es.experience.jobs.length).toBe(4);
-  expect(content.en.experience.jobs[0].org).toBe(content.es.experience.jobs[0].org);
-  expect(content.en.work.ventures.map((v) => v.name)).toEqual(
-    content.es.work.ventures.map((v) => v.name)
-  );
-  expect(content.en.work.ventures).toHaveLength(2);
-  expect(SKILLS).toContain("Cairo");
-  expect(SKILLS).toContain("Solidity");
   expect(SOCIALS.map((s) => s.label)).toEqual(["github", "linkedin", "x", "instagram"]);
-  expect(content.en.about.paragraphs.length).toBe(2);
-  expect(content.en.work.projects.length).toBe(2);
+  const shape = (value: unknown): unknown =>
+    Array.isArray(value)
+      ? value.map(shape)
+      : value && typeof value === "object"
+        ? Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]))
+        : typeof value;
+  expect(shape(content.en)).toEqual(shape(content.es));
+  expect(content.es.work.cases.map((item) => item.id)).toEqual(["snap", "cavos", "framezz"]);
+});
+
+test("the same figure reads the same everywhere, and unapproved ones stay out", () => {
+  for (const lang of ["en", "es"] as const) {
+    const all = JSON.stringify(content[lang]) + JSON.stringify(hubCopy[lang]);
+    expect(all.match(/\$\d+M/gi)?.every((hit) => hit === "$95M")).toBe(true);
+    expect(all.match(/\$25K/gi)?.every((hit) => hit === "$25K")).toBe(true);
+    expect(all).toContain("40K+");
+    expect(all).not.toMatch(/70 ?%/);
+    expect(all).not.toMatch(/SpaceX(?!SI)|oficial|official/);
+  }
 });
 
 test("brand voice: hero copy is lowercase and founder-first", () => {

@@ -78,7 +78,7 @@ export default function Hero() {
         </p>
 
         <div className="mt-10 flex flex-col gap-8 sm:mt-14">
-          <p data-reveal className="max-w-[40ch] text-lead text-ink-2">
+          <p data-reveal className="max-w-[46ch] text-lead text-ink-2">
             <Marked text={c.hero.lead} />
           </p>
           <div data-reveal className="flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap">
