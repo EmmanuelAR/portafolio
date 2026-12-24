@@ -1,93 +1,72 @@
-import { render, screen, act } from "@testing-library/react";
-import { LanguageProvider, useLang } from "./i18n";
+import { render, screen } from "@testing-library/react";
+import nextConfig from "@/next.config";
+import { LanguageProvider, publicPath, useAlternateUrl, useLang } from "./i18n";
 
 function Probe() {
-  const { lang, toggle } = useLang();
+  const { lang } = useLang();
+  const { esUrl, enUrl } = useAlternateUrl();
   return (
-    <button onClick={toggle} data-testid="probe">
-      {lang}
-    </button>
+    <p>
+      <span data-testid="lang">{lang}</span>
+      <a href={esUrl}>es</a>
+      <a href={enUrl}>en</a>
+    </p>
   );
 }
 
-function setNavigatorLanguage(language: string) {
-  Object.defineProperty(navigator, "language", {
-    configurable: true,
-    get: () => language,
-  });
+function at(url: string, lang?: "es" | "en") {
+  window.history.pushState({}, "", url);
+  render(
+    <LanguageProvider initialLang={lang}>
+      <Probe />
+    </LanguageProvider>
+  );
 }
 
-beforeEach(() => {
-  localStorage.clear();
-  window.history.pushState({}, "", "/");
-  document.documentElement.lang = "";
-});
-
-test("spanish stays the default for an english browser and a saved preference", () => {
+test("spanish is the default whatever the browser or an old preference says", () => {
   localStorage.setItem("portfolio-lang", "en");
-  setNavigatorLanguage("en-US");
-  window.history.pushState({}, "", "/asesorias");
-
-  render(
-    <LanguageProvider>
-      <Probe />
-    </LanguageProvider>
-  );
-
-  expect(screen.getByTestId("probe")).toHaveTextContent("es");
+  Object.defineProperty(navigator, "language", { configurable: true, get: () => "en-US" });
+  at("/asesorias");
+  expect(screen.getByTestId("lang")).toHaveTextContent("es");
   expect(document.documentElement.lang).toBe("es");
 });
 
-test("?lang=en selects english and a bare url selects spanish again", () => {
-  localStorage.setItem("portfolio-lang", "es");
-  setNavigatorLanguage("en-US");
-  window.history.pushState({}, "", "/portafolio?lang=en");
-
-  render(
-    <LanguageProvider initialLang="es">
-      <Probe />
-    </LanguageProvider>
-  );
-
-  expect(screen.getByTestId("probe")).toHaveTextContent("en");
-  expect(document.documentElement.lang).toBe("en");
-
-  act(() => {
-    window.history.pushState({}, "", "/portafolio");
-    window.dispatchEvent(new PopStateEvent("popstate"));
-  });
-  expect(screen.getByTestId("probe")).toHaveTextContent("es");
-  expect(document.documentElement.lang).toBe("es");
-
-  act(() => {
-    window.history.pushState({}, "", "/portafolio?lang=en");
-    window.dispatchEvent(new PopStateEvent("popstate"));
-  });
-  expect(screen.getByTestId("probe")).toHaveTextContent("en");
+test("the route decides the language", () => {
+  at("/portafolio?lang=en", "en");
+  expect(screen.getByTestId("lang")).toHaveTextContent("en");
   expect(document.documentElement.lang).toBe("en");
 });
 
-test("toggle changes the url both ways and does not store a preference", () => {
-  setNavigatorLanguage("en-GB");
-  window.history.pushState({}, "", "/asesorias/el-empleado-que-no-se-cansa");
-
-  render(
-    <LanguageProvider>
-      <Probe />
-    </LanguageProvider>
+test("the language links keep campaign parameters and the public path", () => {
+  at("/asesorias?utm_source=instagram&lang=en", "en");
+  expect(screen.getByRole("link", { name: "es" })).toHaveAttribute("href", "/asesorias?utm_source=instagram");
+  expect(screen.getByRole("link", { name: "en" })).toHaveAttribute(
+    "href",
+    "/asesorias?utm_source=instagram&lang=en"
   );
+});
 
-  const btn = screen.getByTestId("probe");
-  expect(btn).toHaveTextContent("es");
+test("the internal english path never leaks", () => {
+  expect(publicPath("/en")).toBe("/");
+  expect(publicPath("/en/portafolio")).toBe("/portafolio");
+  expect(publicPath("/enlaces")).toBe("/enlaces");
+  expect(publicPath("/")).toBe("/");
+});
 
-  act(() => btn.click());
-  expect(btn).toHaveTextContent("en");
-  expect(window.location.pathname).toBe("/asesorias/el-empleado-que-no-se-cansa");
-  expect(window.location.search).toBe("?lang=en");
-  expect(localStorage.getItem("portfolio-lang")).toBeNull();
-
-  act(() => btn.click());
-  expect(btn).toHaveTextContent("es");
-  expect(window.location.search).toBe("");
-  expect(localStorage.getItem("portfolio-lang")).toBeNull();
+test("only the exact ?lang=en rewrites, and /en redirects to the public address", async () => {
+  const rewrites = await nextConfig.rewrites!();
+  const before = Array.isArray(rewrites) ? [] : rewrites.beforeFiles!;
+  expect(before.map((rule) => [rule.source, rule.destination])).toEqual([
+    ["/", "/en"],
+    ["/portafolio", "/en/portafolio"],
+    ["/asesorias", "/en/asesorias"],
+  ]);
+  for (const rule of before) {
+    expect(rule.has).toEqual([{ type: "query", key: "lang", value: "en" }]);
+  }
+  const redirects = await nextConfig.redirects!();
+  expect(redirects.filter((rule) => rule.source.startsWith("/en"))).toEqual([
+    { source: "/en", destination: "/?lang=en", permanent: false },
+    { source: "/en/:path+", destination: "/:path+?lang=en", permanent: false },
+  ]);
 });

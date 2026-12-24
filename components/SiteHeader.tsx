@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BRAND, content } from "@/lib/content";
-import { useLang, useLinkWithLang } from "@/lib/i18n";
+import { useLang, useLinkWithLang, usePublicPathname } from "@/lib/i18n";
 import { BrandName } from "./brand/BrandName";
 import { FaceLive } from "./brand/FaceLive";
 import HeaderLinks, { headerLinksActiveId } from "./HeaderLinks";
@@ -33,7 +32,7 @@ export default function SiteHeader({
 }) {
   const { lang } = useLang();
   const linkWithLang = useLinkWithLang();
-  const activePath = headerLinksActiveId(usePathname());
+  const activePath = headerLinksActiveId(usePublicPathname());
   const c = content[lang];
   const [open, setOpen] = useState(false);
   const [floating, setFloating] = useState(false);

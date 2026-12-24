@@ -26,7 +26,6 @@ import { BUSINESSES, DEMO_ORDER } from "@/lib/asesoriaDemo";
 import { REDUCED } from "@/lib/gsap";
 import Marked from "@/components/Marked";
 import { useMarks } from "@/components/marker/MarksProvider";
-import { BlurFade } from "@/components/ui/blur-fade";
 import AboutSection from "./AboutSection";
 import HeroVideo from "./HeroVideo";
 import ChatDemo from "./ChatDemo";
@@ -574,33 +573,20 @@ export function FaqList({
   lang: Lang;
   whatsappHref: string;
 }) {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia(REDUCED);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- matchMedia after hydration
-    setReduced(mq.matches);
-    const onChange = () => setReduced(mq.matches);
-    mq.addEventListener?.("change", onChange);
-    return () => mq.removeEventListener?.("change", onChange);
-  }, []);
-
   return (
     <div className="faq-list">
       <Accordion.Root className="faq-accordion" keepMounted>
-        {items.map((item, index) => (
+        {items.map((item) => (
           <Accordion.Item key={item.question} value={item.question} className="faq-item">
-            <BlurFade delay={index * 0.06} direction="up" reduced={reduced} inView className="w-full">
-              <Accordion.Header className="faq-header">
-                <Accordion.Trigger className="faq-trigger">
-                  <span className="faq-trigger-label">{item.question}</span>
-                  <PlusIcon className="faq-icon" />
-                </Accordion.Trigger>
-              </Accordion.Header>
-              <Accordion.Panel className="faq-panel">
-                <p className="faq-answer">{item.answer}</p>
-              </Accordion.Panel>
-            </BlurFade>
+            <Accordion.Header className="faq-header">
+              <Accordion.Trigger className="faq-trigger">
+                <span className="faq-trigger-label">{item.question}</span>
+                <PlusIcon className="faq-icon" />
+              </Accordion.Trigger>
+            </Accordion.Header>
+            <Accordion.Panel className="faq-panel">
+              <p className="faq-answer">{item.answer}</p>
+            </Accordion.Panel>
           </Accordion.Item>
         ))}
       </Accordion.Root>
