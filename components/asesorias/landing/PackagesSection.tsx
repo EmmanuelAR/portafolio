@@ -1,229 +1,167 @@
-"use client";
-
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { REDUCED } from "@/lib/gsap";
-import { titleMarkup } from "@/lib/titleMark";
 import { whatsappUrl } from "@/lib/asesorias";
-import { whatsappMessage, type LandingCopy, type MessageKey } from "@/lib/asesoriaLanding";
+import { whatsappMessage, type LandingCopy } from "@/lib/asesoriaLanding";
 import type { Lang } from "@/lib/i18n";
 import { trackAdvisory } from "@/lib/asesoriaAnalytics";
-import Marked from "@/components/Marked";
-
-const CTA = "btn btn-cta w-full sm:w-auto";
+import SectionTitle from "./SectionTitle";
 
 type Pack = LandingCopy["packages"][number];
+type Featured = Extract<Pack, { recommended: true }>;
+
+const CARD = "rounded-[12px] border bg-[var(--asesoria-paper)] p-6 sm:p-8";
+
+const isFeatured = (pack: Pack): pack is Featured => "recommended" in pack;
 
 export default function PackagesSection({
   copy,
   lang,
+  callHref,
 }: {
   copy: LandingCopy;
   lang: Lang;
+  callHref: string;
 }) {
-  const grid = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia(REDUCED);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- matchMedia after hydration
-    setReduced(mq.matches);
-    const onChange = () => setReduced(mq.matches);
-    mq.addEventListener?.("change", onChange);
-    return () => mq.removeEventListener?.("change", onChange);
-  }, []);
-
-  useEffect(() => {
-    if (reduced) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- reduced shows cards immediately
-      setInView(true);
-      return;
-    }
-    const node = grid.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      setInView(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        setInView(true);
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [reduced]);
-
-  const discoveryHref = whatsappUrl(whatsappMessage(lang, "discovery"));
+  const featured = copy.packages.find(isFeatured);
+  const rest = copy.packages.filter((pack) => !isFeatured(pack));
 
   return (
     <>
-      <h2 className="max-w-[16ch] text-3xl font-semibold leading-[1.18] tracking-tight-brand text-balance sm:text-5xl sm:leading-[1.14]">
-        <Marked text={titleMarkup(copy.packagesTitle)} />
-      </h2>
+      <SectionTitle>{copy.packagesTitle}</SectionTitle>
       <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-secondary">{copy.packagesNote}</p>
-      <a
-        href={discoveryHref}
-        className="mono-label mt-4 inline-flex min-h-11 items-center no-underline"
-        onClick={() =>
-          trackAdvisory("cta_click", {
-            button_id: "pkg_discovery_hint",
-            package: "discovery",
-            location: "paquetes",
-            type: "whatsapp",
-          })
-        }
-      >
-        {copy.packagesHint}
-      </a>
 
-      <div
-        ref={grid}
-        className="pkg-grid mt-10 grid gap-8 sm:mt-14 sm:grid-cols-2 sm:gap-8 xl:grid-cols-4 xl:items-stretch xl:gap-8"
-      >
-        {copy.packages.map((pack, index) => {
-          const featured = "recommended" in pack && Boolean(pack.recommended);
-          return (
-            <PackageCard
+      <div className="mt-10 grid gap-4 sm:mt-14 sm:gap-6">
+        <div
+          className={`${CARD} flex flex-col gap-5 border-[var(--asesoria-line)] lg:flex-row lg:items-center lg:justify-between lg:gap-12`}
+        >
+          <div className="max-w-[56ch]">
+            <Situation>{copy.undecided.situation}</Situation>
+            <p className="mt-2 text-base leading-relaxed text-secondary">{copy.undecided.body}</p>
+          </div>
+          <a
+            href={callHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary w-full shrink-0 sm:w-auto sm:self-start lg:self-center"
+            onClick={() =>
+              trackAdvisory(
+                "cta_click",
+                { button_id: "pkg_call", package: "", location: "paquetes", type: "llamada_exploratoria" },
+                { contact: true }
+              )
+            }
+          >
+            {copy.callCta}
+          </a>
+        </div>
+
+        {featured ? <FeaturedCard pack={featured} copy={copy} lang={lang} /> : null}
+
+        <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
+          {rest.map((pack) => (
+            <article
               key={pack.id}
-              pack={pack}
-              index={index}
-              featured={featured}
-              inView={inView}
-              reduced={reduced}
-              copy={copy}
-              lang={lang}
-            />
-          );
-        })}
+              id={`pkg-${pack.id}`}
+              className={`${CARD} flex scroll-mt-28 flex-col border-[var(--asesoria-line)]`}
+            >
+              <Situation>{pack.situation}</Situation>
+              <PackName pack={pack} />
+              <Includes items={pack.includes} className="mt-6 mb-8" />
+              <div className="mt-auto">
+                <PackLink pack={pack} lang={lang} className="btn btn-secondary w-full" />
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </>
   );
 }
 
-function PackageCard({
-  pack,
-  index,
-  featured,
-  inView,
-  reduced,
-  copy,
-  lang,
-}: {
-  pack: Pack;
-  index: number;
-  featured: boolean;
-  inView: boolean;
-  reduced: boolean;
-  copy: LandingCopy;
-  lang: Lang;
-}) {
-  const card = useRef<HTMLElement>(null);
-  const [spot, setSpot] = useState({ x: 50, y: 40, on: false });
-
-  const onMove = (clientX: number, clientY: number) => {
-    if (reduced) return;
-    const node = card.current;
-    if (!node) return;
-    const rect = node.getBoundingClientRect();
-    setSpot({
-      x: ((clientX - rect.left) / rect.width) * 100,
-      y: ((clientY - rect.top) / rect.height) * 100,
-      on: true,
-    });
-  };
-
-  const num = String(index + 1).padStart(2, "0");
-  const href = whatsappUrl(whatsappMessage(lang, pack.message as MessageKey));
-
+function FeaturedCard({ pack, copy, lang }: { pack: Featured; copy: LandingCopy; lang: Lang }) {
   return (
-    <div
-      id={`pkg-${pack.id}`}
-      className={`pkg-card-wrap${featured ? " is-featured" : ""}${inView ? " is-in" : ""}`}
-      style={{ "--pkg-delay": reduced ? "0ms" : `${index * 90}ms` } as CSSProperties}
+    // Links to #sesion are already out there, so the card keeps that id.
+    <article
+      id="sesion"
+      className={`${CARD} grid scroll-mt-28 gap-8 border-[var(--asesoria-ink)] lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12`}
     >
-      {featured ? <p className="pkg-badge">{copy.recommended}</p> : null}
-      <article
-        ref={card}
-        className={`pkg-card relative flex h-full flex-col${featured ? " is-featured" : ""}`}
-        style={
-          {
-            "--spot-x": `${spot.x}%`,
-            "--spot-y": `${spot.y}%`,
-            ...(spot.on ? { "--spot-opacity": "1" } : { "--spot-opacity": "0" }),
-          } as CSSProperties
-        }
-        onPointerMove={(event) => onMove(event.clientX, event.clientY)}
-        onPointerLeave={() => setSpot((s) => ({ ...s, on: false }))}
-        onFocus={() => setSpot((s) => ({ ...s, on: true, x: 50, y: 30 }))}
-        onBlur={() => setSpot((s) => ({ ...s, on: false }))}
-      >
-        {featured ? <span className="pkg-border-beam" aria-hidden /> : null}
+      <div className="flex flex-col items-start">
+        <p className="rounded-[4px] bg-[var(--asesoria-wash)] px-2.5 py-1 text-sm font-medium">{copy.recommended}</p>
+        <Situation className="mt-5 sm:text-3xl sm:leading-tight">{pack.situation}</Situation>
+        <PackName pack={pack} />
+      </div>
+      <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <p className="font-medium">{copy.includesLabel}</p>
+        <Includes items={pack.includes} className="mt-4" />
+        <p className="mt-6 text-sm leading-relaxed text-secondary">
+          <span className="font-medium text-ink">{copy.excludesLabel}. </span>
+          {pack.excludes} {pack.note}
+        </p>
+      </div>
+      <PackLink
+        pack={pack}
+        lang={lang}
+        className="btn btn-cta w-full lg:col-start-1 lg:row-start-2 lg:w-fit lg:self-start"
+      />
+    </article>
+  );
+}
 
-        <div className="pkg-card-inner relative z-[1] flex h-full flex-col">
-          <p className="pkg-num mono-label relative" aria-hidden>
-            {num}
-          </p>
-          <h3 className="mt-4 text-xl font-medium tracking-tight-brand">{pack.name}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-secondary">{pack.format}</p>
-          <p className="mt-5 text-sm leading-relaxed text-secondary">
-            <span className="font-medium text-ink">{copy.forWhomLabel}. </span>
-            {pack.forWhom}
-          </p>
+function Situation({ children, className = "" }: { children: string; className?: string }) {
+  return (
+    <h3 className={`text-xl font-semibold leading-snug tracking-tight-brand text-balance ${className}`}>
+      “{children}”
+    </h3>
+  );
+}
 
-          <p className="mt-8 text-sm font-medium">{copy.includesLabel}</p>
-          <ul className="mt-4 space-y-3">
-            {pack.includes.map((item) => (
-              <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-secondary">
-                <CheckIcon />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+function PackName({ pack }: { pack: Pack }) {
+  return (
+    <p className="mt-3 text-base leading-relaxed">
+      <span className="font-medium">{pack.name}</span>
+      <span className="block text-sm text-secondary">{pack.format}</span>
+    </p>
+  );
+}
 
-          <div className="mt-auto pt-10">
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${CTA} !w-full${featured && !reduced ? " pkg-shimmer" : ""}`}
-              onClick={() =>
-                trackAdvisory(
-                  "cta_click",
-                  {
-                    button_id: `pkg_${pack.id}`,
-                    package: pack.id,
-                    location: `pkg_${pack.id}`,
-                    type: "whatsapp",
-                  },
-                  { contact: true }
-                )
-              }
-            >
-              {pack.cta}
-            </a>
-          </div>
-        </div>
-      </article>
-    </div>
+function Includes({ items, className }: { items: readonly string[]; className: string }) {
+  return (
+    <ul className={`space-y-3 ${className}`}>
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 text-base leading-relaxed text-secondary">
+          <CheckIcon />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function PackLink({ pack, lang, className }: { pack: Pack; lang: Lang; className: string }) {
+  return (
+    <a
+      href={whatsappUrl(whatsappMessage(lang, pack.message))}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      onClick={() =>
+        trackAdvisory(
+          "cta_click",
+          { button_id: `pkg_${pack.id}`, package: pack.id, location: `pkg_${pack.id}`, type: "whatsapp" },
+          { contact: true }
+        )
+      }
+    >
+      {pack.cta}
+    </a>
   );
 }
 
 function CheckIcon() {
   return (
-    <svg
-      className="mt-0.5 size-4 shrink-0 text-[var(--asesoria-cta-ink)]"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden
-    >
-      <circle cx="8" cy="8" r="7" fill="var(--asesoria-cta)" />
+    <svg className="mt-1.5 size-3.5 shrink-0 text-ink" viewBox="0 0 16 16" fill="none" aria-hidden>
       <path
-        d="M4.75 8.25 6.9 10.4 11.25 5.75"
+        d="M2.5 8.5 6.25 12.25 13.5 4.5"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

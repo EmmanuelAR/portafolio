@@ -148,9 +148,9 @@ const empleadoQueNoSeCansa: Advisory = {
   en: {
     title: "The employee who never gets tired",
     metaTitle: "Business automation with AI in Costa Rica · Emmanuel Agüero",
-    tagline: "Automation advisory for founders",
+    tagline: "Automate your business",
     metaDescription:
-      "We automate messages, follow-up, and repetitive tasks with AI. Personal advisory, guided implementation, and 7 days of accompaniment in Costa Rica.",
+      "We automate messages, follow-up, and repetitive tasks with AI. A guided 90-minute session and 7 days of WhatsApp follow-up in Costa Rica.",
     hookShort: "Still answering the same messages, quotes, and reminders by hand?",
     hookLabel: "The problem",
     hookTitle: "Still answering the same messages, quotes, and reminders by hand?",

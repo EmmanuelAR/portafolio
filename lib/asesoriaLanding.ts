@@ -27,7 +27,6 @@ export const SUPPORT_HOURS = {
 export type MessageKey =
   | "hero"
   | "discovery"
-  | "session"
   | "sessionPackage"
   | "setup"
   | "monthly"
@@ -36,7 +35,6 @@ export type MessageKey =
 /** General CTAs only. Package-card messages stay on their own text. */
 const GENERAL_WHATSAPP_KEYS = new Set<MessageKey>([
   "hero",
-  "session",
   "exploratory",
 ]);
 
@@ -61,7 +59,6 @@ const MESSAGES: Record<Lang, Record<MessageKey, string>> = {
   es: {
     hero: `${HERO_MESSAGE.es.opening} ${HERO_MESSAGE.es.ask}`,
     discovery: "Hola, me interesa el paquete Discovery. Quiero saber qué puedo automatizar en mi negocio.",
-    session: "Hola, quiero información sobre la Business Automation Session.",
     sessionPackage: "Hola, me interesa la Business Automation Session. Quiero automatizar una tarea de mi negocio.",
     setup: "Hola, me interesa el Business Setup. Quiero implementar automatizaciones en mi negocio.",
     monthly: "Hola, me interesa el Acompañamiento mensual. Quiero seguir mejorando las automatizaciones de mi negocio.",
@@ -70,10 +67,9 @@ const MESSAGES: Record<Lang, Record<MessageKey, string>> = {
   en: {
     hero: `${HERO_MESSAGE.en.opening} ${HERO_MESSAGE.en.ask}`,
     discovery: "Hi, I'm interested in the Discovery package. I want to know what I can automate in my business.",
-    session: "Hi, I want information about the Business Automation Session.",
     sessionPackage: "Hi, I'm interested in the Business Automation Session. I want to automate a task in my business.",
     setup: "Hi, I'm interested in Business Setup. I want to implement automations in my business.",
-    monthly: "Hi, I'm interested in the monthly accompaniment. I want to keep improving my business's automations.",
+    monthly: "Hi, I'm interested in the monthly support. I want to keep improving my business's automations.",
     exploratory: "Hi Emmanuel, I want to book the 15-minute exploratory call.",
   },
 };
@@ -95,18 +91,18 @@ export const HEADLINE_A = {
 
 /** Shown only when NEXT_PUBLIC_ASESORIA_AB=1 assigns variant B. */
 export const HEADLINE_B = {
-  es: "Menos tareas repetitivas. Más tiempo para hacer crecer tu negocio.",
-  en: "Fewer repetitive tasks. More time to grow your business.",
+  es: "Dejá de contestar lo mismo todos los días.",
+  en: "Stop answering the same questions every day.",
 } as const;
 
 const copy = {
   es: {
     kicker: "Automatización e inteligencia artificial para negocios",
-    subtitle: "Automatizamos mensajes, seguimiento y tareas repetitivas con IA. Sin que tengás que programar.",
+    subtitle: "Montamos con vos un asistente que contesta, agenda y da seguimiento. No tenés que programar nada.",
     primaryCta: "Quiero automatizar mi negocio",
     includedLink: "Ver qué incluye la asesoría",
     discoverCta: "Descubrí qué podés automatizar",
-    support: "Asesoría personalizada · Implementación guiada · 7 días de acompañamiento",
+    support: "Sesión de 90 minutos · 7 días de dudas por WhatsApp · Pagás por SINPE",
     heroVideoLabel: "Ver el reel en Instagram",
     heroVideoTitle: "Video de Emmanuel Agüero sobre automatización para negocios",
     problemsTitle: "¿Cuánto tiempo se te va en tareas que podrían hacerse solas?",
@@ -158,10 +154,8 @@ const copy = {
       },
     ],
     aboutTitle: "Quién está detrás",
-    aboutLead: "Detrás de cada automatización hay alguien que entiende la tecnología y los negocios.",
-    bio: "Soy Emmanuel Agüero, ingeniero en Sistemas (UNA) y desarrollador.",
-    photoChip: "Costa Rica · Ingeniero en Sistemas (UNA)",
-    quote: "Mi objetivo es ayudarte a mejorar los procesos de tu negocio con soluciones que realmente aporten valor.",
+    bio: "Soy Emmanuel. Trabajo como ingeniero en una fintech y cofundé dos empresas de tecnología. Uso esa experiencia para quitarte trabajo repetitivo.",
+    photoCaption: "Costa Rica · Ingeniero en Sistemas (UNA)",
     projectsTitle: "Proyectos reales",
     projects: [
       {
@@ -174,122 +168,104 @@ const copy = {
       {
         name: "Snap Finance",
         href: "",
-        role: "SDE III",
-        line: "Software Development Engineer III.",
+        role: "Ingeniero de software",
+        line: "Fintech donde trabajo todos los días.",
         logo: "/images/snap-finance.webp",
       },
       {
         name: "Cavos",
         href: "https://cavos.xyz/",
         role: "Cofundador",
-        line: "Producto y tecnología desde el día uno.",
+        line: "Wallets que se abren con Google o Apple.",
         logo: "/images/cavos.png",
       },
     ],
     packagesTitle: "Nuestros paquetes",
     packagesNote: "El precio depende del alcance. Te pasamos el detalle por WhatsApp.",
-    packagesHint: "¿No sabés cuál? Empezá por Discovery →",
-    forWhomLabel: "Para quién es",
     includesLabel: "Qué incluye",
+    excludesLabel: "No incluye",
     recommended: "Recomendado para empezar",
+    undecided: {
+      situation: "No sé por dónde empezar",
+      body: "Hablemos 15 minutos, sin costo. Nos contás cómo trabajás y te decimos qué conviene automatizar primero.",
+    },
     packages: [
       {
-        id: "discovery" as const,
-        name: "Discovery",
-        forWhom: "Para negocios que todavía no saben qué automatizar y quieren un mapa claro antes de arrancar.",
-        // TODO: revisar formato y bullets de Discovery
-        format: "Diagnóstico · 1 sesión",
-        includes: [
-          "Mapa claro de qué automatizar primero.",
-          "Prioridad de tareas según impacto.",
-          "Recomendación de paquete siguiente.",
-          "Resumen por escrito al cerrar.",
-        ],
-        cta: "Quiero un diagnóstico",
-        message: "discovery" as const,
-      },
-      {
         id: "session" as const,
+        situation: "Ya sé qué tarea me quita tiempo",
         name: "Business Automation Session",
-        forWhom:
-          "Para negocios que ya tienen una tarea que les quita tiempo y quieren salir de la sesión con algo andando, si el alcance lo permite.",
-        // TODO: revisar formato y bullets de Business Automation Session
-        format: "90 minutos · 7 días de soporte",
+        format: "90 minutos · 7 días de dudas por WhatsApp",
         includes: [
           "Diagnóstico previo de tu negocio.",
-          "Sesión guiada de 90 minutos.",
+          "Sesión guiada de 90 minutos para priorizar.",
           "Primera automatización en marcha, si el alcance lo permite.",
-          "7 días de dudas por WhatsApp.",
+          `7 días de dudas por WhatsApp, ${SUPPORT_HOURS.es}.`,
+          "Recomendaciones y próximos pasos.",
         ],
+        excludes: "La implementación completa: eso es el Business Setup.",
+        note: "El consumo de API y las licencias de herramientas van aparte.",
         cta: "Quiero automatizar mi negocio",
         message: "sessionPackage" as const,
         recommended: true,
       },
       {
         id: "setup" as const,
+        situation: "Quiero varias cosas andando",
         name: "Business Setup",
-        forWhom: "Para negocios que quieren que les dejemos varias automatizaciones implementadas y funcionando.",
-        // TODO: revisar formato y bullets de Business Setup
         format: "Implementación · entrega por etapas",
         includes: [
           "Varias automatizaciones listas y funcionando.",
           "Conexión con las herramientas que ya usás.",
           "Pruebas y ajustes antes de la entrega.",
-          "Documentación breve de lo implementado.",
         ],
         cta: "Quiero implementarlo completo",
         message: "setup" as const,
       },
       {
         id: "monthly" as const,
+        situation: "Ya tengo algo y quiero mejorarlo",
         name: "Acompañamiento mensual",
-        forWhom: "Para negocios que ya automatizaron algo y quieren seguir mejorando con nuestro apoyo cada mes.",
-        // TODO: revisar formato y bullets de Acompañamiento mensual
         format: "Mensual · mejoras continuas",
         includes: [
           "Revisión y mejoras de lo que ya corre.",
           "Nuevas automatizaciones según prioridad.",
           "Soporte prioritario por WhatsApp.",
-          "Check-in mensual de resultados.",
         ],
         cta: "Quiero acompañamiento",
         message: "monthly" as const,
       },
-    ],
-    sessionTitle: "La Business Automation Session",
-    sessionIntro: "Nuestro paquete recomendado para empezar.",
-    includesHeading: "Incluye",
-    excludesHeading: "No incluye",
-    includes: [
-      "Diagnóstico previo de tu negocio.",
-      "Sesión de 90 minutos para priorizar.",
-      "Primera automatización guiada, si el alcance lo permite.",
-      `7 días de acompañamiento por WhatsApp, ${SUPPORT_HOURS.es}.`,
-      "Recomendaciones y próximos pasos.",
-    ],
-    excludes: ["La implementación completa: eso es el Business Setup."],
-    sessionNote: "El consumo de API y las licencias de herramientas van aparte.",
-    startTitle: "Cómo empezar",
-    start: [
-      { title: "Escribinos", body: "Por WhatsApp, contanos de tu negocio." },
       {
-        title: "Pago y diagnóstico",
-        body: "El pago es por SINPE Móvil o transferencia bancaria. Te pasamos los detalles y el diagnóstico por WhatsApp.",
+        id: "discovery" as const,
+        situation: "Tengo varias áreas y necesito un mapa",
+        name: "Discovery",
+        format: "Diagnóstico · 1 sesión",
+        includes: [
+          "Mapa claro de qué automatizar primero.",
+          "Prioridad de tareas según impacto.",
+          "Resumen por escrito al cerrar.",
+        ],
+        cta: "Quiero un diagnóstico",
+        message: "discovery" as const,
       },
-      { title: "Sesión de 90 minutos", body: "Priorizamos y trabajamos la primera automatización." },
-      { title: "7 días de acompañamiento", body: `Por WhatsApp, ${SUPPORT_HOURS.es}.` },
     ],
-    startPrompt: "¿Todavía no sabés qué paquete te conviene?",
-    startCall: "Agendemos una llamada exploratoria de 15 minutos, sin costo, por WhatsApp.",
-    exploratoryCta: "Agendar llamada exploratoria · 15 min",
-    exploratoryNote: "Sin costo. Se agenda por WhatsApp.",
-    grokTitle: "Una de nuestras herramientas: Grok Bot",
-    grokBody: "Lo dejamos listo para que trabaje por vos.",
-    grokPoints: [
-      "Responde mensajes por vos a cualquier hora.",
-      "Manda recordatorios.",
-      "Hace las tareas repetidas.",
+    startTitle: "Cómo funciona",
+    start: [
+      {
+        title: "Llamada de 15 minutos",
+        body: "Nos contás cómo trabajás y te decimos qué se puede automatizar. No tiene costo.",
+      },
+      {
+        title: "Sesión de 90 minutos",
+        body: "Llegamos con el diagnóstico hecho y trabajamos juntos la primera automatización. Pagás por SINPE Móvil o transferencia.",
+      },
+      {
+        title: "7 días de dudas",
+        body: `Nos escribís por WhatsApp, ${SUPPORT_HOURS.es}.`,
+      },
     ],
+    callCta: "Agendar mi llamada de 15 min",
+    callNote: "Sin costo. Se agenda por WhatsApp.",
+    grokLine: "Por dentro usamos herramientas como Grok Bot, conectadas a las apps que ya tenés.",
     grokDisclaimer: "Contenido independiente, sin afiliación ni respaldo de Grok Bot.",
     faqTitle: "Preguntas frecuentes",
     finalKicker: "¿Arrancamos?",
@@ -298,11 +274,11 @@ const copy = {
   },
   en: {
     kicker: "Automation and artificial intelligence for businesses",
-    subtitle: "We automate messages, follow-up, and repetitive tasks with AI. Without you having to code.",
+    subtitle: "Together we set up an assistant that answers, books, and follows up. You don't have to code anything.",
     primaryCta: "I want to automate my business",
     includedLink: "See what's included",
     discoverCta: "See what you can automate",
-    support: "Personal advisory · Guided implementation · 7 days of accompaniment",
+    support: "90-minute session · 7 days of WhatsApp follow-up · Pay by SINPE or bank transfer",
     heroVideoLabel: "Watch the reel on Instagram",
     heroVideoTitle: "Video of Emmanuel Agüero about business automation",
     problemsTitle: "How much of your time goes to tasks that could run on their own?",
@@ -324,7 +300,7 @@ const copy = {
         message: "I spend more time administering than growing",
       },
     ],
-    problemsClose: "If you recognize any of these, this advisory is for you.",
+    problemsClose: "If you recognize any of these, we can help.",
     demosTitle: "What can be automated",
     demosIntro: "Illustrative examples, not client cases.",
     illustrative: "Illustrative example",
@@ -354,10 +330,8 @@ const copy = {
       },
     ],
     aboutTitle: "Who's behind this",
-    aboutLead: "Behind every automation is someone who understands the technology and the business.",
-    bio: "I'm Emmanuel Agüero, a systems engineer (UNA) and a developer.",
-    photoChip: "Costa Rica · Systems Engineer (UNA)",
-    quote: "My goal is to help you improve your business processes with solutions that actually add value.",
+    bio: "I'm Emmanuel. I work as an engineer at a fintech and co-founded two tech companies. I use that experience to take repetitive work off your plate.",
+    photoCaption: "Costa Rica · Systems Engineer (UNA)",
     projectsTitle: "Real projects",
     projects: [
       {
@@ -370,123 +344,104 @@ const copy = {
       {
         name: "Snap Finance",
         href: "",
-        role: "SDE III",
-        line: "Software Development Engineer III.",
+        role: "Software engineer",
+        line: "The fintech where I work every day.",
         logo: "/images/snap-finance.webp",
       },
       {
         name: "Cavos",
         href: "https://cavos.xyz/",
         role: "Co-founder",
-        line: "Product and technology from day one.",
+        line: "Wallets that open with Google or Apple.",
         logo: "/images/cavos.png",
       },
     ],
     packagesTitle: "Our packages",
     packagesNote: "The price depends on the scope. We send you the details on WhatsApp.",
-    packagesHint: "Not sure which one? Start with Discovery →",
-    forWhomLabel: "Who it's for",
     includesLabel: "What's included",
+    excludesLabel: "Not included",
     recommended: "Recommended to get started",
+    undecided: {
+      situation: "I don't know where to start",
+      body: "Let's talk for 15 minutes, at no cost. You tell us how you work and we tell you what to automate first.",
+    },
     packages: [
       {
-        id: "discovery" as const,
-        name: "Discovery",
-        forWhom: "For businesses that still don't know what to automate and want a clear map before starting.",
-        // TODO: review Discovery format and bullets
-        format: "Diagnosis · 1 session",
-        includes: [
-          "A clear map of what to automate first.",
-          "Task priority by impact.",
-          "Recommendation for the next package.",
-          "A written summary when we close.",
-        ],
-        cta: "I want a diagnosis",
-        message: "discovery" as const,
-      },
-      {
         id: "session" as const,
+        situation: "I know which task takes up my time",
         name: "Business Automation Session",
-        forWhom:
-          "For businesses that already have a task that takes up their time and want to leave the session with something running, if the scope allows it.",
-        // TODO: review Business Automation Session format and bullets
-        format: "90 minutes · 7 days of support",
+        format: "90 minutes · 7 days of WhatsApp follow-up",
         includes: [
           "A prior diagnosis of your business.",
-          "A guided 90-minute session.",
+          "A guided 90-minute session to prioritize.",
           "A first automation running, if the scope allows it.",
-          "7 days of WhatsApp support.",
+          `7 days of WhatsApp follow-up, ${SUPPORT_HOURS.en}.`,
+          "Recommendations and next steps.",
         ],
+        excludes: "The full implementation: that is Business Setup.",
+        note: "API usage and tool licenses are separate.",
         cta: "I want to automate my business",
         message: "sessionPackage" as const,
         recommended: true,
       },
       {
         id: "setup" as const,
+        situation: "I want several things running",
         name: "Business Setup",
-        forWhom: "For businesses that want us to leave several automations implemented and working.",
-        // TODO: review Business Setup format and bullets
         format: "Implementation · delivered in stages",
         includes: [
           "Several automations ready and working.",
           "Connected to the tools you already use.",
           "Testing and tweaks before delivery.",
-          "A short write-up of what was built.",
         ],
         cta: "I want the full implementation",
         message: "setup" as const,
       },
       {
         id: "monthly" as const,
-        name: "Monthly accompaniment",
-        forWhom:
-          "For businesses that already automated something and want to keep improving with our support each month.",
-        // TODO: review Monthly accompaniment format and bullets
+        situation: "I have something and want to improve it",
+        name: "Monthly support",
         format: "Monthly · ongoing improvements",
         includes: [
           "Review and improvements to what already runs.",
           "New automations by priority.",
           "Priority WhatsApp support.",
-          "A monthly results check-in.",
         ],
-        cta: "I want accompaniment",
+        cta: "I want monthly support",
         message: "monthly" as const,
       },
-    ],
-    sessionTitle: "The Business Automation Session",
-    sessionIntro: "Our recommended package to start.",
-    includesHeading: "Includes",
-    excludesHeading: "Does not include",
-    includes: [
-      "A prior diagnosis of your business.",
-      "A 90-minute session to prioritize.",
-      "A guided first automation, if the scope allows it.",
-      `7 days of WhatsApp accompaniment, ${SUPPORT_HOURS.en}.`,
-      "Recommendations and next steps.",
-    ],
-    excludes: ["The full implementation: that is Business Setup."],
-    sessionNote: "API usage and tool licenses are separate.",
-    startTitle: "How to start",
-    start: [
-      { title: "Write to us", body: "On WhatsApp, tell us about your business." },
       {
-        title: "Payment and diagnosis",
-        body: "Payment is by SINPE Móvil or bank transfer. We send you the details and the diagnosis on WhatsApp.",
+        id: "discovery" as const,
+        situation: "I have several areas and need a map",
+        name: "Discovery",
+        format: "Diagnosis · 1 session",
+        includes: [
+          "A clear map of what to automate first.",
+          "Task priority by impact.",
+          "A written summary when we close.",
+        ],
+        cta: "I want a diagnosis",
+        message: "discovery" as const,
       },
-      { title: "90-minute session", body: "We prioritize and work on the first automation." },
-      { title: "7 days of accompaniment", body: `On WhatsApp, ${SUPPORT_HOURS.en}.` },
     ],
-    startPrompt: "Not sure which package fits yet?",
-    startCall: "Let's book a 15-minute exploratory call, at no cost, on WhatsApp.",
-    exploratoryCta: "Book an exploratory call · 15 min",
-    exploratoryNote: "At no cost. It is booked on WhatsApp.",
-    grokTitle: "One of our tools: Grok Bot",
-    grokBody: "We set it up so it works for you.",
-    grokPoints: [
-      "Answers messages for you at any hour.",
-      "Sends reminders.",
-      "Does the repetitive tasks.",
+    startTitle: "How it works",
+    start: [
+      {
+        title: "15-minute call",
+        body: "You tell us how you work and we tell you what can be automated. It costs nothing.",
+      },
+      {
+        title: "90-minute session",
+        body: "We arrive with the diagnosis done and work on the first automation together. You pay by SINPE Móvil or bank transfer.",
+      },
+      {
+        title: "7 days of follow-up",
+        body: `You message us on WhatsApp, ${SUPPORT_HOURS.en}.`,
+      },
     ],
+    callCta: "Book my 15-min call",
+    callNote: "At no cost. It is booked on WhatsApp.",
+    grokLine: "Under the hood we use tools like Grok Bot, connected to the apps you already have.",
     grokDisclaimer: "Independent content, with no affiliation or endorsement from Grok Bot.",
     faqTitle: "Common questions",
     finalKicker: "Shall we start?",
@@ -502,22 +457,19 @@ const faq = {
       answer: "No. Si algo requiere apoyo técnico, te lo decimos antes.",
     },
     {
-      question: "¿Qué herramientas usan?",
-      answer:
-        "Trabajamos principalmente con Grok Bot y lo conectamos a las apps que ya usás, como WhatsApp, Gmail, Google Drive o tu calendario. Las licencias o suscripciones van aparte.",
-    },
-    {
       question: "¿Sirve para cualquier negocio?",
       answer:
         "Sirve para negocios que repiten tareas todos los días: responder consultas, agendar, dar seguimiento u ordenar información. En la llamada de 15 minutos te decimos si tiene sentido para el tuyo.",
     },
     {
-      question: "¿Me van a dejar algo funcionando?",
-      answer: "Sí, una primera automatización guiada, si el alcance lo permite.",
+      question: "¿Qué herramientas usan?",
+      answer:
+        "Trabajamos principalmente con Grok Bot y lo conectamos a las apps que ya usás, como WhatsApp, Gmail, Google Drive o tu calendario. Las licencias o suscripciones van aparte y te avisamos antes.",
     },
     {
-      question: "¿Hay costos adicionales?",
-      answer: "Licencias o suscripciones externas van aparte. Te avisamos antes.",
+      question: "¿Cuánto tarda y qué me queda funcionando?",
+      answer:
+        "La sesión es de 90 minutos y salís con una primera automatización guiada, si el alcance lo permite. Un Business Setup depende del alcance; te damos el tiempo en el diagnóstico.",
     },
     {
       question: "¿Qué tengo que traer?",
@@ -525,25 +477,14 @@ const faq = {
         "Un ejemplo de tu proceso actual, las herramientas que usás con las cuentas abiertas y el principal problema. Nada de contraseñas.",
     },
     {
-      question: "¿Puedo contratar solo una sesión?",
-      answer: "Sí. La Business Automation Session se contrata sola.",
-    },
-    {
       question: "¿Qué pasa después de los 7 días?",
-      answer: "Podés seguir con el Acompañamiento mensual, o con Business Setup si querés la implementación completa.",
-    },
-    {
-      question: "¿Puedo contratar soporte mensual?",
-      answer: "Sí, con el Acompañamiento mensual. Te pasamos el detalle por WhatsApp.",
-    },
-    {
-      question: "¿Cuánto tarda una implementación?",
       answer:
-        "La sesión es de 90 minutos y salís con una primera automatización guiada, si el alcance lo permite. Un Business Setup depende del alcance; te damos el tiempo en el diagnóstico.",
+        "Nada te amarra: la sesión se contrata sola. Si querés seguir, está el Acompañamiento mensual, o el Business Setup para la implementación completa.",
     },
     {
       question: "¿Cuánto cuesta?",
-      answer: "Escribinos por WhatsApp y te pasamos el detalle según tu negocio.",
+      answer:
+        "Depende de cuántas tareas querás automatizar y con qué herramientas. Contanos eso por WhatsApp y te damos el precio exacto antes de empezar.",
     },
   ],
   en: [
@@ -552,22 +493,19 @@ const faq = {
       answer: "No. If something needs technical support, we tell you beforehand.",
     },
     {
-      question: "What tools do you use?",
-      answer:
-        "We mainly work with Grok Bot and connect it to the apps you already use, such as WhatsApp, Gmail, Google Drive, or your calendar. Licenses or subscriptions are separate.",
-    },
-    {
       question: "Does it work for any business?",
       answer:
         "It works for businesses that repeat tasks every day: answering inquiries, scheduling, following up, or organizing information. On the 15-minute call we tell you whether it makes sense for yours.",
     },
     {
-      question: "Will you leave something running?",
-      answer: "Yes, a guided first automation, if the scope allows it.",
+      question: "What tools do you use?",
+      answer:
+        "We mainly work with Grok Bot and connect it to the apps you already use, such as WhatsApp, Gmail, Google Drive, or your calendar. Licenses or subscriptions are separate and we tell you beforehand.",
     },
     {
-      question: "Are there extra costs?",
-      answer: "External licenses or subscriptions are separate. We tell you beforehand.",
+      question: "How long does it take, and what is left running?",
+      answer:
+        "The session is 90 minutes and you leave with a guided first automation, if the scope allows it. A Business Setup depends on the scope; we give you the timing in the diagnosis.",
     },
     {
       question: "What should I bring?",
@@ -575,26 +513,14 @@ const faq = {
         "An example of your current process, the tools you use with the accounts open, and the main problem. No passwords.",
     },
     {
-      question: "Can I book just one session?",
-      answer: "Yes. The Business Automation Session is booked on its own.",
-    },
-    {
       question: "What happens after the 7 days?",
       answer:
-        "You can continue with the monthly accompaniment, or with Business Setup if you want the full implementation.",
-    },
-    {
-      question: "Can I get monthly support?",
-      answer: "Yes, with the monthly accompaniment. We send you the details on WhatsApp.",
-    },
-    {
-      question: "How long does an implementation take?",
-      answer:
-        "The session is 90 minutes and you leave with a guided first automation, if the scope allows it. A Business Setup depends on the scope; we give you the timing in the diagnosis.",
+        "Nothing ties you in: the session is booked on its own. If you want to continue, there is monthly support, or Business Setup for the full implementation.",
     },
     {
       question: "How much does it cost?",
-      answer: "Write to us on WhatsApp and we'll send the details for your business.",
+      answer:
+        "It depends on how many tasks you want to automate and with which tools. Tell us on WhatsApp and we give you the exact price before we start.",
     },
   ],
 } as const;

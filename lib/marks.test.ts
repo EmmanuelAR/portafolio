@@ -12,7 +12,7 @@ const HAND_EN: Mark = { id: "problem-2", label: "I handle appointments by hand",
 
 test("no message ships a blank for the visitor to fill", () => {
   for (const lang of ["es", "en"] as const) {
-    for (const key of ["hero", "session", "exploratory", "discovery", "sessionPackage", "setup", "monthly"] as const) {
+    for (const key of ["hero", "exploratory", "discovery", "sessionPackage", "setup", "monthly"] as const) {
       expect(visitorWhatsapp({ lang, key, marks: [] })).toBe(whatsappMessage(lang, key));
       expect(whatsappMessage(lang, key)).not.toContain("___");
     }
@@ -47,7 +47,7 @@ test("the hero keeps its question last and the call message appends the marks", 
 
 test("instagram visits keep their message and append a sentence only after a mark", () => {
   const visit = { lang: "es", utmSource: "instagram" } as const;
-  for (const key of ["hero", "session", "exploratory"] as const) {
+  for (const key of ["hero", "exploratory"] as const) {
     expect(visitorWhatsapp({ ...visit, key, marks: [] })).toBe(INSTAGRAM_WHATSAPP.es);
     expect(visitorWhatsapp({ ...visit, key, marks: [SHOP, REPEAT] })).toBe(
       `${INSTAGRAM_WHATSAPP.es} ${marksSentence("es", [SHOP, REPEAT])}`
@@ -63,7 +63,7 @@ test("package messages ignore marks, with or without an instagram visit", () => 
       );
     }
   }
-  expect(visitorWhatsapp({ lang: "es", key: "session", marks: [SHOP] })).toBe(whatsappMessage("es", "session"));
+  expect(visitorWhatsapp({ lang: "es", key: "sessionPackage", marks: [SHOP] })).toBe(whatsappMessage("es", "sessionPackage"));
 });
 
 test("call notes and mailto stay empty until something is marked", () => {

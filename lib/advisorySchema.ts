@@ -19,7 +19,7 @@ const serviceCopy = {
     name: "Automation and artificial intelligence for businesses",
     serviceType: "Artificial intelligence consulting",
     description:
-      "We help you identify and implement automation and artificial intelligence for small businesses, entrepreneurs, and independent professionals in Costa Rica. It includes a diagnosis, a 90-minute session, and 7 days of WhatsApp accompaniment. The scope depends on the package.",
+      "We help you identify and implement automation and artificial intelligence for small businesses, entrepreneurs, and independent professionals in Costa Rica. It includes a diagnosis, a 90-minute session, and 7 days of WhatsApp follow-up. The scope depends on the package.",
   },
 } as const;
 

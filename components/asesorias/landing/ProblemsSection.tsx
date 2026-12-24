@@ -7,6 +7,7 @@ import { gsap, useGSAP, MOTION_OK, REDUCED } from "@/lib/gsap";
 import { titleMarkup } from "@/lib/titleMark";
 import type { Lang } from "@/lib/i18n";
 import { landingCopy } from "@/lib/asesoriaLanding";
+import { SECTION_TITLE } from "./SectionTitle";
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -141,7 +142,7 @@ export default function ProblemsSection({ lang }: { lang: Lang }) {
 
   return (
     <div ref={root} data-motion-own className="problems-section">
-      <h2 className="max-w-[16ch] text-3xl font-semibold leading-[1.18] tracking-tight-brand text-balance sm:text-5xl sm:leading-[1.14]">
+      <h2 className={SECTION_TITLE}>
         <TitleWords text={copy.problemsTitle} />
       </h2>
 

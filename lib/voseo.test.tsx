@@ -19,7 +19,6 @@ import { tuteoHit } from "./voseo";
 const MESSAGE_KEYS: MessageKey[] = [
   "hero",
   "discovery",
-  "session",
   "sessionPackage",
   "setup",
   "monthly",
