@@ -51,7 +51,7 @@ export default function HeaderLinks({
             data-pill-id={variant === "bar" ? item.href : undefined}
             aria-current={active ? "page" : undefined}
             onClick={onClick}
-            className={`${base} ${active ? "text-ink" : "text-ink/70"}`}
+            className={`${base} ${active ? "text-ink" : "text-ink-2"}`}
           >
             {item.label}
           </a>

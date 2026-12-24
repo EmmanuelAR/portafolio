@@ -25,7 +25,7 @@ export function ShimmerButton({
 }: Props) {
   return (
     <a
-      className={cn("btn btn-cta shimmer-btn", !reduced && "pkg-shimmer", className)}
+      className={cn("btn btn-primary shimmer-btn", !reduced && "pkg-shimmer", className)}
       style={
         {
           "--shimmer-color": shimmerColor,

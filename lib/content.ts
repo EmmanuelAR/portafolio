@@ -3,8 +3,6 @@ import type { Lang } from "./i18n";
 /**
  * Inline highlight markup used across copy, rendered by <Marked />:
  *   ==word==          blue marker (brand default)
- *   ==red:word==      red marker (tension / problem)
- *   ==accent:word==   orange text (single emphasis word)
  */
 
 export interface Job {
@@ -54,6 +52,8 @@ export interface SkillGroup {
 }
 export interface SiteContent {
   nav: {
+    home: string;
+    main: string;
     about: string;
     work: string;
     talk: string;
@@ -110,7 +110,7 @@ export interface SiteContent {
     download: string;
     close: string;
   };
-  footer: { tagline: string };
+  footer: { place: string; label: string; top: string };
 }
 
 export interface Credential {
@@ -220,6 +220,8 @@ export const CERTIFICATIONS: Credential[] = [
 export const content: Record<Lang, SiteContent> = {
   en: {
     nav: {
+      home: "home",
+      main: "Main",
       about: "about",
       work: "work",
       talk: "talk",
@@ -381,7 +383,7 @@ export const content: Record<Lang, SiteContent> = {
       credentialLabel: "credential",
     },
     talk: {
-      heading: "if you're building something, ==accent:let's talk==.",
+      heading: "if you're building something, ==let's talk==.",
       body: "founders, engineers, communities — i answer fast.",
       socialsLabel: "elsewhere",
     },
@@ -393,10 +395,12 @@ export const content: Record<Lang, SiteContent> = {
       download: "download",
       close: "close",
     },
-    footer: { tagline: "Emmanuel Agüero Rojas · alajuela, costa rica" },
+    footer: { place: "Alajuela, Costa Rica.", label: "Footer", top: "Back to top" },
   },
   es: {
     nav: {
+      home: "inicio",
+      main: "Principal",
       about: "sobre mí",
       work: "trabajo",
       talk: "hablemos",
@@ -558,7 +562,7 @@ export const content: Record<Lang, SiteContent> = {
       credentialLabel: "credencial",
     },
     talk: {
-      heading: "si estás construyendo algo, ==accent:hablemos==.",
+      heading: "si estás construyendo algo, ==hablemos==.",
       body: "founders, ingenieros, comunidades — respondo rápido.",
       socialsLabel: "también en",
     },
@@ -570,6 +574,6 @@ export const content: Record<Lang, SiteContent> = {
       download: "descargar",
       close: "cerrar",
     },
-    footer: { tagline: "Emmanuel Agüero Rojas · alajuela, costa rica" },
+    footer: { place: "Alajuela, Costa Rica.", label: "Pie de página", top: "Volver arriba" },
   },
 };

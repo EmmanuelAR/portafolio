@@ -34,10 +34,11 @@ import PackagesSection from "./PackagesSection";
 import ProblemsSection from "./ProblemsSection";
 import SectionTitle from "./SectionTitle";
 import StartSection from "./StartSection";
+import Footer from "@/components/Footer";
 import FinalCtaSection from "./FinalCtaSection";
 import Testimonials from "./Testimonials";
 
-const CTA = "btn btn-cta w-full sm:w-auto";
+const CTA = "btn btn-primary w-full sm:w-auto";
 
 function Wa({
   href,
@@ -132,13 +133,14 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
     whatsappUrl(visitorWhatsapp({ lang, key, utmSource, marks }));
 
   return (
+    <>
     <main className="overflow-x-clip">
       <Band id="hero" tone="paper" shellClassName="pb-16 pt-[4.75rem] sm:pb-24 sm:pt-32 lg:pb-28">
         <div className="grid items-start lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center lg:gap-x-16">
           <div className="contents lg:flex lg:flex-col">
             <p className="mono-label order-1 max-w-[36ch] lg:max-w-none">{copy.kicker}</p>
             <h1
-              className="order-2 mt-5 max-w-[16ch] text-[2rem] font-semibold leading-[1.12] tracking-brand text-balance sm:text-6xl lg:max-w-none"
+              className="order-2 mt-5 max-w-[16ch] text-h1 font-semibold text-balance lg:max-w-none"
             >
               {/* The scroll motion only knows the first render's marker, so B arrives painted. */}
               <Marked
@@ -148,8 +150,8 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
               />
             </h1>
             <div className="order-3 mt-8 max-w-[42ch] lg:mt-6 lg:max-w-none">
-              <p className="text-lg leading-relaxed text-secondary">{copy.subtitle}</p>
-              <p className="mt-4 text-sm leading-relaxed text-quiet">{copy.support}</p>
+              <p className="text-lg leading-relaxed text-ink-2">{copy.subtitle}</p>
+              <p className="mt-4 text-sm leading-relaxed text-ink-2">{copy.support}</p>
             </div>
             <div className="order-4 mt-8 max-w-sm lg:max-w-none">
               <Wa
@@ -188,9 +190,9 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
 
       <Band id="demos" tone="paper" reveal>
         <SectionTitle>{copy.demosTitle}</SectionTitle>
-        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-secondary">{copy.demosIntro}</p>
+        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink-2">{copy.demosIntro}</p>
         <DemoPicker lang={lang} />
-        <p id="grok" className="mt-10 max-w-[65ch] scroll-mt-28 text-base leading-relaxed text-secondary">
+        <p id="grok" className="mt-10 max-w-[65ch] scroll-mt-28 text-base leading-relaxed text-ink-2">
           {copy.grokLine} <span className="text-sm">{copy.grokDisclaimer}</span>
         </p>
         <div className="mt-8">
@@ -228,13 +230,25 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
 
       <FinalCtaSection
         copy={copy}
-        lang={lang}
-        disclaimers={disclaimers}
         callHref={href("exploratory")}
-        whatsappHref={href("hero")}
       />
       <StickyBar href={href("hero")} label={copy.primaryCta} />
     </main>
+    <Footer
+      tone="ink"
+      notes={disclaimers}
+      material
+      whatsapp={{
+        href: href("hero"),
+        onClick: () =>
+          trackAdvisory(
+            "cta_click",
+            { button_id: "final_footer_whatsapp", package: "", location: "final_footer", type: "whatsapp" },
+            { contact: true }
+          ),
+      }}
+    />
+    </>
   );
 }
 
@@ -438,21 +452,21 @@ function DemoPicker({ lang }: { lang: Lang }) {
               aria-selected={selected}
               aria-controls={panelId}
               tabIndex={selected ? 0 : -1}
-              className={`relative min-h-11 w-full max-w-full shrink-0 basis-full snap-start overflow-hidden rounded-[4px] border p-5 text-left transition-colors focus-visible:outline-offset-[-3px] lg:w-auto lg:max-w-none lg:basis-auto lg:snap-align-none ${
+              className={`relative min-h-11 w-full max-w-full shrink-0 basis-full snap-start overflow-hidden rounded-control border p-5 text-left transition-colors focus-visible:outline-offset-[-3px] lg:w-auto lg:max-w-none lg:basis-auto lg:snap-align-none ${
                 selected
-                  ? "border-ink bg-[var(--asesoria-mist)]"
-                  : "border-[var(--asesoria-line)] hover:border-ink"
+                  ? "border-ink bg-mist"
+                  : "border-line hover:border-ink"
               }`}
               onClick={() => select(demo.id, { track: true, fromUser: true, mark: true })}
               onKeyDown={(event) => onTabKeyDown(event, index)}
             >
               <p className="mono-label">{copy.illustrative}</p>
               <h3 className="mt-3 text-xl font-medium tracking-tight-brand sm:mt-4">{demo.name}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-secondary sm:mt-4 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-ink-2 sm:mt-4 sm:text-base">
                 <span className="font-medium">{problemLabel}. </span>
                 {demo.problem}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-secondary sm:mt-3 sm:text-base">
+              <p className="mt-2 text-sm leading-relaxed text-ink-2 sm:mt-3 sm:text-base">
                 <span className="font-medium">{solutionLabel}. </span>
                 {demo.solution}
               </p>
@@ -472,11 +486,11 @@ function DemoPicker({ lang }: { lang: Lang }) {
           {copy.demos.map((demo) => (
             <span
               key={demo.id}
-              className={`block size-1.5 rounded-full ${active === demo.id ? "bg-ink" : "bg-ink/25"}`}
+              className={`block size-1.5 rounded-full ${active === demo.id ? "bg-ink" : "bg-ink-3"}`}
             />
           ))}
         </div>
-        <p className="text-sm tabular-nums text-secondary" aria-live="polite">
+        <p className="text-sm tabular-nums text-ink-2" aria-live="polite">
           {activeIndex + 1} / {copy.demos.length}
         </p>
       </div>
@@ -523,7 +537,7 @@ function StickyBar({ href, label }: { href: string; label: string }) {
 
   if (count === 0 || covered) return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-paper p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
       <Wa href={href} label={label} buttonId="sticky_primary" location="sticky" className={CTA} />
     </div>
   );
@@ -578,7 +592,7 @@ export function FaqList({
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="faq-whatsapp mt-8 inline-flex min-h-11 items-center text-sm text-secondary underline underline-offset-4 transition-colors hover:text-[var(--asesoria-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--asesoria-ink)]"
+        className="faq-whatsapp mt-8 inline-flex min-h-11 items-center text-sm text-ink-2 underline underline-offset-4 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         onClick={() =>
           trackAdvisory(
             "cta_click",

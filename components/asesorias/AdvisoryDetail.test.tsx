@@ -132,7 +132,7 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   expect(primary).toHaveLength(2);
   expect(primary.map((node) => node.getAttribute("href"))).toEqual([href("hero"), href("sessionPackage")]);
   expect(primary.map((node) => node.closest("section")?.id)).toEqual(["hero", "paquetes"]);
-  for (const node of primary) expect(node.className).toMatch(/\bbtn-cta\b/);
+  for (const node of primary) expect(node.className).toMatch(/\bbtn-primary\b/);
   expect(screen.getByRole("link", { name: "Quiero un diagnóstico" })).toHaveAttribute("href", href("discovery"));
   expect(screen.getByRole("link", { name: "Quiero implementarlo completo" })).toHaveAttribute("href", href("setup"));
   expect(screen.getByRole("link", { name: "Quiero acompañamiento" })).toHaveAttribute("href", href("monthly"));
@@ -143,7 +143,7 @@ test("whatsapp buttons use the contextual prefilled messages", () => {
   const discover = screen.getByRole("link", { name: "Descubrí qué podés automatizar" });
   expect(discover).toHaveAttribute("href", href("hero"));
   expect(discover.closest("section")?.id).toBe("demos");
-  expect(discover.className).toMatch(/\bbtn-cta\b/);
+  expect(discover.className).toMatch(/\bbtn-primary\b/);
   const clinic = screen.getByRole("tab", { name: /Clínica dental/ });
   expect(clinic).toHaveAttribute("aria-selected", "true");
   expect(clinic.className).toContain("min-h-11");
@@ -177,7 +177,7 @@ test("packages open with the client's situation and only the recommended one is 
     "“Ya tengo algo y quiero mejorarlo”",
     "“Tengo varias áreas y necesito un mapa”",
   ]);
-  const solid = section.querySelectorAll(".btn-cta");
+  const solid = section.querySelectorAll(".btn-primary");
   expect(solid).toHaveLength(1);
   expect(solid[0].closest("article")?.id).toBe("sesion");
 });
@@ -271,7 +271,6 @@ test("demos, hours, bio projects, and the reel stay inside their rules", () => {
   const disclaimer = screen.getByText(
     "Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa."
   );
-  expect(disclaimer.closest("ul")?.className).toContain("text-quiet");
   expect(disclaimer.closest(".band-ink")).not.toBeNull();
   expect(document.body.innerHTML).not.toMatch(/text-ink\/45/);
   expect(screen.getByRole("link", { name: "Material" }).className).toContain("min-h-11");

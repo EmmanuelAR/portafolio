@@ -19,15 +19,15 @@ export default function Talk() {
   const emailRef = useMagnetic<HTMLAnchorElement>(5);
 
   return (
-    <section id="talk" data-face="smile" className="border-t border-ink/10 scroll-mt-20">
+    <section id="talk" data-face="smile" className="border-t border-line scroll-mt-20">
       <div className="shell py-20 sm:py-28 lg:py-36">
         <h2
           data-reveal
-          className="max-w-[16ch] text-display font-medium tracking-brand text-balance wrap-anywhere"
+          className="max-w-[16ch] text-display font-semibold text-balance wrap-anywhere"
         >
           <Marked text={c.talk.heading} />
         </h2>
-        <p data-reveal className="mt-6 max-w-[36ch] text-lead text-ink/70 sm:mt-8">
+        <p data-reveal className="mt-6 max-w-[36ch] text-lead text-ink-2 sm:mt-8">
           {c.talk.body}
         </p>
 
@@ -44,7 +44,7 @@ export default function Talk() {
           </a>
           <Link
             href={linkWithLang("/asesorias")}
-            className="link-grow inline-flex min-h-11 items-center text-base text-ink/70 hover:text-ink"
+            className="link-grow inline-flex min-h-11 items-center text-base text-ink-2 hover:text-ink"
           >
             {c.cta.asesorias}
           </Link>
@@ -59,7 +59,7 @@ export default function Talk() {
                   href={s.href}
                   target="_blank"
                   rel="noopener"
-                  className="link-grow text-base text-ink/70 hover:text-ink"
+                  className="link-grow text-base text-ink-2 hover:text-ink"
                 >
                   {s.label}
                 </a>

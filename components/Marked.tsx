@@ -3,13 +3,11 @@ import type { ReactNode } from "react";
 /**
  * Renders brand highlight markup from content strings:
  *   ==word==        -> blue marker
- *   ==red:word==    -> red marker
- *   ==accent:word== -> orange text
- *   ==esc:word==    -> orange text that restarts the intro
+ *   ==esc:word==    -> underlined button that restarts the intro
  *
  * Marks carry `data-draw` so GSAP can animate them in when JS is present.
  */
-const TOKEN = /==(?:(red|accent|esc):)?(.+?)==/g;
+const TOKEN = /==(?:(esc):)?(.+?)==/g;
 
 export default function Marked({
   text,
@@ -27,14 +25,13 @@ export default function Marked({
     const kind = m[1];
     if (kind === "esc") {
       out.push(
-        <button key={i++} type="button" data-restart className="hl hl-accent cursor-pointer">
+        <button key={i++} type="button" data-restart className="cursor-pointer underline underline-offset-4">
           {m[2]}
         </button>
       );
     } else {
-      const cls = kind === "accent" ? "hl hl-accent" : kind === "red" ? "hl hl-red" : "hl";
       out.push(
-        <mark key={i++} className={cls} data-draw={draw && kind !== "accent" ? "" : undefined}>
+        <mark key={i++} className="hl" data-draw={draw ? "" : undefined}>
           {m[2]}
         </mark>
       );

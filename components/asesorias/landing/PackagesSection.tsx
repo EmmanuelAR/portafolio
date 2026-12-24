@@ -7,7 +7,7 @@ import SectionTitle from "./SectionTitle";
 type Pack = LandingCopy["packages"][number];
 type Featured = Extract<Pack, { recommended: true }>;
 
-const CARD = "rounded-[12px] border bg-[var(--asesoria-paper)] p-6 sm:p-8";
+const CARD = "rounded-card border bg-paper p-6 sm:p-8";
 
 const isFeatured = (pack: Pack): pack is Featured => "recommended" in pack;
 
@@ -26,15 +26,15 @@ export default function PackagesSection({
   return (
     <>
       <SectionTitle>{copy.packagesTitle}</SectionTitle>
-      <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-secondary">{copy.packagesNote}</p>
+      <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink-2">{copy.packagesNote}</p>
 
       <div className="mt-10 grid gap-4 sm:mt-14 sm:gap-6">
         <div
-          className={`${CARD} flex flex-col gap-5 border-[var(--asesoria-line)] lg:flex-row lg:items-center lg:justify-between lg:gap-12`}
+          className={`${CARD} flex flex-col gap-5 border-line lg:flex-row lg:items-center lg:justify-between lg:gap-12`}
         >
           <div className="max-w-[56ch]">
             <Situation>{copy.undecided.situation}</Situation>
-            <p className="mt-2 text-base leading-relaxed text-secondary">{copy.undecided.body}</p>
+            <p className="mt-2 text-base leading-relaxed text-ink-2">{copy.undecided.body}</p>
           </div>
           <a
             href={callHref}
@@ -60,7 +60,7 @@ export default function PackagesSection({
             <article
               key={pack.id}
               id={`pkg-${pack.id}`}
-              className={`${CARD} flex scroll-mt-28 flex-col border-[var(--asesoria-line)]`}
+              className={`${CARD} flex scroll-mt-28 flex-col border-line`}
             >
               <Situation>{pack.situation}</Situation>
               <PackName pack={pack} />
@@ -81,17 +81,17 @@ function FeaturedCard({ pack, copy, lang }: { pack: Featured; copy: LandingCopy;
     // Links to #sesion are already out there, so the card keeps that id.
     <article
       id="sesion"
-      className={`${CARD} grid scroll-mt-28 gap-8 border-[var(--asesoria-ink)] lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12`}
+      className={`${CARD} grid scroll-mt-28 gap-8 border-ink lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12`}
     >
       <div className="flex flex-col items-start">
-        <p className="rounded-[4px] bg-[var(--asesoria-wash)] px-2.5 py-1 text-sm font-medium">{copy.recommended}</p>
+        <p className="rounded-control bg-blue-wash px-2.5 py-1 text-sm font-medium">{copy.recommended}</p>
         <Situation className="mt-5 sm:text-3xl sm:leading-tight">{pack.situation}</Situation>
         <PackName pack={pack} />
       </div>
       <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <p className="font-medium">{copy.includesLabel}</p>
         <Includes items={pack.includes} className="mt-4" />
-        <p className="mt-6 text-sm leading-relaxed text-secondary">
+        <p className="mt-6 text-sm leading-relaxed text-ink-2">
           <span className="font-medium text-ink">{copy.excludesLabel}. </span>
           {pack.excludes} {pack.note}
         </p>
@@ -99,7 +99,7 @@ function FeaturedCard({ pack, copy, lang }: { pack: Featured; copy: LandingCopy;
       <PackLink
         pack={pack}
         lang={lang}
-        className="btn btn-cta w-full lg:col-start-1 lg:row-start-2 lg:w-fit lg:self-start"
+        className="btn btn-primary w-full lg:col-start-1 lg:row-start-2 lg:w-fit lg:self-start"
       />
     </article>
   );
@@ -117,7 +117,7 @@ function PackName({ pack }: { pack: Pack }) {
   return (
     <p className="mt-3 text-base leading-relaxed">
       <span className="font-medium">{pack.name}</span>
-      <span className="block text-sm text-secondary">{pack.format}</span>
+      <span className="block text-sm text-ink-2">{pack.format}</span>
     </p>
   );
 }
@@ -126,7 +126,7 @@ function Includes({ items, className }: { items: readonly string[]; className: s
   return (
     <ul className={`space-y-3 ${className}`}>
       {items.map((item) => (
-        <li key={item} className="flex gap-3 text-base leading-relaxed text-secondary">
+        <li key={item} className="flex gap-3 text-base leading-relaxed text-ink-2">
           <CheckIcon />
           <span>{item}</span>
         </li>

@@ -48,7 +48,7 @@ export function DotPattern({
       className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
       {...props}
     >
-      <svg className="absolute inset-0 size-full text-[#2a2a2a]" xmlns="http://www.w3.org/2000/svg">
+      <svg className="absolute inset-0 size-full text-ink-2" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id={patternId} width={width} height={height} patternUnits="userSpaceOnUse">
             <circle cx={width / 2} cy={height / 2} r={cr} fill="currentColor" />
@@ -58,7 +58,7 @@ export function DotPattern({
       </svg>
 
       <svg
-        className="absolute inset-0 size-full text-[#5c5c5c] transition-opacity duration-200"
+        className="absolute inset-0 size-full text-ink-3 transition-opacity duration-200"
         style={{
           opacity: showSpot ? 1 : 0,
           maskImage: showSpot

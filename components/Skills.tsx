@@ -10,7 +10,7 @@ export default function Skills() {
   const c = content[lang];
   return (
     <Section index="06" label={c.skills.heading}>
-      <dl className="divide-y divide-ink/10">
+      <dl className="divide-y divide-line">
         {c.skills.groups.map((g) => (
           <div
             key={g.label}
@@ -21,7 +21,7 @@ export default function Skills() {
             <dd className="min-w-0 text-lg leading-[1.5] tracking-tight-brand wrap-anywhere sm:text-xl">
               {g.items.map((item, i) => (
                 <span key={item.topic}>
-                  {i > 0 && <span className="mx-2 text-ink/25">·</span>}
+                  {i > 0 && <span className="mx-2 text-ink-3">·</span>}
                   <Markable id={`topic-${item.topic}`} label={item.topic} group="topic">
                     {item.topic}
                   </Markable>

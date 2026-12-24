@@ -8,7 +8,14 @@ import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import Section from "./Section";
 import CountUp from "./CountUp";
 
-const LEVELS = ["rgba(0,0,0,0.06)", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
+/** From no activity to the busiest days, in the brand blue. */
+const LEVELS = [
+  "var(--color-line)",
+  "color-mix(in srgb, var(--color-blue) 55%, var(--color-paper))",
+  "var(--color-blue)",
+  "color-mix(in srgb, var(--color-blue) 65%, var(--color-ink))",
+  "color-mix(in srgb, var(--color-blue) 30%, var(--color-ink))",
+];
 
 export default function GitHubGrid({ data }: { data: ContributionData }) {
   const { lang } = useLang();
@@ -39,15 +46,15 @@ export default function GitHubGrid({ data }: { data: ContributionData }) {
   return (
     <Section index="04" label={c.github.heading}>
       <div data-reveal className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-        <p className="text-title font-medium tracking-tight-brand">
+        <p className="text-title font-semibold">
           <CountUp value={data.total} text={nf.format(data.total)} />
-          <span className="ml-3 text-lead text-ink/50">{c.github.contributions}</span>
+          <span className="ml-3 text-lead text-ink-3">{c.github.contributions}</span>
         </p>
         <a
           href={LINKS.github}
           target="_blank"
           rel="noopener"
-          className="link-grow font-mono text-xs tracking-wide text-ink/60 hover:text-ink"
+          className="link-grow font-mono text-xs tracking-wide text-ink-2 hover:text-ink"
         >
           @EmmanuelAR ↗
         </a>
@@ -55,7 +62,7 @@ export default function GitHubGrid({ data }: { data: ContributionData }) {
 
       <div ref={grid} data-reveal className="mt-10 min-w-0 overflow-x-auto">
         {data.weeks.length === 0 ? (
-          <p className="font-mono text-xs text-ink/50">{c.github.unavailable}</p>
+          <p className="font-mono text-xs text-ink-3">{c.github.unavailable}</p>
         ) : (
           <div
             className="grid gap-[3px]"
@@ -79,22 +86,22 @@ export default function GitHubGrid({ data }: { data: ContributionData }) {
         )}
       </div>
 
-      <div data-reveal className="mt-8 grid gap-6 font-mono text-xs tracking-wide text-ink/60 sm:grid-cols-2">
+      <div data-reveal className="mt-8 grid gap-6 font-mono text-xs tracking-wide text-ink-2 sm:grid-cols-2">
         {data.stats && (
           <p className="leading-relaxed">
             {nf.format(data.stats.commits)} {c.github.commits}
-            <span className="mx-2 text-ink/25">·</span>
+            <span className="mx-2 text-ink-3">·</span>
             {nf.format(data.stats.pullRequests)} {c.github.prs}
             {data.stats.currentStreak > 0 && (
               <>
-                <span className="mx-2 text-ink/25">·</span>
+                <span className="mx-2 text-ink-3">·</span>
                 {c.github.streak(data.stats.currentStreak)}
               </>
             )}
           </p>
         )}
         <p className="leading-relaxed">
-          <span className="text-ink/40">{c.github.topLangs}: </span>
+          <span className="text-ink-3">{c.github.topLangs}: </span>
           {langs.join(", ").toLowerCase()}
         </p>
       </div>

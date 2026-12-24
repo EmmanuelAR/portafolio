@@ -17,9 +17,9 @@ export default function AboutSection({ copy }: { copy: LandingCopy }) {
       </div>
       <div className="min-w-0 lg:col-start-2">
         <h3 className="text-lg font-medium">{copy.projectsTitle}</h3>
-        <ul className="mt-4 border-t border-[var(--asesoria-line)]">
+        <ul className="mt-4 border-t border-line">
           {copy.projects.map((project) => (
-            <li key={project.name} className="border-b border-[var(--asesoria-line)]">
+            <li key={project.name} className="border-b border-line">
               <ProjectRow project={project} />
             </li>
           ))}
@@ -32,15 +32,15 @@ export default function AboutSection({ copy }: { copy: LandingCopy }) {
 function ProjectRow({ project }: { project: Project }) {
   const content = (
     <>
-      <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[4px] border border-[var(--asesoria-line)] bg-[var(--asesoria-paper)]">
+      <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-control border border-line bg-paper">
         <Image src={project.logo} alt="" width={28} height={28} className="size-6 object-contain" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-medium">
           {project.name}
-          <span className="font-normal text-secondary"> · {project.role}</span>
+          <span className="font-normal text-ink-2"> · {project.role}</span>
         </span>
-        <span className="mt-0.5 block text-sm leading-relaxed text-secondary">{project.line}</span>
+        <span className="mt-0.5 block text-sm leading-relaxed text-ink-2">{project.line}</span>
       </span>
     </>
   );
