@@ -1,54 +1,37 @@
 import type { Lang } from "./i18n";
 
-/**
- * Inline highlight markup used across copy, rendered by <Marked />:
- *   ==word==          blue marker (brand default)
- */
+/** `==word==` in any string below draws the blue marker, rendered by <Marked />. */
 
-export interface Job {
+export interface CaseStudy {
+  id: "snap" | "cavos" | "framezz";
+  name: string;
   role: string;
-  org: string;
-  /** Lowercase name used when the visitor marks this role. */
-  topic: string;
-  /** Year the lane starts. */
-  start: number;
-  url: string;
-  period: string;
-  kind: "founder" | "employee";
-  stats?: string[];
-  bullets: string[];
-  logo?: string;
+  url?: string;
+  problem: string;
+  did: string;
+  result: string;
+  tech: string;
+  /** Says out loud what the diagram shows. */
+  caption: string;
 }
 export interface Project {
   name: string;
-  topic: string;
   stack: string;
   blurb: string;
-  url?: string;
-}
-export interface Venture {
-  name: string;
-  topic: string;
-  url: string;
-  tagline: string;
-  blurb: string;
-  stats: string[];
-  tech: string;
-  logo: string;
-  featured?: boolean;
 }
 export interface NowItem {
-  status: string;
-  topic: string;
+  title: string;
   text: string;
-  url?: string;
+  href?: "/asesorias";
 }
-export interface SkillItem {
-  topic: string;
+export interface Milestone {
+  date: string;
+  title: string;
+  text: string;
 }
 export interface SkillGroup {
   label: string;
-  items: SkillItem[];
+  items: string;
 }
 export interface SiteContent {
   nav: {
@@ -71,8 +54,18 @@ export interface SiteContent {
     location: string;
     cta: { primary: string; secondary: string };
   };
-  now: { heading: string; items: NowItem[] };
+  work: {
+    heading: string;
+    hint: string;
+    labels: { problem: string; did: string; result: string };
+    cases: CaseStudy[];
+    experimentsHeading: string;
+    projects: Project[];
+  };
   about: { heading: string; paragraphs: string[] };
+  now: { heading: string; items: NowItem[] };
+  story: { heading: string; milestones: Milestone[] };
+  skills: { heading: string; groups: SkillGroup[] };
   github: {
     heading: string;
     unavailable: string;
@@ -82,27 +75,7 @@ export interface SiteContent {
     streak: (n: number) => string;
     topLangs: string;
   };
-  work: {
-    heading: string;
-    intro: string;
-    experimentsHeading: string;
-    ventures: Venture[];
-    projects: Project[];
-  };
-  experience: { heading: string; intro: string; jobs: Job[] };
-  roleTags: { founder: string; employee: string };
-  skills: { heading: string; groups: SkillGroup[] };
-  education: {
-    heading: string;
-    certificationsHeading: string;
-    moreCertsLabel: string;
-    credentialLabel: string;
-  };
-  talk: {
-    heading: string;
-    body: string;
-    socialsLabel: string;
-  };
+  talk: { heading: string; body: string; socialsLabel: string; marked: string };
   cta: {
     cv: string;
     book: string;
@@ -112,14 +85,6 @@ export interface SiteContent {
     close: string;
   };
   footer: { place: string; label: string; top: string };
-}
-
-export interface Credential {
-  title: string;
-  org: string;
-  period: string;
-  url?: string;
-  secondary?: boolean;
 }
 
 export const NAME = "Emmanuel Agüero Rojas";
@@ -147,76 +112,13 @@ export const SOCIALS: { label: string; href: string }[] = [
   { label: "instagram", href: LINKS.instagram },
 ];
 
-function skills(topics: string[]): SkillItem[] {
-  return topics.map((topic) => ({ topic }));
-}
-
-const SKILL_GROUPS_EN: SkillGroup[] = [
-  { label: "languages", items: skills(["TypeScript", "JavaScript", "Java", "Python", "C++", "SQL", "Cairo", "Solidity"]) },
-  { label: "backend", items: skills(["Spring Boot", "Node.js", "REST APIs", "PostgreSQL", "MongoDB", "Supabase"]) },
-  { label: "web", items: skills(["Next.js", "React"]) },
-  { label: "cloud & delivery", items: skills(["AWS", "Azure", "CI/CD", "Git"]) },
-  { label: "onchain", items: skills(["Starknet", "Ethereum", "Account abstraction"]) },
-];
-const SKILL_GROUPS_ES: SkillGroup[] = [
-  { label: "lenguajes", items: SKILL_GROUPS_EN[0].items },
-  { label: "backend", items: SKILL_GROUPS_EN[1].items },
-  { label: "web", items: SKILL_GROUPS_EN[2].items },
-  { label: "cloud & entrega", items: SKILL_GROUPS_EN[3].items },
-  { label: "onchain", items: SKILL_GROUPS_EN[4].items },
-];
-
-/** Flat list, kept for tests and JSON-LD. */
-export const SKILLS = SKILL_GROUPS_EN.flatMap((g) => g.items.map((item) => item.topic));
-
 // Most-used languages shown under the GitHub grid when the API has no data.
 export const TOP_LANGUAGES = ["TypeScript", "Cairo", "Solidity", "Java", "Python"];
 
-// Most recent first.
-export const EDUCATION: Credential[] = [
-  {
-    title: "Blockchain, Solidity y Gobernanza con Optimism",
-    org: "Universidad CENFOTEC",
-    period: "Aug 2024",
-    url: "https://www.acreditta.com/credential/4c527060-23eb-469c-95c5-3fbafe604e97",
-  },
-  {
-    title: "B.Eng., Systems Engineering",
-    org: "Universidad Nacional, Costa Rica",
-    period: "Feb 2018 – Nov 2022",
-  },
-];
-
-// Most recent first.
-export const CERTIFICATIONS: Credential[] = [
-  {
-    title: "Scrum Fundamentals Certified (SFC)",
-    org: "SCRUMstudy",
-    period: "May 2022",
-    url: "https://www.scrumstudy.com/certification/verify?type=SFC&number=918103",
-  },
-  {
-    title: "Introduction to Data Science",
-    org: "Cisco",
-    period: "Oct 2023",
-    url: "https://www.credly.com/badges/390a35e6-a130-441f-a19b-c4dc2be7faa2/linked_in_profile",
-    secondary: true,
-  },
-  {
-    title: "Python Essentials 1",
-    org: "Cisco",
-    period: "Sep 2023",
-    url: "https://www.credly.com/badges/ab001455-5d5d-4e28-81c5-eb41ea549d81/linked_in_profile",
-    secondary: true,
-  },
-  {
-    title: "Postman Student Expert",
-    org: "Canvas Credentials (Badgr)",
-    period: "May 2022",
-    url: "https://badges.parchment.com/public/assertions/TDAAH0Q3Ru2vGOYqaUptkA",
-    secondary: true,
-  },
-];
+const LANGUAGES = "TypeScript, JavaScript, Java, Python, C++, SQL, Cairo, Solidity";
+const BACKEND = "Spring Boot, Node.js, REST APIs, PostgreSQL, MongoDB, Supabase";
+const WEB = "Next.js, React";
+const CLOUD = "AWS, Azure, CI/CD, Git";
 
 export const content: Record<Lang, SiteContent> = {
   en: {
@@ -235,47 +137,102 @@ export const content: Record<Lang, SiteContent> = {
     },
     hero: {
       greeting: "hi. i'm emmanuel.",
-      headline: "i build ==products.== cavos, framezz.",
-      lead: "two companies, live. by day i run onboarding for a fintech moving ==~$95m a month==.",
-      location: "alajuela, costa rica · gmt-6",
+      headline: "i build ==products.==",
+      lead: "i co-founded Cavos and Studio Framezz. by day i'm an SDE III at Snap Finance: i run the onboarding backend, where ~$95M goes through every month.",
+      location: "Alajuela, Costa Rica · GMT-6",
       cta: { primary: "book a call", secondary: "see the work" },
     },
-    now: {
-      heading: "now",
-      items: [
+    work: {
+      heading: "work",
+      hint: "tap the ones you want to talk about and they go into the call notes.",
+      labels: { problem: "problem", did: "what i did", result: "result" },
+      cases: [
         {
-          status: "shipping",
-          topic: "cavos",
-          text: "— invisible wallets for crypto apps. live on starknet and ethereum.",
+          id: "snap",
+          name: "Snap Finance",
+          role: "SDE III, onboarding",
+          problem: "when sign-up fails, the person never finishes the application and the business loses them.",
+          did: "i run the backend: design, delivery, and on-call when something breaks. i traced the failures that kept coming back to their cause and fixed them.",
+          result: "~$95M a month in applications goes through it today.",
+          tech: "Java, Spring Boot, Node.js, AWS",
+          caption: "Diagram: every dot is a person. My job is that they don't get lost on the way.",
+        },
+        {
+          id: "cavos",
+          name: "Cavos",
+          role: "co-founder",
           url: "https://cavos.xyz/",
+          problem: "using a crypto app meant installing an extension and storing twelve words.",
+          did: "you sign in with Google or Apple and your wallet is ready. no seed phrase, and the key is still yours. i designed and built that flow.",
+          result: "$25K pre-seed. Jokers of Neon and CofiBlocks use it in production.",
+          tech: "Next.js, Solidity, Cairo",
+          caption: "Diagram: you sign in with your account, the key stays on your device, and the wallet is ready.",
         },
         {
-          status: "live",
-          topic: "framezz",
-          text: "— selfie-search photos for races. 40k+ photos, 12+ events.",
+          id: "framezz",
+          name: "Studio Framezz",
+          role: "co-founder",
           url: "https://studioframezz.com/en",
+          problem: "a race leaves thousands of photos, and nobody wants to look for theirs one by one.",
+          did: "i built the platform: you upload a selfie and your photos come up. i also go to the events to fix things live.",
+          result: "40K+ photos across 12+ races, among them Ironman 70.3 and the Disney half marathon.",
+          tech: "Next.js, AWS",
+          caption: "Diagram: one selfie, and out of thousands of photos only yours are left.",
+        },
+      ],
+      experimentsHeading: "experiments",
+      projects: [
+        {
+          name: "Lumos",
+          stack: "Next.js, Cairo",
+          blurb: "a liquidity manager for concentrated pools, with impermanent-loss estimates and position simulations.",
         },
         {
-          status: "ambassador",
-          topic: "build ambassador",
-          text: ", ==spacexsi community==. a community of people building software with ai.",
-        },
-        {
-          status: "next",
-          topic: "ear.dev",
-          text: "— a space to talk tech without anyone selling you a course.",
+          name: "Go Stark Me",
+          stack: "Next.js, Cairo",
+          blurb: "fundraising on Starknet for people who don't want a wallet lecture.",
         },
       ],
     },
     about: {
       heading: "about",
       paragraphs: [
-        "i'm from costa rica. i make software and gather people who do too.",
-        "intern → sde iii at snap. three promotions, two companies on the side. sometimes you have to hit esc and ==esc:restart==.",
+        "i'm from Costa Rica. i make software and gather people who do too.",
+        "i joined Snap Finance as an intern and today i'm an SDE III. on the side, i co-founded two companies.",
+      ],
+    },
+    now: {
+      heading: "now",
+      items: [
+        {
+          title: "Build ambassador, SpaceXSI Community",
+          text: "a community of people building software with AI.",
+        },
+        { title: "ear.dev", text: "AI automation for businesses in Costa Rica.", href: "/asesorias" },
+      ],
+    },
+    story: {
+      heading: "story",
+      milestones: [
+        { date: "2018–2022", title: "Universidad Nacional", text: "systems engineering degree." },
+        { date: "Jan 2023", title: "Snap Finance", text: "i came in as an intern. three promotions later, SDE III." },
+        { date: "Apr 2025", title: "Cavos", text: "first company as a co-founder." },
+        { date: "May 2025", title: "Studio Framezz", text: "the second one, a month later." },
+        { date: "Aug 2026", title: "SpaceXSI Community", text: "build ambassador." },
+      ],
+    },
+    skills: {
+      heading: "craft",
+      groups: [
+        { label: "languages", items: LANGUAGES },
+        { label: "backend", items: BACKEND },
+        { label: "web", items: WEB },
+        { label: "cloud and delivery", items: CLOUD },
+        { label: "onchain", items: "Starknet, Ethereum, account abstraction" },
       ],
     },
     github: {
-      heading: "proof of work",
+      heading: "GitHub",
       unavailable: "contribution data unavailable right now.",
       contributions: "contributions in the last year",
       commits: "commits",
@@ -283,117 +240,17 @@ export const content: Record<Lang, SiteContent> = {
       streak: (n) => `${n}-day streak`,
       topLangs: "most used",
     },
-    work: {
-      heading: "work",
-      intro: "",
-      experimentsHeading: "experiments",
-      ventures: [
-        {
-          name: "cavos",
-          topic: "cavos",
-          url: "https://cavos.xyz/",
-          tagline: "==invisible wallets== for crypto apps.",
-          blurb: "google or apple login into a self-custodial wallet. no seed phrase. live on starknet and ethereum.",
-          stats: ["live on starknet + ethereum", "$25k pre-seed"],
-          tech: "account abstraction",
-          logo: "/images/cavos.png",
-          featured: true,
-        },
-        {
-          name: "framezz",
-          topic: "framezz",
-          url: "https://studioframezz.com/en",
-          tagline: "==selfie-search== for race photos.",
-          blurb: "take a selfie, get your race photos. live at ironman 70.3 and the disney half.",
-          stats: ["40k+ photos", "12+ events", "ironman 70.3"],
-          tech: "next.js · aws",
-          logo: "/images/framezz.png",
-        },
-      ],
-      projects: [
-        {
-          name: "lumos",
-          topic: "lumos",
-          stack: "next.js · cairo",
-          blurb: "clmm liquidity manager — impermanent-loss estimates and position simulations.",
-        },
-        {
-          name: "go stark me",
-          topic: "go stark me",
-          stack: "next.js · cairo",
-          blurb: "fundraising on starknet for people who don't want a wallet lecture.",
-        },
-      ],
-    },
-    experience: {
-      heading: "story",
-      intro: "intern → sde iii → co-founder.",
-      jobs: [
-        {
-          role: "build ambassador",
-          org: "SpaceXSI Community",
-          topic: "spacexsi",
-          start: 2026,
-          url: "",
-          period: "2026 —",
-          kind: "employee",
-          bullets: [],
-        },
-        {
-          role: "sde iii, onboarding",
-          org: "Snap Finance",
-          topic: "snap finance",
-          start: 2023,
-          url: "",
-          period: "2023 —",
-          kind: "employee",
-          stats: ["~$95m/mo", "intern → sde iii"],
-          bullets: [],
-        },
-        {
-          role: "co-founder",
-          org: "Cavos",
-          topic: "cavos",
-          start: 2025,
-          url: "https://cavos.xyz/",
-          logo: "/images/cavos.png",
-          period: "2025 —",
-          kind: "founder",
-          stats: ["$25k pre-seed", "starknet + ethereum"],
-          bullets: [],
-        },
-        {
-          role: "co-founder",
-          org: "Studio Framezz",
-          topic: "framezz",
-          start: 2025,
-          url: "https://studioframezz.com/en",
-          logo: "/images/framezz.png",
-          period: "2025 —",
-          kind: "founder",
-          stats: ["40k+ photos", "12+ events"],
-          bullets: [],
-        },
-      ],
-    },
-    roleTags: { founder: "co-founder", employee: "team" },
-    skills: { heading: "craft", groups: SKILL_GROUPS_EN },
-    education: {
-      heading: "education",
-      certificationsHeading: "certifications",
-      moreCertsLabel: "more certifications",
-      credentialLabel: "credential",
-    },
     talk: {
       heading: "if you're building something, ==let's talk==.",
-      body: "founders, engineers, communities — i answer fast.",
+      body: "founders, engineers, communities: i answer fast.",
       socialsLabel: "elsewhere",
+      marked: "you marked",
     },
     cta: {
       cv: "view cv",
       book: "book a call",
       email: "email me",
-      asesorias: "advisories for founders →",
+      asesorias: "automate your business →",
       download: "download",
       close: "close",
     },
@@ -415,47 +272,102 @@ export const content: Record<Lang, SiteContent> = {
     },
     hero: {
       greeting: "hola. soy emmanuel.",
-      headline: "construyo ==productos.== cavos, framezz.",
-      lead: "dos empresas, en vivo. de día llevo el onboarding de una fintech que mueve ==~$95m al mes==.",
-      location: "alajuela, costa rica · gmt-6",
+      headline: "construyo ==productos.==",
+      lead: "cofundé Cavos y Studio Framezz. de día soy SDE III en Snap Finance: llevo el backend de onboarding, por donde pasan ~$95M al mes.",
+      location: "Alajuela, Costa Rica · GMT-6",
       cta: { primary: "agendar llamada", secondary: "ver el trabajo" },
     },
-    now: {
-      heading: "ahora",
-      items: [
+    work: {
+      heading: "trabajo",
+      hint: "tocá los que te interesan y quedan en las notas de la llamada.",
+      labels: { problem: "problema", did: "qué hice", result: "resultado" },
+      cases: [
         {
-          status: "shipping",
-          topic: "cavos",
-          text: "— wallets invisibles para apps cripto. en vivo en starknet y ethereum.",
+          id: "snap",
+          name: "Snap Finance",
+          role: "SDE III, onboarding",
+          problem: "si el registro falla, la persona no termina la solicitud y el negocio la pierde.",
+          did: "llevo el backend: diseño, entrega y soporte cuando algo se cae. busqué la causa de las fallas que se repetían y las corregí.",
+          result: "hoy pasan por ahí ~$95M al mes en solicitudes.",
+          tech: "Java, Spring Boot, Node.js, AWS",
+          caption: "Esquema: cada punto es una persona. Mi trabajo es que no se quede en el camino.",
+        },
+        {
+          id: "cavos",
+          name: "Cavos",
+          role: "cofundador",
           url: "https://cavos.xyz/",
+          problem: "para usar una app cripto había que instalar una extensión y guardar doce palabras.",
+          did: "entrás con Google o Apple y ya tenés tu wallet. sin frase semilla, y la llave sigue siendo tuya. diseñé y construí ese flujo.",
+          result: "$25K de pre-seed. Jokers of Neon y CofiBlocks lo usan en producción.",
+          tech: "Next.js, Solidity, Cairo",
+          caption: "Esquema: entrás con tu cuenta, la llave queda en tu dispositivo y la wallet está lista.",
         },
         {
-          status: "en vivo",
-          topic: "framezz",
-          text: "— tus fotos de carrera con una selfie. 40k+ fotos, 12+ eventos.",
+          id: "framezz",
+          name: "Studio Framezz",
+          role: "cofundador",
           url: "https://studioframezz.com/en",
+          problem: "una carrera deja miles de fotos y nadie quiere buscar la suya una por una.",
+          did: "armé la plataforma: subís una selfie y salen tus fotos. también voy a los eventos a resolver en vivo.",
+          result: "40K+ fotos en 12+ carreras, entre ellas Ironman 70.3 y la media maratón de Disney.",
+          tech: "Next.js, AWS",
+          caption: "Esquema: una selfie, y de miles de fotos quedan solo las tuyas.",
+        },
+      ],
+      experimentsHeading: "experimentos",
+      projects: [
+        {
+          name: "Lumos",
+          stack: "Next.js, Cairo",
+          blurb: "gestor de liquidez para pools concentrados, con pérdida impermanente y simulación de posiciones.",
         },
         {
-          status: "ambassador",
-          topic: "build ambassador",
-          text: ", ==spacexsi community==. una comunidad de gente que construye software con ai.",
-        },
-        {
-          status: "lo que sigue",
-          topic: "ear.dev",
-          text: "— un espacio para hablar de tech sin que te vendan un curso.",
+          name: "Go Stark Me",
+          stack: "Next.js, Cairo",
+          blurb: "recaudación en Starknet para quien no quiere una clase de wallets.",
         },
       ],
     },
     about: {
       heading: "sobre mí",
       paragraphs: [
-        "soy de costa rica. hago software y junto gente que también.",
-        "intern → sde iii en snap. tres promociones, dos empresas en paralelo. a veces hay que apretar esc y ==esc:reiniciar==.",
+        "soy de Costa Rica. hago software y junto gente que también.",
+        "entré a Snap Finance como intern y hoy soy SDE III. en paralelo, cofundé dos empresas.",
+      ],
+    },
+    now: {
+      heading: "ahora",
+      items: [
+        {
+          title: "Build ambassador, SpaceXSI Community",
+          text: "una comunidad de gente que construye software con IA.",
+        },
+        { title: "ear.dev", text: "automatización con IA para negocios en Costa Rica.", href: "/asesorias" },
+      ],
+    },
+    story: {
+      heading: "historia",
+      milestones: [
+        { date: "2018–2022", title: "Universidad Nacional", text: "ingeniería en sistemas." },
+        { date: "ene 2023", title: "Snap Finance", text: "entré como intern. tres promociones después, SDE III." },
+        { date: "abr 2025", title: "Cavos", text: "la primera empresa como cofundador." },
+        { date: "may 2025", title: "Studio Framezz", text: "la segunda, un mes después." },
+        { date: "ago 2026", title: "SpaceXSI Community", text: "build ambassador." },
+      ],
+    },
+    skills: {
+      heading: "oficio",
+      groups: [
+        { label: "lenguajes", items: LANGUAGES },
+        { label: "backend", items: BACKEND },
+        { label: "web", items: WEB },
+        { label: "cloud y entrega", items: CLOUD },
+        { label: "onchain", items: "Starknet, Ethereum, account abstraction" },
       ],
     },
     github: {
-      heading: "prueba de trabajo",
+      heading: "GitHub",
       unavailable: "datos de contribuciones no disponibles por ahora.",
       contributions: "contribuciones en el último año",
       commits: "commits",
@@ -463,117 +375,17 @@ export const content: Record<Lang, SiteContent> = {
       streak: (n) => (n === 1 ? "racha de 1 día" : `racha de ${n} días`),
       topLangs: "más usados",
     },
-    work: {
-      heading: "trabajo",
-      intro: "",
-      experimentsHeading: "experimentos",
-      ventures: [
-        {
-          name: "cavos",
-          topic: "cavos",
-          url: "https://cavos.xyz/",
-          tagline: "==wallets invisibles== para apps cripto.",
-          blurb: "login de google o apple a una wallet auto-custodiada. sin frase semilla. en vivo en starknet y ethereum.",
-          stats: ["en vivo en starknet + ethereum", "$25k pre-seed"],
-          tech: "account abstraction",
-          logo: "/images/cavos.png",
-          featured: true,
-        },
-        {
-          name: "framezz",
-          topic: "framezz",
-          url: "https://studioframezz.com/en",
-          tagline: "==búsqueda por selfie== para fotos de carrera.",
-          blurb: "una selfie y salen tus fotos. en vivo en ironman 70.3 y en la disney half.",
-          stats: ["40k+ fotos", "12+ eventos", "ironman 70.3"],
-          tech: "next.js · aws",
-          logo: "/images/framezz.png",
-        },
-      ],
-      projects: [
-        {
-          name: "lumos",
-          topic: "lumos",
-          stack: "next.js · cairo",
-          blurb: "gestor de liquidez clmm — pérdida impermanente y simulaciones de posición.",
-        },
-        {
-          name: "go stark me",
-          topic: "go stark me",
-          stack: "next.js · cairo",
-          blurb: "recaudación en starknet para quien no quiere una clase de wallets.",
-        },
-      ],
-    },
-    experience: {
-      heading: "historia",
-      intro: "intern → sde iii → cofundador.",
-      jobs: [
-        {
-          role: "build ambassador",
-          org: "SpaceXSI Community",
-          topic: "spacexsi",
-          start: 2026,
-          url: "",
-          period: "2026 —",
-          kind: "employee",
-          bullets: [],
-        },
-        {
-          role: "sde iii, onboarding",
-          org: "Snap Finance",
-          topic: "snap finance",
-          start: 2023,
-          url: "",
-          period: "2023 —",
-          kind: "employee",
-          stats: ["~$95m/mes", "intern → sde iii"],
-          bullets: [],
-        },
-        {
-          role: "cofundador",
-          org: "Cavos",
-          topic: "cavos",
-          start: 2025,
-          url: "https://cavos.xyz/",
-          logo: "/images/cavos.png",
-          period: "2025 —",
-          kind: "founder",
-          stats: ["$25k pre-seed", "starknet + ethereum"],
-          bullets: [],
-        },
-        {
-          role: "cofundador",
-          org: "Studio Framezz",
-          topic: "framezz",
-          start: 2025,
-          url: "https://studioframezz.com/en",
-          logo: "/images/framezz.png",
-          period: "2025 —",
-          kind: "founder",
-          stats: ["40k+ fotos", "12+ eventos"],
-          bullets: [],
-        },
-      ],
-    },
-    roleTags: { founder: "cofundador", employee: "equipo" },
-    skills: { heading: "oficio", groups: SKILL_GROUPS_ES },
-    education: {
-      heading: "educación",
-      certificationsHeading: "certificaciones",
-      moreCertsLabel: "más certificaciones",
-      credentialLabel: "credencial",
-    },
     talk: {
       heading: "si estás construyendo algo, ==hablemos==.",
-      body: "founders, ingenieros, comunidades — respondo rápido.",
+      body: "founders, ingenieros y comunidades: respondo rápido.",
       socialsLabel: "también en",
+      marked: "marcaste",
     },
     cta: {
       cv: "ver cv",
       book: "agendar llamada",
       email: "escribime",
-      asesorias: "asesorías para emprendedores →",
+      asesorias: "automatizá tu negocio →",
       download: "descargar",
       close: "cerrar",
     },

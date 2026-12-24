@@ -44,11 +44,11 @@ export default function GitHubGrid({ data }: { data: ContributionData }) {
   const nf = new Intl.NumberFormat(lang === "es" ? "es-CR" : "en-US");
 
   return (
-    <Section index="04" label={c.github.heading}>
+    <Section index="06" label={c.github.heading}>
       <div data-reveal className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-        <p className="text-title font-semibold">
+        <p className="text-h3 font-semibold">
           <CountUp value={data.total} text={nf.format(data.total)} />
-          <span className="ml-3 text-lead text-ink-3">{c.github.contributions}</span>
+          <span className="ml-2 text-base font-normal text-ink-2">{c.github.contributions}</span>
         </p>
         <a
           href={LINKS.github}
@@ -60,7 +60,7 @@ export default function GitHubGrid({ data }: { data: ContributionData }) {
         </a>
       </div>
 
-      <div ref={grid} data-reveal className="mt-10 min-w-0 overflow-x-auto">
+      <div ref={grid} data-reveal className="mt-5 min-w-0 overflow-x-auto">
         {data.weeks.length === 0 ? (
           <p className="font-mono text-xs text-ink-3">{c.github.unavailable}</p>
         ) : (
@@ -86,13 +86,13 @@ export default function GitHubGrid({ data }: { data: ContributionData }) {
         )}
       </div>
 
-      <div data-reveal className="mt-8 grid gap-6 font-mono text-xs tracking-wide text-ink-2 sm:grid-cols-2">
+      <div data-reveal className="mt-5 grid gap-3 font-mono text-xs tracking-wide text-ink-2 sm:grid-cols-2">
         {data.stats && (
           <p className="leading-relaxed">
             {nf.format(data.stats.commits)} {c.github.commits}
             <span className="mx-2 text-ink-3">·</span>
             {nf.format(data.stats.pullRequests)} {c.github.prs}
-            {data.stats.currentStreak > 0 && (
+            {data.stats.currentStreak >= 7 && (
               <>
                 <span className="mx-2 text-ink-3">·</span>
                 {c.github.streak(data.stats.currentStreak)}

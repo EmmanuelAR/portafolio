@@ -32,8 +32,8 @@ export default function Talk() {
         </p>
 
         {topics.length > 0 && (
-          <p data-reveal className="mono-label mt-8">
-            {lang === "es" ? "marcaste" : "you marked"}: {topics.join(", ")}
+          <p data-reveal className="mt-6 text-ink-2">
+            {c.talk.marked}: {topics.join(", ")}
           </p>
         )}
 

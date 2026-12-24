@@ -1,42 +1,22 @@
 import type { ReactNode } from "react";
 
-/**
- * Renders brand highlight markup from content strings:
- *   ==word==        -> blue marker
- *   ==esc:word==    -> underlined button that restarts the intro
- *
- * Marks carry `data-draw` so GSAP can animate them in when JS is present.
- */
-const TOKEN = /==(?:(esc):)?(.+?)==/g;
+const TOKEN = /==(.+?)==/g;
 
-export default function Marked({
-  text,
-  draw = true,
-}: {
-  text: string;
-  draw?: boolean;
-}) {
+/**
+ * Renders `==word==` as a blue marker stroke. Marks carry `data-draw` so GSAP
+ * can draw them in; pass `draw={false}` where nothing animates them.
+ */
+export default function Marked({ text, draw = true }: { text: string; draw?: boolean }) {
   const out: ReactNode[] = [];
   let last = 0;
-  let i = 0;
-  for (const m of text.matchAll(TOKEN)) {
-    const start = m.index ?? 0;
-    if (start > last) out.push(text.slice(last, start));
-    const kind = m[1];
-    if (kind === "esc") {
-      out.push(
-        <button key={i++} type="button" data-restart className="cursor-pointer underline underline-offset-4">
-          {m[2]}
-        </button>
-      );
-    } else {
-      out.push(
-        <mark key={i++} className="hl" data-draw={draw ? "" : undefined}>
-          {m[2]}
-        </mark>
-      );
-    }
-    last = start + m[0].length;
+  for (const match of text.matchAll(TOKEN)) {
+    if (match.index > last) out.push(text.slice(last, match.index));
+    out.push(
+      <mark key={match.index} className="hl" data-draw={draw ? "" : undefined}>
+        {match[1]}
+      </mark>
+    );
+    last = match.index + match[0].length;
   }
   if (last < text.length) out.push(text.slice(last));
   return <>{out}</>;
