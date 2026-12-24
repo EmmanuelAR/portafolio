@@ -1,21 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { LanguageProvider, useLang, useLinkWithLang, type Lang } from "@/lib/i18n";
+import Image from "next/image";
+import { useEffect } from "react";
 import { hubCopy } from "@/lib/hub";
-import { gsap, useGSAP, MOTION_OK, REDUCED } from "@/lib/gsap";
+import { LanguageProvider, useLang, useLinkWithLang, type Lang } from "@/lib/i18n";
+import Footer from "./Footer";
 import { INTRO_KEY } from "./Loader";
-import { MarksProvider } from "./marker/MarksProvider";
+import Marked from "./Marked";
 import SiteHeader from "./SiteHeader";
+import { MarksProvider } from "./marker/MarksProvider";
 
 function HubInner() {
   const { lang } = useLang();
   const linkWithLang = useLinkWithLang();
   const c = hubCopy[lang];
-  const root = useRef<HTMLElement>(null);
-  const paths = [c.paths.advisories, c.paths.portfolio];
-  const nameWords = c.name.split(/\s+/).filter(Boolean);
 
+  // Whoever comes in through the hub has already met the brand.
   useEffect(() => {
     try {
       sessionStorage.setItem(INTRO_KEY, "1");
@@ -24,100 +24,59 @@ function HubInner() {
     }
   }, []);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        const words = gsap.utils.toArray<HTMLElement>("[data-hub-word]");
-        const fades = gsap.utils.toArray<HTMLElement>("[data-hub-fade]");
-        const cards = gsap.utils.toArray<HTMLElement>("[data-hub-card]");
-
-        const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-        tl.fromTo(
-          words,
-          { opacity: 0, filter: "blur(10px)" },
-          { opacity: 1, filter: "blur(0px)", duration: 0.55, stagger: 0.12 },
-          0.05
-        );
-        tl.fromTo(
-          fades,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.45, stagger: 0.1 },
-          "-=0.15"
-        );
-        tl.fromTo(
-          cards,
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.5, stagger: 0.12 },
-          "-=0.1"
-        );
-      });
-      mm.add(REDUCED, () => {
-        gsap.set("[data-hub-word], [data-hub-fade], [data-hub-card]", {
-          opacity: 1,
-          y: 0,
-          filter: "none",
-          clearProps: "filter",
-        });
-      });
-    },
-    { scope: root, dependencies: [lang], revertOnUpdate: true }
-  );
-
   return (
-    <div className="hub relative min-h-dvh bg-paper text-ink">
-      <div className="hub-dots" aria-hidden />
+    <div className="flex min-h-dvh flex-col bg-paper text-ink">
       <SiteHeader home />
+      <main id="contenido" className="shell flex flex-1 flex-col justify-center pb-12 pt-24 sm:pb-16 sm:pt-32">
+        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] lg:gap-y-10">
+          <Image
+            src="/images/emmanuel-retrato.jpg"
+            alt={c.photoAlt}
+            width={720}
+            height={900}
+            sizes="(min-width: 1024px) 22rem, 5rem"
+            loading="eager"
+            fetchPriority="high"
+            className="size-20 rounded-card object-cover object-[60%_18%] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:aspect-[4/5] lg:size-auto lg:w-full lg:object-center"
+          />
+          <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
+            <h1 className="text-h1 font-semibold text-balance lg:text-display">{c.name}</h1>
+            <p className="mt-3 max-w-[30ch] text-lead text-ink-2 text-balance sm:mt-5">
+              <Marked text={c.lead} draw={false} />
+            </p>
+          </div>
 
-      <main id="contenido" ref={root} className="shell relative flex min-h-dvh flex-col justify-end pb-16 pt-28 sm:pb-20 lg:pb-24">
-        <p data-hub-fade className="mono-label">
-          {c.role}
-        </p>
-        <h1 className="mt-4 max-w-[18ch] text-display font-semibold text-balance wrap-anywhere">
-          {nameWords.map((word, index) => (
-            <span key={`${word}-${index}`} data-hub-word className="hub-blur-word">
-              {word}
-              {index < nameWords.length - 1 ? "\u00A0" : ""}
-            </span>
-          ))}
-        </h1>
-        <p data-hub-fade className="mt-4 max-w-[28ch] text-lead text-ink-2 text-balance">
-          {c.lead}
-        </p>
-
-        <div className="hub-paths mt-16 grid gap-4 sm:mt-24 sm:grid-cols-2 sm:gap-6">
-          {paths.map((path, index) => {
-            const num = index === 0 ? "01" : "02";
-            return (
-              <a
-                key={path.href}
-                href={linkWithLang(path.href)}
-                data-hub-card
-                data-face={path.href === "/asesorias" ? "smile" : "serious"}
-                className="hub-path group relative flex flex-col justify-between gap-8 overflow-hidden focus-visible:z-10"
-              >
-                <span className="hub-path-num" aria-hidden>
-                  {num}
-                </span>
-                <div>
-                  <p className="hub-path-kicker mono-label">
-                    {num}
-                    <span className="mx-2 opacity-40">—</span>
-                    {path.label}
-                  </p>
-                  <p className="hub-path-title mt-4 text-title font-semibold text-balance">
-                    <span className="hub-mark">{path.label}</span>
-                  </p>
-                  <p className="hub-path-blurb mt-3 max-w-[28ch] text-base sm:text-lg">{path.blurb}</p>
-                </div>
-                <span aria-hidden className="hub-path-arrow font-mono text-sm tracking-[0.12em]">
-                  →
-                </span>
-              </a>
-            );
-          })}
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:col-start-1 lg:row-start-2 lg:self-start">
+            {c.doors.map((door) => (
+              <li key={door.href}>
+                <a
+                  href={linkWithLang(door.href)}
+                  data-face={door.href === "/asesorias" ? "smile" : "serious"}
+                  className="hub-door"
+                >
+                  <span className="hub-door-intent">{door.intent}</span>
+                  <span className="mt-1 text-ink-2">{door.detail}</span>
+                  <span aria-hidden className="hub-door-arrow">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        <section aria-label={c.proofLabel} className="mt-10 border-t border-line pt-6 sm:mt-14">
+          <ul className="grid gap-4 sm:grid-cols-3 sm:gap-8">
+            {c.proof.map((item) => (
+              <li key={item.value} className="flex items-baseline gap-3 sm:block">
+                <span className="w-16 shrink-0 font-mono text-lg sm:block sm:w-auto sm:text-h3">{item.value}</span>
+                <span className="text-sm leading-normal text-ink-2 sm:mt-1 sm:block">{item.text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
+      <Footer />
     </div>
   );
 }

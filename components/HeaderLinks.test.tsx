@@ -89,18 +89,17 @@ test("asesorías is current on the catalog and the detail route", () => {
   );
 });
 
-test("home hub card 01 links asesorías to /asesorias in both languages", () => {
+test("the hub sends a business owner to asesorías and the curious to the work, in both languages", () => {
   const spanish = render(<Hub lang="es" />);
-  const esCard = screen.getByRole("link", { name: /01/ });
-  expect(esCard).toHaveAttribute("href", "/asesorias");
-  expect(esCard).toHaveTextContent("asesorías");
+  expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  expect(screen.getByRole("link", { name: /tengo un negocio/ })).toHaveAttribute("href", "/asesorias");
+  expect(screen.getByRole("link", { name: /quiero ver tu trabajo/ })).toHaveAttribute("href", "/portafolio");
   spanish.unmount();
 
   window.history.pushState({}, "", "/?lang=en");
   render(<Hub lang="en" />);
-  const enCard = screen.getByRole("link", { name: /01/ });
-  expect(enCard).toHaveAttribute("href", "/asesorias?lang=en");
-  expect(enCard).toHaveTextContent("advisories");
+  expect(screen.getByRole("link", { name: /i have a business/ })).toHaveAttribute("href", "/asesorias?lang=en");
+  expect(screen.getByRole("link", { name: /see your work/ })).toHaveAttribute("href", "/portafolio?lang=en");
 });
 
 test("an english browser without ?lang=en still shows the spanish label", () => {

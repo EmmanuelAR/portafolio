@@ -158,24 +158,6 @@ body {
   }
 }
 
-.hub-mark {
-  display: inline;
-  background-image: var(--marker-blue);
-  background-repeat: no-repeat;
-  background-position: left center;
-  background-size: 0% 100%;
-  padding: 0.06em 0.2em;
-  margin-inline: -0.2em;
-  border-radius: var(--radius-control);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  transition: background-size 0.35s ease;
-}
-.hub-path:hover .hub-mark,
-.hub-path:focus-visible .hub-mark {
-  background-size: 100% 100%;
-}
-
 /* Asesorías problems grid */
 .problems-grid {
   isolation: isolate;
@@ -253,135 +235,49 @@ body {
   }
 }
 
-/* Soft dot field behind the hub hero — almost invisible. */
-.hub-dots {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: radial-gradient(
-    circle,
-    var(--color-line) 1px,
-    transparent 1px
-  );
-  background-size: 18px 18px;
-  opacity: 0.35;
-  mask-image: radial-gradient(ellipse 65% 55% at 50% 35%, #000 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 35%, #000 20%, transparent 75%);
-}
-.hub main {
+/* Hub doors: each one is a sentence the visitor would say. */
+.hub-door {
   position: relative;
-  z-index: 1;
-}
-
-.js .hub-blur-word,
-.js [data-hub-fade],
-.js [data-hub-card] {
-  opacity: 0;
-}
-.js .hub-blur-word {
-  display: inline-block;
-  filter: blur(10px);
-  will-change: filter, opacity;
-}
-.js [data-hub-fade],
-.js [data-hub-card] {
-  transform: translateY(12px);
-}
-
-.hub-path {
-  min-height: 100%;
-  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem 3.5rem 1.25rem 1.25rem;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
   background: var(--color-mist);
-  color: var(--color-ink);
-  text-decoration: none;
-  transition:
-    background-color 250ms ease,
-    border-color 250ms ease,
-    color 250ms ease;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+.hub-door-intent {
+  font-size: var(--text-h3);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+.hub-door-arrow {
+  position: absolute;
+  right: 1.25rem;
+  top: 1.25rem;
+  font-size: var(--text-h3);
+  line-height: 1.3;
+  transition: transform 200ms ease;
+}
+.hub-door:hover,
+.hub-door:focus-visible {
+  border-color: var(--color-ink);
+  background: var(--color-paper);
+}
+.hub-door:hover .hub-door-arrow,
+.hub-door:focus-visible .hub-door-arrow {
+  transform: translateX(0.25rem);
 }
 @media (min-width: 640px) {
-  .hub-path {
-    padding: 2.25rem 2rem;
+  .hub-door {
+    padding: 1.75rem 4rem 1.75rem 1.75rem;
   }
-}
-.hub-path > * {
-  position: relative;
-  z-index: 1;
-}
-.hub-path-num {
-  position: absolute;
-  right: 1rem;
-  top: 0.65rem;
-  z-index: 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: clamp(4.5rem, 14vw, 7rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: color-mix(in srgb, var(--color-ink) 6%, transparent);
-  pointer-events: none;
-  user-select: none;
-  transition: color 250ms ease;
-}
-.hub-path-kicker {
-  color: var(--color-ink-3);
-  transition: color 250ms ease;
-}
-.hub-path-blurb {
-  color: var(--color-ink-2);
-  transition: color 250ms ease;
-}
-.hub-path-title {
-  transition: transform 250ms ease;
-}
-.hub-path-arrow {
-  display: inline-block;
-  width: fit-content;
-  color: var(--color-ink-3);
-  transition:
-    transform 250ms ease,
-    letter-spacing 250ms ease,
-    color 250ms ease;
-}
-.hub-path:hover,
-.hub-path:focus-visible {
-  background: var(--color-ink);
-  border-color: var(--color-ink);
-  color: var(--color-paper);
-  outline: none;
-}
-.hub-path:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-ink);
-}
-.hub-path:hover .hub-path-num,
-.hub-path:focus-visible .hub-path-num {
-  color: color-mix(in srgb, var(--color-paper) 12%, transparent);
-}
-.hub-path:hover .hub-path-kicker,
-.hub-path:focus-visible .hub-path-kicker {
-  color: color-mix(in srgb, var(--color-paper) 55%, transparent);
-}
-.hub-path:hover .hub-path-blurb,
-.hub-path:focus-visible .hub-path-blurb {
-  color: color-mix(in srgb, var(--color-paper) 65%, transparent);
-}
-.hub-path:hover .hub-path-title,
-.hub-path:focus-visible .hub-path-title {
-  transform: translateY(-3px);
-}
-.hub-path:hover .hub-path-arrow,
-.hub-path:focus-visible .hub-path-arrow {
-  transform: translateX(0.4rem);
-  letter-spacing: 0.22em;
-  color: var(--color-paper);
-}
-/* Marker stroke stays readable on the inverted card. */
-.hub-path:hover .hub-mark,
-.hub-path:focus-visible .hub-mark {
-  background-image: var(--marker-blue);
+  .hub-door-arrow {
+    right: 1.75rem;
+    top: 1.75rem;
+  }
 }
 
 .face-in {
@@ -688,21 +584,9 @@ html:not(.js) .asesorias .faq-icon {
   .js .hl[data-draw] {
     background-size: 100% 100%;
   }
-  .js .hub-blur-word,
-  .js [data-hub-fade],
-  .js [data-hub-card] {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
   .markable,
-  .hub-mark,
-  .hub-path,
-  .hub-path-num,
-  .hub-path-kicker,
-  .hub-path-blurb,
-  .hub-path-title,
-  .hub-path-arrow,
+  .hub-door,
+  .hub-door-arrow,
   .face-in {
     transition: none;
     animation: none;
