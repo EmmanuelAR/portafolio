@@ -52,8 +52,8 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/material",
 }));
 
-vi.mock("next/font/google", () => ({
-  Inter_Tight: () => ({ className: "inter-tight" }),
+vi.mock("next/font/local", () => ({
+  default: () => ({ className: "inter-tight" }),
 }));
 
 const password = "test password";

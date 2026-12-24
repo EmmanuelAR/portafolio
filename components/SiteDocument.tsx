@@ -1,20 +1,20 @@
-import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "@/app/globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import MetaPixel from "@/app/meta-pixel";
 import MetaPixelPageViews from "@/components/MetaPixelPageViews";
 import type { Lang } from "@/lib/i18n";
 
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: "../assets/Inter-latin.woff2",
+  weight: "400 600",
   variable: "--font-inter",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const mono = localFont({
+  src: "../assets/JetBrainsMono-latin.woff2",
+  weight: "400 500",
   variable: "--font-jbmono",
   display: "swap",
 });
