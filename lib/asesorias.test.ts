@@ -3,7 +3,7 @@ import { INSTAGRAM_WHATSAPP, landingCopy, whatsappMessage, whatsappMessageForSou
 import { LINKS } from "./content";
 import { publicPriceHit } from "./publicPrice";
 
-const MESSAGE = "Hola Emmanuel, quiero automatizar mi negocio. Tengo un negocio de ___ y mi principal problema es ___.";
+const MESSAGE = "Hola Emmanuel, quiero automatizar una tarea de mi negocio. ¿Me ayudás a ver por dónde empezar?";
 
 test("landing WhatsApp link reuses the site number and the hero message", () => {
   expect(LINKS.whatsapp).toBe("https://wa.me/50684339541");
@@ -136,7 +136,7 @@ test("faq, session scope, and the payment step stay specific and publish no pric
 
 test("instagram visits change general whatsapp messages and leave package cards alone", () => {
   const source = "instagram";
-  for (const key of ["hero", "session", "exploratory", "clinicas", "tiendas", "servicios"] as const) {
+  for (const key of ["hero", "session", "exploratory"] as const) {
     expect(whatsappMessageForSource("es", key, source)).toBe(INSTAGRAM_WHATSAPP.es);
     expect(whatsappMessageForSource("en", key, source)).toBe(INSTAGRAM_WHATSAPP.en);
   }

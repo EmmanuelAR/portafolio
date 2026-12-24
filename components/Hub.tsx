@@ -7,6 +7,7 @@ import { hubCopy } from "@/lib/hub";
 import { gsap, useGSAP, MOTION_OK, REDUCED } from "@/lib/gsap";
 import { INTRO_KEY } from "./Loader";
 import { MarksProvider } from "./marker/MarksProvider";
+import { BrandName } from "./brand/BrandName";
 import { FaceLive } from "./brand/FaceLive";
 import HeaderBar from "./HeaderBar";
 
@@ -73,7 +74,7 @@ function HubInner() {
         brand={
           <span className="flex min-h-11 items-center gap-2.5" aria-label={BRAND}>
             <FaceLive priority />
-            <span className="whitespace-nowrap text-[17px] font-medium tracking-brand">{BRAND}</span>
+            <BrandName />
           </span>
         }
       />

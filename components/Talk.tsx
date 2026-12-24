@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLang } from "@/lib/i18n";
+import { useLang, useLinkWithLang } from "@/lib/i18n";
 import { content, LINKS, SOCIALS } from "@/lib/content";
 import { composeCallNotes, composeMailto } from "@/lib/marks";
 import { useMagnetic } from "@/lib/useMagnetic";
@@ -11,6 +11,7 @@ import Marked from "./Marked";
 
 export default function Talk() {
   const { lang } = useLang();
+  const linkWithLang = useLinkWithLang();
   const c = content[lang];
   const { marks } = useMarks();
   const topics = marks.filter((mark) => mark.group === "topic").map((mark) => mark.label);
@@ -42,7 +43,7 @@ export default function Talk() {
             {c.cta.email}
           </a>
           <Link
-            href="/asesorias"
+            href={linkWithLang("/asesorias")}
             className="link-grow inline-flex min-h-11 items-center text-base text-ink/70 hover:text-ink"
           >
             {c.cta.asesorias}

@@ -241,6 +241,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
         copy={copy}
         lang={lang}
         disclaimers={disclaimers}
+        callHref={href("exploratory")}
         whatsappHref={href("hero")}
       />
       <StickyBar href={href("hero")} label={copy.primaryCta} />
@@ -318,10 +319,11 @@ function DemoPicker({ lang }: { lang: Lang }) {
     });
   };
 
-  const select = (id: NicheId, opts: { track: boolean; fromUser: boolean }) => {
+  /** `mark` only when the visitor picked the card. Autoplay and swiping just preview. */
+  const select = (id: NicheId, opts: { track: boolean; fromUser: boolean; mark: boolean }) => {
     setActive(id);
     setProgress(0);
-    markBusiness(id);
+    if (opts.mark) markBusiness(id);
     if (opts.fromUser) setAutoplay(false);
     if (opts.track) {
       trackAdvisory(
@@ -342,7 +344,7 @@ function DemoPicker({ lang }: { lang: Lang }) {
     if (!autoplay || reduced) return;
     const index = DEMO_ORDER.indexOf(active);
     const next = DEMO_ORDER[(index + 1) % DEMO_ORDER.length];
-    select(next, { track: false, fromUser: false });
+    select(next, { track: false, fromUser: false, mark: false });
   };
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -355,7 +357,7 @@ function DemoPicker({ lang }: { lang: Lang }) {
     else return;
     event.preventDefault();
     const id = copy.demos[next].id;
-    select(id, { track: true, fromUser: true });
+    select(id, { track: true, fromUser: true, mark: true });
     tabRefs.current[next]?.focus({ preventScroll: true });
   };
 
@@ -399,7 +401,7 @@ function DemoPicker({ lang }: { lang: Lang }) {
       });
       const demo = copy.demos[best];
       if (!demo || demo.id === activeRef.current) return;
-      selectRef.current(demo.id, { track: false, fromUser: true });
+      selectRef.current(demo.id, { track: false, fromUser: true, mark: false });
     };
     const onScroll = () => {
       window.clearTimeout(timer);
@@ -452,7 +454,7 @@ function DemoPicker({ lang }: { lang: Lang }) {
                   ? "border-ink bg-[var(--asesoria-mist)]"
                   : "border-[var(--asesoria-line)] hover:border-ink"
               }`}
-              onClick={() => select(demo.id, { track: true, fromUser: true })}
+              onClick={() => select(demo.id, { track: true, fromUser: true, mark: true })}
               onKeyDown={(event) => onTabKeyDown(event, index)}
             >
               <p className="mono-label">{copy.illustrative}</p>

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLang, useLinkWithLang } from "@/lib/i18n";
 import { content, BRAND } from "@/lib/content";
+import { BrandName } from "./brand/BrandName";
 import { FaceLive } from "./brand/FaceLive";
 import HeaderLinks, { headerLinksActiveId } from "./HeaderLinks";
 import LanguageSwitch from "./LanguageSwitch";
@@ -51,7 +52,7 @@ export default function Nav() {
   return (
     <nav
       ref={root}
-      className={`group/nav site-nav fixed inset-x-0 top-0 z-40 ${floating && !open ? "is-floating" : "bg-paper"} ${open ? "is-open bottom-0 flex flex-col bg-paper" : ""}`}
+      className={`group/nav site-nav site-nav-wide fixed inset-x-0 top-0 z-40 ${floating && !open ? "is-floating" : "bg-paper"} ${open ? "is-open bottom-0 flex flex-col bg-paper" : ""}`}
     >
       <div className="site-nav-inner shell flex items-center justify-between pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
         <Link
@@ -61,11 +62,11 @@ export default function Nav() {
           onClick={close}
         >
           <FaceLive priority />
-          <span className="truncate text-[17px] font-medium tracking-brand">{BRAND}</span>
+          <BrandName />
         </Link>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-6">
-          <div className="hidden items-center gap-6 sm:flex">
+          <div className="hidden items-center gap-6 lg:flex">
             <NavPillGroup activeId={activePath} className="flex items-center gap-1">
               <a href="#about" data-pill-id="about" className={link} onClick={close}>
                 {c.nav.about}
@@ -93,7 +94,7 @@ export default function Nav() {
           <LanguageSwitch />
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center sm:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? c.nav.close : c.nav.menu}
@@ -118,7 +119,7 @@ export default function Nav() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="nav-drawer flex min-h-0 flex-1 flex-col border-t border-ink/10 bg-paper sm:hidden"
+        className="nav-drawer flex min-h-0 flex-1 flex-col border-t border-ink/10 bg-paper lg:hidden"
       >
         <div className="shell flex flex-1 flex-col justify-center gap-1 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4">
           <a

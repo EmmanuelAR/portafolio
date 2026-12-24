@@ -28,7 +28,7 @@ export default function Hero() {
 
         const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
         tl.set(heads, { autoAlpha: 1 })
-          .from(lines, { yPercent: 110, duration: 1.1, stagger: 0.09 })
+          .from(lines, { yPercent: 125, duration: 1.1, stagger: 0.09 })
           .to(marks, { backgroundSize: "100% 100%", duration: 0.7, ease: "power2.inOut" }, "-=0.55")
           .to(rest, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, "-=0.7");
 
