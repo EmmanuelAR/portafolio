@@ -129,8 +129,8 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
     if (source) setUtmSource(source);
   }, []);
 
-  const href = (key: MessageKey) =>
-    whatsappUrl(visitorWhatsapp({ lang, key, utmSource, marks }));
+  const message = (key: MessageKey) => visitorWhatsapp({ lang, key, utmSource, marks });
+  const href = (key: MessageKey) => whatsappUrl(message(key));
 
   return (
     <>
@@ -185,7 +185,7 @@ export default function CommercialLanding({ disclaimers }: { disclaimers: string
       </Band>
 
       <Band id="problemas" tone="mist">
-        <ProblemsSection lang={lang} />
+        <ProblemsSection lang={lang} message={message("hero")} />
       </Band>
 
       <Band id="demos" tone="paper" reveal>
@@ -535,14 +535,20 @@ function StickyBar({ href, label }: { href: string; label: string }) {
   const [covered, setCovered] = useState(false);
 
   useEffect(() => {
-    const node = document.getElementById("cta-final");
-    if (!node || typeof IntersectionObserver === "undefined") return;
+    if (typeof IntersectionObserver === "undefined") return;
+    // Both blocks have their own WhatsApp button, so the bar steps aside.
+    const visible = new Set<Element>();
     const observer = new IntersectionObserver((entries) => {
-      setCovered(
-        entries.some((entry) => entry.isIntersecting && entry.intersectionRect.height > 0)
-      );
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.intersectionRect.height > 0) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setCovered(visible.size > 0);
     });
-    observer.observe(node);
+    for (const id of ["tu-mensaje", "cta-final"]) {
+      const node = document.getElementById(id);
+      if (node) observer.observe(node);
+    }
     return () => observer.disconnect();
   }, []);
 

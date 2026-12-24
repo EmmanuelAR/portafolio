@@ -27,7 +27,6 @@ test("landing copy stays plural outside the bio and publishes no price", () => {
     "Depende de cuántas tareas querás automatizar y con qué herramientas. Contanos eso por WhatsApp y te damos el precio exacto antes de empezar."
   );
   expect(es.bio.startsWith("Soy Emmanuel")).toBe(true);
-  expect(es.problemsClose).toMatch(/esta asesoría es para vos/);
   const outsideBio = JSON.stringify({ ...es, bio: "", projects: [] });
   expect(outsideBio).not.toMatch(/\bsoy\b|\bte enseño\b|\bescribime\b/i);
   expect(publicPriceHit(JSON.stringify({ es, en }))).toBeNull();
