@@ -52,6 +52,15 @@ test("faq page json-ld copies the visible questions and has no price", () => {
     expect(bring?.answer).not.toMatch(/formulario|filled in/i);
     expect(bring?.answer).toMatch(lang === "es" ? /Nada de contraseñas/ : /No passwords/);
     expect(publicPriceHit(JSON.stringify(data))).toBeNull();
+    const blob = JSON.stringify(data);
+    if (lang === "es") {
+      expect(blob).toContain("Implementación completa");
+      expect(blob).not.toMatch(/Business Automation Session|Business Setup|\bDiscovery\b/);
+    } else {
+      expect(blob).toContain("Business Setup");
+      expect(blob).not.toContain("Implementación completa");
+      expect(blob).not.toContain("Sesión de automatización");
+    }
   }
   expect(faqPageJsonLd("otra", "es")).toBeNull();
 });

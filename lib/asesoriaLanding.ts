@@ -58,9 +58,9 @@ export const HERO_MESSAGE = {
 const MESSAGES: Record<Lang, Record<MessageKey, string>> = {
   es: {
     hero: `${HERO_MESSAGE.es.opening} ${HERO_MESSAGE.es.ask}`,
-    discovery: "Hola, me interesa el paquete Discovery. Quiero saber qué puedo automatizar en mi negocio.",
-    sessionPackage: "Hola, me interesa la Business Automation Session. Quiero automatizar una tarea de mi negocio.",
-    setup: "Hola, me interesa el Business Setup. Quiero implementar automatizaciones en mi negocio.",
+    discovery: "Hola, me interesa el paquete Diagnóstico. Quiero saber qué puedo automatizar en mi negocio.",
+    sessionPackage: "Hola, me interesa la Sesión de automatización. Quiero automatizar una tarea de mi negocio.",
+    setup: "Hola, me interesa la Implementación completa. Quiero implementar automatizaciones en mi negocio.",
     monthly: "Hola, me interesa el Acompañamiento mensual. Quiero seguir mejorando las automatizaciones de mi negocio.",
     exploratory: "Hola Emmanuel, quiero agendar la llamada exploratoria de 15 minutos.",
   },
@@ -197,7 +197,7 @@ const copy = {
       {
         id: "session" as const,
         situation: "Ya sé qué tarea me quita tiempo",
-        name: "Business Automation Session",
+        name: "Sesión de automatización",
         format: "90 minutos · 7 días de dudas por WhatsApp",
         includes: [
           "Diagnóstico previo de tu negocio.",
@@ -206,7 +206,7 @@ const copy = {
           `7 días de dudas por WhatsApp, ${SUPPORT_HOURS.es}.`,
           "Recomendaciones y próximos pasos.",
         ],
-        excludes: "La implementación completa: eso es el Business Setup.",
+        excludes: "Varias automatizaciones listas y funcionando: eso es Implementación completa.",
         note: "El consumo de API y las licencias de herramientas van aparte.",
         cta: "Quiero automatizar mi negocio",
         message: "sessionPackage" as const,
@@ -215,7 +215,7 @@ const copy = {
       {
         id: "setup" as const,
         situation: "Quiero varias cosas andando",
-        name: "Business Setup",
+        name: "Implementación completa",
         format: "Implementación · entrega por etapas",
         includes: [
           "Varias automatizaciones listas y funcionando.",
@@ -241,8 +241,8 @@ const copy = {
       {
         id: "discovery" as const,
         situation: "Tengo varias áreas y necesito un mapa",
-        name: "Discovery",
-        format: "Diagnóstico · 1 sesión",
+        name: "Diagnóstico",
+        format: "Mapa inicial · 1 sesión",
         includes: [
           "Mapa claro de qué automatizar primero.",
           "Prioridad de tareas según impacto.",
@@ -477,7 +477,7 @@ const faq = {
     {
       question: "¿Cuánto tarda y qué me queda funcionando?",
       answer:
-        "La sesión es de 90 minutos y salís con una primera automatización guiada, si el alcance lo permite. Un Business Setup depende del alcance; te damos el tiempo en el diagnóstico.",
+        "La sesión es de 90 minutos y salís con una primera automatización guiada, si el alcance lo permite. Una Implementación completa depende del alcance; te damos el tiempo en el diagnóstico.",
     },
     {
       question: "¿Qué tengo que traer?",
@@ -487,7 +487,7 @@ const faq = {
     {
       question: "¿Qué pasa después de los 7 días?",
       answer:
-        "Nada te amarra: la sesión se contrata sola. Si querés seguir, está el Acompañamiento mensual, o el Business Setup para la implementación completa.",
+        "Nada te amarra: la sesión se contrata sola. Si querés seguir, está el Acompañamiento mensual, o la Implementación completa.",
     },
     {
       question: "¿Cuánto cuesta?",

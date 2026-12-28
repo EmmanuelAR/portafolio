@@ -30,9 +30,14 @@ test("a single service renders the commercial landing on /asesorias", () => {
   expect(screen.getByRole("heading", { level: 3, name: "¿Cuánto cuesta?" })).toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 3, name: "¿Cuánto tarda y qué me queda funcionando?" })).toBeInTheDocument();
   expect(screen.getByText("Recomendaciones y próximos pasos.")).toBeInTheDocument();
+  expect(document.getElementById("sesion")).toHaveTextContent("Sesión de automatización");
   expect(document.getElementById("sesion")).toHaveTextContent(
     "El consumo de API y las licencias de herramientas van aparte."
   );
+  expect(document.getElementById("paquetes")).toHaveTextContent("Implementación completa");
+  expect(document.getElementById("paquetes")).toHaveTextContent("Diagnóstico");
+  expect(document.getElementById("paquetes")).toHaveTextContent("Mapa inicial · 1 sesión");
+  expect(document.body.textContent).not.toMatch(/Business Automation Session|Business Setup|\bDiscovery\b/);
   expect(document.getElementById("faq")).toHaveTextContent("te damos el precio exacto antes de empezar.");
   expect(
     screen.getByText("Servicio independiente. No es un servicio oficial ni está afiliado a ninguna empresa.")
@@ -54,6 +59,8 @@ test("a single service renders the commercial landing on /asesorias", () => {
     }))
   );
   expect(JSON.stringify(blocks)).not.toMatch(/offers|price|priceRange|aggregateRating|review/i);
+  expect(JSON.stringify(blocks)).toContain("Implementación completa");
+  expect(JSON.stringify(blocks)).not.toMatch(/Business Automation Session|Business Setup|\bDiscovery\b/);
   expect(publicPriceHit(document.body.textContent ?? "")).toBeNull();
   expect(publicPriceHit(JSON.stringify(blocks))).toBeNull();
 });
@@ -67,6 +74,12 @@ test("english /asesorias is the same landing and keeps lang on internal links", 
   );
   expect(screen.getAllByRole("link", { name: "Consulting" })[0]).toHaveAttribute("href", "/asesorias?lang=en");
   expect(screen.getAllByRole("link", { name: "I want to automate my business" }).length).toBeGreaterThan(0);
+  expect(document.getElementById("sesion")).toHaveTextContent("Business Automation Session");
+  expect(document.getElementById("paquetes")).toHaveTextContent("Business Setup");
+  expect(document.getElementById("paquetes")).toHaveTextContent("Discovery");
+  expect(document.getElementById("paquetes")).toHaveTextContent("Diagnosis · 1 session");
+  expect(document.body.textContent).not.toContain("Sesión de automatización");
+  expect(document.body.textContent).not.toContain("Implementación completa");
   expect(publicPriceHit(document.body.textContent ?? "")).toBeNull();
 });
 

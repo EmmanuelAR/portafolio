@@ -184,7 +184,18 @@ test("packages open with the client's situation and only the recommended one is 
 
 test("old anchors still land on the session card and the tools line", () => {
   render(<AdvisoryDetail advisory={advisory} lang="es" />);
-  expect(document.getElementById("sesion")).toHaveTextContent("Business Automation Session");
+  expect(document.getElementById("sesion")).toHaveTextContent("Sesión de automatización");
+  expect(document.getElementById("sesion")).toHaveTextContent("90 minutos · 7 días de dudas por WhatsApp");
+  expect(document.getElementById("sesion")).not.toHaveTextContent("Business Automation Session");
+  expect(document.getElementById("paquetes")).toHaveTextContent("Implementación completa");
+  expect(document.getElementById("paquetes")).toHaveTextContent("Diagnóstico");
+  expect(document.getElementById("paquetes")).toHaveTextContent("Mapa inicial · 1 sesión");
+  expect(document.getElementById("paquetes")).not.toHaveTextContent("Diagnóstico · 1 sesión");
+  expect(document.getElementById("paquetes")).not.toHaveTextContent("Business Setup");
+  expect(document.getElementById("paquetes")).not.toHaveTextContent("Discovery");
+  expect(document.getElementById("faq")).toHaveTextContent("Implementación completa");
+  expect(document.getElementById("faq")).not.toHaveTextContent("Business Setup");
+  expect(document.body.textContent).not.toMatch(/Business Automation Session|Business Setup|\bDiscovery\b/);
   expect(document.getElementById("grok")?.closest("section")?.id).toBe("demos");
   expect(document.getElementById("grok")).toHaveTextContent(
     "Contenido independiente, sin afiliación ni respaldo de Grok Bot."
@@ -298,8 +309,22 @@ test("english keeps the same structure and the translated messages", () => {
   }
   expect(document.getElementById("como-empezar")).toHaveTextContent("You pay by SINPE Móvil or bank transfer.");
   expect(document.body.textContent).not.toMatch(/accompaniment/i);
+  expect(document.getElementById("sesion")).toHaveTextContent("Business Automation Session");
   expect(document.getElementById("sesion")).toHaveTextContent("Recommendations and next steps.");
   expect(document.getElementById("sesion")).toHaveTextContent("API usage and tool licenses are separate.");
+  expect(document.getElementById("paquetes")).toHaveTextContent("Business Setup");
+  expect(document.getElementById("paquetes")).toHaveTextContent("Discovery");
+  expect(document.getElementById("paquetes")).toHaveTextContent("Diagnosis · 1 session");
+  expect(document.getElementById("faq")).toHaveTextContent("Business Setup");
+  expect(whatsappMessage("en", "discovery")).toBe(
+    "Hi, I'm interested in the Discovery package. I want to know what I can automate in my business."
+  );
+  expect(whatsappMessage("en", "sessionPackage")).toBe(
+    "Hi, I'm interested in the Business Automation Session. I want to automate a task in my business."
+  );
+  expect(whatsappMessage("en", "setup")).toBe(
+    "Hi, I'm interested in Business Setup. I want to implement automations in my business."
+  );
   expect(document.getElementById("faq")).toHaveTextContent(
     "The session is 90 minutes and you leave with a guided first automation, if the scope allows it."
   );
