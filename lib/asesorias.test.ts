@@ -10,10 +10,13 @@ test("landing WhatsApp link reuses the site number and the hero message", () => 
   expect(landingWhatsappMessage("es")).toBe(MESSAGE);
   expect(whatsappUrl(MESSAGE)).toBe(`https://wa.me/50684339541?text=${encodeURIComponent(MESSAGE)}`);
   expect(whatsappMessage("es", "discovery")).toBe(
-    "Hola, me interesa el paquete Discovery. Quiero saber qué puedo automatizar en mi negocio."
+    "Hola, me interesa el paquete Diagnóstico. Quiero saber qué puedo automatizar en mi negocio."
+  );
+  expect(whatsappMessage("es", "sessionPackage")).toBe(
+    "Hola, me interesa la Sesión de automatización. Quiero automatizar una tarea de mi negocio."
   );
   expect(whatsappMessage("es", "setup")).toBe(
-    "Hola, me interesa el Business Setup. Quiero implementar automatizaciones en mi negocio."
+    "Hola, me interesa la Implementación completa. Quiero implementar automatizaciones en mi negocio."
   );
   expect(whatsappMessage("es", "monthly")).toBe(
     "Hola, me interesa el Acompañamiento mensual. Quiero seguir mejorando las automatizaciones de mi negocio."
@@ -88,6 +91,57 @@ test("instagram visits change general whatsapp messages and leave package cards 
   }
   expect(whatsappMessageForSource("es", "hero", "google")).toBe(whatsappMessage("es", "hero"));
   expect(whatsappMessageForSource("es", "hero")).toBe(whatsappMessage("es", "hero"));
+});
+
+test("spanish package names are translated and english names stay in english", () => {
+  const es = landingCopy("es");
+  const en = landingCopy("en");
+  expect(es.packages.map((pack) => pack.name)).toEqual([
+    "Sesión de automatización",
+    "Implementación completa",
+    "Acompañamiento mensual",
+    "Diagnóstico",
+  ]);
+  expect(es.packages.find((pack) => pack.id === "session")?.format).toBe(
+    "90 minutos · 7 días de dudas por WhatsApp"
+  );
+  expect(es.packages.find((pack) => pack.id === "discovery")?.format).toBe("Mapa inicial · 1 sesión");
+  expect(es.packages.find((pack) => pack.id === "session")).toMatchObject({
+    excludes: "Varias automatizaciones listas y funcionando: eso es Implementación completa.",
+  });
+  expect(es.faq.map((item) => item.answer).join(" ")).toContain("Implementación completa");
+  expect(es.faq.map((item) => item.answer).join(" ")).not.toMatch(
+    /Business Automation Session|Business Setup|\bDiscovery\b/
+  );
+  expect(JSON.stringify(es)).not.toMatch(/Business Automation Session|Business Setup|\bDiscovery\b/);
+  expect(whatsappMessage("es", "discovery")).toContain("paquete Diagnóstico");
+  expect(whatsappMessage("es", "sessionPackage")).toContain("Sesión de automatización");
+  expect(whatsappMessage("es", "setup")).toContain("Implementación completa");
+  expect(
+    [whatsappMessage("es", "discovery"), whatsappMessage("es", "sessionPackage"), whatsappMessage("es", "setup")].join(
+      " "
+    )
+  ).not.toMatch(/Business Automation Session|Business Setup|\bDiscovery\b/);
+
+  expect(en.packages.map((pack) => pack.name)).toEqual([
+    "Business Automation Session",
+    "Business Setup",
+    "Monthly support",
+    "Discovery",
+  ]);
+  expect(en.packages.find((pack) => pack.id === "discovery")?.format).toBe("Diagnosis · 1 session");
+  expect(en.packages.find((pack) => pack.id === "session")).toMatchObject({
+    excludes: "The full implementation: that is Business Setup.",
+  });
+  expect(whatsappMessage("en", "discovery")).toBe(
+    "Hi, I'm interested in the Discovery package. I want to know what I can automate in my business."
+  );
+  expect(whatsappMessage("en", "sessionPackage")).toBe(
+    "Hi, I'm interested in the Business Automation Session. I want to automate a task in my business."
+  );
+  expect(whatsappMessage("en", "setup")).toBe(
+    "Hi, I'm interested in Business Setup. I want to implement automations in my business."
+  );
 });
 
 test("english back link says consulting, not advisories", () => {
